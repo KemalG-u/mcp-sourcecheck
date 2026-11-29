@@ -1,0 +1,40 @@
+{
+  "name": "mcp-sourcecheck",
+  "version": "0.1.0",
+  "description": "Check that the MCP server you run is built from the code you can read.",
+  "type": "module",
+  "bin": {
+    "mcp-sourcecheck": "dist/cli.js"
+  },
+  "main": "dist/index.js",
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "npm run build && node --test \"test/*.test.mjs\"",
+    "check:dist": "npm run build && git diff --exit-code -- dist"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "supply-chain",
+    "provenance",
+    "npm",
+    "security"
+  ],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/KemalG-u/mcp-sourcecheck.git"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "typescript": "^5.6.0"
+  }
+}

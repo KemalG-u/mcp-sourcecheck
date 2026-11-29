@@ -1,0 +1,1 @@
+{ "servers": { "vscode-http": { "type": "http", "url": "https://example.org/mcp" } } }

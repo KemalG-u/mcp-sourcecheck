@@ -1,0 +1,10 @@
+{
+  "numStartups": 3,
+  "mcpServers": {
+    "filesystem": { "command": "npx", "args": ["-y", "@modelcontextprotocol/server-filesystem@2.4.1", "/tmp/example"] },
+    "memory": { "command": "npx", "args": ["-y", "@modelcontextprotocol/server-memory"], "env": { "API_KEY": "sk-example-not-a-real-secret" } }
+  },
+  "projects": {
+    "/work/demo": { "mcpServers": { "pinned-range": { "command": "npx", "args": ["-y", "demo-mcp@^1.0.0"] } } }
+  }
+}

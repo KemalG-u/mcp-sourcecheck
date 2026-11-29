@@ -1,0 +1,18 @@
+{
+ "https://registry.npmjs.org/@modelcontextprotocol%2fserver-filesystem/2.4.1": {
+  "file": "f3550dd5203a4eb0a38d18422d865d2f20cae070.bin",
+  "status": 200
+ },
+ "https://registry.npmjs.org/@modelcontextprotocol/server-filesystem/-/server-filesystem-2.4.1.tgz": {
+  "file": "fea368794c9bc3faa33aa564645b03c493450865.bin",
+  "status": 200
+ },
+ "https://registry.npmjs.org/-/npm/v1/attestations/@modelcontextprotocol%2fserver-filesystem@2.4.1": {
+  "file": "ee65b34c2b813ca812f57f1b3b7713f393bb9a6e.bin",
+  "status": 200
+ },
+ "https://codeload.github.com/modelcontextprotocol/servers/tar.gz/b502fd9fc711de7285977396db3b8a732d1c9f64": {
+  "file": "ab6efcd39233389d74b693852d6a09e8c838ef01.bin",
+  "status": 200
+ }
+}

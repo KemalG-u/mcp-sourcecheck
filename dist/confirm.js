@@ -1,0 +1,87 @@
+// Second, independent verification of a MISMATCH: fresh tarball download + git fetch of the commit
+// (instead of the codeload archive used by check). Never says "malicious": it only says whether the byte
+// difference reproduces through a different path.
+import { execFile } from "node:child_process";
+import { createHash } from "node:crypto";
+import fs from "node:fs";
+import os from "node:os";
+import path from "node:path";
+import { promisify } from "node:util";
+import { manifestDiff } from "./classify.js";
+import { lfNormalize, parseRepository, sha } from "./git.js";
+import { downloadTarball, fetchVersion } from "./npm.js";
+import { readPackedFiles } from "./tar.js";
+const exec = promisify(execFile);
+const gitBlobSha1 = (b) => createHash("sha1").update(`blob ${b.length}\0`).update(b).digest("hex");
+export async function confirmMismatch(r, opts) {
+    const method = "fresh tarball download + `git fetch --depth 1` of the commit";
+    if (r.verdict !== "MISMATCH" || !r.mismatch)
+        return { method, tarballStable: null, files: [], conclusion: "unconfirmed", note: "not a MISMATCH" };
+    const m = await fetchVersion(opts.fetch, r.package, r.version);
+    if (!m)
+        return { method, tarballStable: null, files: [], conclusion: "unconfirmed", note: "version no longer on registry" };
+    const tb = await downloadTarball(opts.fetch, m.dist.tarball);
+    const stable = tb.integrity === r.integrity;
+    if (r.mismatch.kind === "integrity-mismatch" || r.mismatch.kind === "attestation-digest-mismatch" || r.mismatch.kind === "attestation-repo-mismatch") {
+        return { method: "fresh registry fetch", tarballStable: stable, files: [], conclusion: stable ? "bytes-confirmed-needs-review" : "not-reproduced", note: stable ? "same bytes served again" : "tarball changed between fetches" };
+    }
+    const commit = r.p3.commit;
+    const repo = parseRepository(r.p1.repo);
+    if (!commit || !repo)
+        return { method, tarballStable: stable, files: [], conclusion: "unconfirmed", note: "no commit/repository to fetch" };
+    const remote = opts.gitRemote ?? `${repo.url}.git`;
+    const work = fs.mkdtempSync(path.join(os.tmpdir(), "msc-confirm-"));
+    try {
+        const g = (...a) => exec("git", a, { cwd: work, maxBuffer: 512 * 1024 * 1024, encoding: "buffer" });
+        await g("init", "-q");
+        await g("fetch", "-q", "--depth", "1", remote, commit);
+        const listing = (await g("ls-tree", "-r", "FETCH_HEAD")).stdout.toString("utf8");
+        const blobs = new Map(); // blob sha1 -> path
+        const paths = new Set();
+        for (const line of listing.split("\n")) {
+            const mm = line.match(/^\d+ blob ([0-9a-f]{40})\t(.+)$/);
+            if (mm) {
+                blobs.set(mm[1], mm[2]);
+                paths.add(mm[2]);
+            }
+        }
+        const published = new Map((await readPackedFiles(tb.bytes)).map((f) => [f.path, f]));
+        const dir = r.p1.directory ? `${r.p1.directory}/` : "";
+        const files = [];
+        for (const f of r.mismatch.files) {
+            const pub = published.get(f.path);
+            if (!pub) {
+                files.push({ path: f.path, class: f.class, reproduced: false, detail: "file not in freshly downloaded tarball" });
+                continue;
+            }
+            const full = dir + f.path;
+            const data = pub.data ?? Buffer.alloc(0);
+            const blob = gitBlobSha1(data);
+            if (paths.has(full)) {
+                const src = (await g("show", `FETCH_HEAD:${full}`)).stdout;
+                if (f.path === "package.json") {
+                    const d = manifestDiff(data, src);
+                    files.push({ path: f.path, class: f.class, reproduced: d !== null, detail: d ? `differs in ${d.keys.join(", ")}` : "only npm-normalised fields differ in git" });
+                }
+                else if (sha(src) === pub.sha256)
+                    files.push({ path: f.path, class: f.class, reproduced: false, detail: "git blob is byte-identical to the tarball file" });
+                else if (sha(lfNormalize(src)) === sha(lfNormalize(data)))
+                    files.push({ path: f.path, class: f.class, reproduced: false, detail: "identical after CRLF->LF" });
+                else
+                    files.push({ path: f.path, class: f.class, reproduced: true, detail: `git blob ${sha(src).slice(0, 12)} != tarball ${pub.sha256.slice(0, 12)}` });
+            }
+            else if (blobs.has(blob))
+                files.push({ path: f.path, class: f.class, reproduced: false, detail: `identical to ${blobs.get(blob)} in git` });
+            else
+                files.push({ path: f.path, class: f.class, reproduced: true, detail: "no such path and no identical blob anywhere in the commit" });
+        }
+        const any = files.some((x) => x.reproduced);
+        return { method, tarballStable: stable, files, conclusion: any ? "bytes-confirmed-needs-review" : "not-reproduced" };
+    }
+    catch (e) {
+        return { method, tarballStable: stable, files: [], conclusion: "unconfirmed", note: `git step failed: ${e.message.slice(0, 200)}` };
+    }
+    finally {
+        fs.rmSync(work, { recursive: true, force: true });
+    }
+}

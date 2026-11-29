@@ -1,0 +1,1 @@
+{ "mcpServers": { "remote-thing": { "url": "https://example.com/mcp" }, "py": { "command": "uvx", "args": ["some-python-mcp"] }, "dock": { "command": "docker", "args": ["run", "-i", "img"] } } }
