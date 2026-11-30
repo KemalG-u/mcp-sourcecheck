@@ -33,6 +33,13 @@
     "type": "git",
     "url": "git+https://github.com/KemalG-u/mcp-sourcecheck.git"
   },
+  "homepage": "https://github.com/KemalG-u/mcp-sourcecheck#readme",
+  "bugs": {
+    "url": "https://github.com/KemalG-u/mcp-sourcecheck/issues"
+  },
+  "publishConfig": {
+    "provenance": true
+  },
   "devDependencies": {
     "@types/node": "^22.0.0",
     "typescript": "^5.6.0"

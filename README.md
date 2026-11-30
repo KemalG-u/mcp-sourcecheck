@@ -2,6 +2,7 @@
 
 **Check that the MCP server you run is built from the code you can read.**
 
+[![CI](https://github.com/KemalG-u/mcp-sourcecheck/actions/workflows/ci.yml/badge.svg)](https://github.com/KemalG-u/mcp-sourcecheck/actions/workflows/ci.yml)
 [![license: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![node >= 20](https://img.shields.io/badge/node-%3E%3D20-brightgreen.svg)](package.json)
 [![dependencies: 0](https://img.shields.io/badge/runtime%20dependencies-0-brightgreen.svg)](package.json)
@@ -105,6 +106,36 @@ mcp-sourcecheck doctor                              # environment check, includi
 
 Every command takes `--json`. Exit codes: 0 ok, 1 findings (MISMATCH, lock drift), 2 error.
 
+## Use in CI (GitHub Action)
+
+Pin your MCP servers once, then let CI fail when one drifts:
+
+```sh
+npx github:KemalG-u/mcp-sourcecheck lock --from-scan --config .mcp.json   # writes mcp-sourcecheck.lock; commit it
+```
+
+```yaml
+# .github/workflows/mcp-sourcecheck.yml
+name: MCP servers match their source
+on: [pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  sourcecheck:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: KemalG-u/mcp-sourcecheck@main   # use a full commit SHA you have reviewed
+        with:
+          lock: mcp-sourcecheck.lock           # default
+          config: .mcp.json                    # optional: every npm server in it must be pinned and in the lock
+          deep: "false"                        # "true": re-run the full source comparison per entry
+```
+
+The Action runs `mcp-sourcecheck verify` from its own checked-out ref (no npm install) and fails the job on drift. A full
+example with SHA-pinned actions is in [`examples/workflow.yml`](examples/workflow.yml), with a sample config and its
+lock file next to it.
+
 ## Tell your coding agent
 
 ```sh
@@ -150,5 +181,7 @@ package (`@modelcontextprotocol/server-filesystem@2.4.1`).
 ## License
 
 MIT. See [DECISIONS.md](DECISIONS.md) for the design decisions.
+
+Contributing: [CONTRIBUTING.md](CONTRIBUTING.md). Reporting a vulnerability: [SECURITY.md](SECURITY.md).
 
 AI assistance: this project was prepared with Claude Code agents.
