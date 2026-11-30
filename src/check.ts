@@ -1,6 +1,6 @@
 // check: P1 repository link, P2 attestation, P3 commit link, P4 byte comparison, P5 rebuild (opt-in).
-import { classifyTarball, Classification, FileFinding } from "./classify.js";
-import { fetchTags, indexRepoAtCommit, matchTag, parseRepository, RepoIndex, RepoRef, RepoUnavailable, sameRepo, tagCandidates } from "./git.js";
+import { classifyTarball, Classification, FileFinding, VERIFIED_CLASSES } from "./classify.js";
+import { fetchRepoFiles, fetchTags, indexRepoAtCommit, matchTag, parseRepository, RepoIndex, RepoRef, RepoUnavailable, sameRepo, tagCandidates } from "./git.js";
 import { Fetcher } from "./net.js";
 import { downloadTarball, fetchAttestations, fetchVersion, isExactVersion, parseProvenance, parseSpec, ProvenanceFacts, VersionManifest } from "./npm.js";
 import { readPackedFiles } from "./tar.js";
@@ -296,15 +296,35 @@ export async function check(input: string, opts: CheckOptions): Promise<CheckRes
       /* keep tarball scripts */
     }
   }
-  const cls = classifyTarball(files, dirR.dir, idx, scripts);
+  let repoVersion: string | undefined;
+  try {
+    repoVersion = repoManifest ? JSON.parse(repoManifest.toString("utf8")).version : undefined;
+  } catch {
+    /* no version */
+  }
+  const tarPj = files.find((x) => x.path === "package.json");
+  let bundled = false;
+  try {
+    const tp = tarPj?.data ? JSON.parse(tarPj.data.toString("utf8")) : {};
+    bundled = !!(tp.bundleDependencies || tp.bundledDependencies);
+  } catch {
+    /* ignore */
+  }
+  const ctx = { scripts, tarballVersion: version, repoVersion, bundled };
+  let cls = classifyTarball(files, dirR.dir, idx, ctx);
+  if (cls.stampCandidates.length > 0 && cls.stampCandidates.length <= 200) {
+    // a few files differ and contain the package version: fetch the source bytes once and see if it is only a version stamp
+    const bytes = await fetchRepoFiles(opts.fetch, repo, commit, new Set(cls.stampCandidates));
+    cls = classifyTarball(files, dirR.dir, idx, { ...ctx, repoBytes: bytes });
+  }
   const c = cls.counts;
-  const verified = c.identical + c["eol-only"] + c.copied + c["manifest-normalized"];
+  const verified = VERIFIED_CLASSES.reduce((n, k) => n + c[k], 0);
   res.p4 = {
     status: "compared",
     counts: c,
     total: cls.total,
     verifiedFiles: verified,
-    buildOutputFiles: c["build-output"],
+    buildOutputFiles: c["build-output"] + c["bundled-dependency"],
     buildOutputUnmapped: cls.buildOutputUnmapped,
     hasBuildScript: cls.hasBuildScript,
     findings: cls.findings,
@@ -322,7 +342,7 @@ export async function check(input: string, opts: CheckOptions): Promise<CheckRes
   res.verdict = "SOURCE-MATCH";
   reasons.push(
     `${verified} of ${cls.total} files are byte-identical to ${repo.url}${dirR.dir ? "/" + dirR.dir : ""} at ${commit.slice(0, 10)} (${res.p3.basis}${res.p3.tag ? " " + res.p3.tag : ""})` +
-      (c["build-output"] ? `; ${c["build-output"]} are build output that only --rebuild can verify` : ""),
+      (c["build-output"] + c["bundled-dependency"] ? `; ${c["build-output"] + c["bundled-dependency"]} are build output or bundled dependencies that only --rebuild can verify` : ""),
   );
 
   // ---- P5

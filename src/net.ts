@@ -71,7 +71,7 @@ async function drain(r: FetchResult) {
 // ---------------------------------------------------------------- real fetcher
 const lastHit = new Map<string, number>();
 const MIN_INTERVAL: Record<string, number> = {
-  "api.npmjs.org": 250,
+  "api.npmjs.org": 150,
   "registry.modelcontextprotocol.io": 300,
 };
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));

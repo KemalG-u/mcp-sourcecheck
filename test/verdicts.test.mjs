@@ -149,3 +149,17 @@ test("a mutated repository tarball is caught offline with real-shaped data (CRLF
   assert.equal((await run(crlf)).verdict, "SOURCE-MATCH");
   assert.equal((await run(crlf)).p4.counts["eol-only"], 1);
 });
+
+test("SOURCE-MATCH: version stamped by the release job (package.json and a JSON file) is explained, not flagged", async () => {
+  const pubPj = pj({ version: "1.0.1", scripts: SCRIPTS });
+  const repoPj = pj({ version: "1.0.0", scripts: SCRIPTS });
+  const sc = scenario({
+    name: "demo-mcp", version: "1.0.1", scripts: SCRIPTS, gitHead: "b".repeat(40), commit: "b".repeat(40),
+    published: { "package.json": pubPj, "server.json": '{"version":"1.0.1"}', "dist/i.js": "x" },
+    repoFiles: { "package.json": repoPj, "server.json": '{"version":"1.0.0"}', "src/i.ts": "y" },
+  });
+  const r = await check("demo-mcp@1.0.1", { fetch: sc.fetch });
+  assert.equal(r.verdict, "SOURCE-MATCH");
+  assert.equal(r.p4.counts["version-stamped"], 1);
+  assert.equal(r.p4.counts["manifest-normalized"], 1);
+});

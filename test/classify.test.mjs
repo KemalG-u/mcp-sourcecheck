@@ -38,7 +38,7 @@ test("classes: identical, eol-only, copied, build-output, modified, unexplained"
     file("scripts/install.js", "evil"),         // unexplained (not output dir, no counterpart)
   ];
   const c = classifyTarball(files, "pkg", repoIdx, { build: "tsc" });
-  assert.deepEqual(c.counts, { identical: 2, "eol-only": 1, copied: 1, "manifest-normalized": 0, "build-output": 2, modified: 1, "manifest-diff": 0, unexplained: 1 });
+  assert.deepEqual(c.counts, { identical: 2, "eol-only": 1, copied: 1, "manifest-normalized": 0, "version-stamped": 0, "build-output": 2, "bundled-dependency": 0, modified: 1, "manifest-diff": 0, unexplained: 1 });
 });
 
 test("a file run by an install script can never be build output", () => {
@@ -52,4 +52,29 @@ test("without a build script nothing is build output", () => {
   assert.equal(c.counts.unexplained, 1);
   assert.equal(hasBuildScript({ test: "node t.js" }), false);
   assert.equal(hasBuildScript({ prepare: "x" }), true);
+});
+
+test("manifestDiff: release-time version stamp, removed dev fields and removed dependencies are explained; added ones are not", () => {
+  const repo = JSON.stringify({ name: "a", version: "1.0.0", packageManager: "pnpm@9", scripts: { build: "tsc", test: "x" }, dependencies: { x: "^1", bundled: "^2" }, publishConfig: { main: "dist/i.js" }, main: "src/i.ts" });
+  const ok = JSON.stringify({ name: "a", version: "1.2.0", scripts: { build: "tsc" }, dependencies: { x: "^1" }, main: "dist/i.js" });
+  assert.equal(manifestDiff(Buffer.from(ok), Buffer.from(repo)), null);
+  const added = JSON.stringify({ name: "a", version: "1.2.0", dependencies: { x: "^1", extra: "1" }, main: "dist/i.js" });
+  assert.deepEqual(manifestDiff(Buffer.from(added), Buffer.from(repo)).keys, ["dependencies"]);
+  const changedScript = JSON.stringify({ name: "a", version: "1.2.0", scripts: { build: "tsc", postinstall: "node x" }, dependencies: { x: "^1" }, main: "dist/i.js" });
+  assert.deepEqual(manifestDiff(Buffer.from(changedScript), Buffer.from(repo)).keys, ["scripts"]);
+});
+
+test("version-stamped file, bundled dependency, nested output directory", () => {
+  const pk = JSON.stringify({ name: "a", version: "1.0.0", scripts: { build: "tsc" } });
+  const repoIdx = idx({ "package.json": pk, "server.json": '{"version":"1.0.0"}' }, { "package.json": pk });
+  const files = [file("server.json", '{"version":"1.0.1"}'), file("node_modules/dep/index.js", "d"), file("sdk/dist/x.js", "y")];
+  const bytes = new Map([["server.json", Buffer.from('{"version":"1.0.0"}')]]);
+  const c = classifyTarball(files, "", repoIdx, { scripts: { build: "tsc" }, tarballVersion: "1.0.1", repoVersion: "1.0.0", repoBytes: bytes, bundled: true });
+  assert.equal(c.counts["version-stamped"], 1);
+  assert.equal(c.counts["bundled-dependency"], 1);
+  assert.equal(c.counts["build-output"], 1);
+  assert.equal(c.counts.modified, 0);
+  const without = classifyTarball(files, "", repoIdx, { scripts: { build: "tsc" }, tarballVersion: "1.0.1", repoVersion: "1.0.0" });
+  assert.equal(without.counts.modified, 1);
+  assert.deepEqual(without.stampCandidates, ["server.json"]);
 });

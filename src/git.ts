@@ -191,3 +191,19 @@ export const sha = (b: Buffer) => createHash("sha256").update(b).digest("hex");
 export const lfNormalize = (b: Buffer): Buffer => (b.includes(13) ? Buffer.from(b.toString("latin1").replace(/\r\n/g, "\n"), "latin1") : b);
 
 export { bufferStream };
+
+/** Second pass over the archive: bytes (<= 2 MiB) of the given repo paths. Used only to explain `modified` candidates. */
+export async function fetchRepoFiles(f: Fetcher, repo: RepoRef, commit: string, paths: Set<string>): Promise<Map<string, Buffer>> {
+  const out = new Map<string, Buffer>();
+  if (paths.size === 0 || repo.host !== "github.com") return out;
+  const r = await f(`https://codeload.github.com/${repo.owner}/${repo.repo}/tar.gz/${commit}`);
+  if (r.status !== 200) return out;
+  const entries = tarEntries(gunzipStream(r.body), { maxBytes: 4 * 1024 * 1024 * 1024, keep: (p, size) => size <= 2 * 1024 * 1024 && paths.has(stripFirst(p) ?? "") });
+  for await (const e of entries) {
+    if (e.type !== "file" || !e.data) continue;
+    const rel = stripFirst(e.path);
+    if (rel && paths.has(rel)) out.set(rel, e.data);
+    if (out.size === paths.size) break;
+  }
+  return out;
+}

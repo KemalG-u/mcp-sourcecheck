@@ -1,0 +1,65 @@
+# Decisions
+
+Short log of the choices that shape what the tool claims. Newest last.
+
+## D1. No runtime dependencies
+Node >= 20 only. Tar reading is a ~150 line streaming parser in `src/tar.ts` (ustar, pax, GNU long names, global pax
+header for the archive commit) on top of the built-in `zlib`. Reason: `npx github:...` must start fast and a supply-chain
+checker should not have a supply chain. Cost: no full tar edge cases (sparse files, GNU volume headers); unknown entry
+types are skipped, a corrupt header aborts with an error (tested).
+
+## D2. `dist/` is committed, there is no `prepare` script
+`npx github:KemalG-u/mcp-sourcecheck` installs from a git checkout. A `prepare: tsc` would make every first run download
+TypeScript. `npm test` rebuilds `dist/`; `npm run check:dist` fails if the committed build is stale.
+
+## D3. What each verdict means (and does not mean)
+- REBUILT: P5 ran (Linux + bubblewrap), `npm ci --ignore-scripts` + the package's build script + `npm pack` from the
+  linked commit produced a file set that is byte-identical to the published tarball (file by file, SHA-256).
+- SOURCE-MATCH: a commit is linked (attestation, else `gitHead`, else an unambiguous tag) and every tarball file is
+  either byte-identical to the same path in that commit (monorepo: under `repository.directory`, or the directory whose
+  `package.json` has the same name), identical after CRLF->LF, an identical copy of another file in the repository
+  (LICENSE copied from the root), a `package.json` that differs only in npm-normalised fields, or build output.
+  Build output (not in the repo, package has a build script, lives in `dist/`-like directory or has a source
+  counterpart, and is not run by an install script) is NOT verified by SOURCE-MATCH; it is counted and printed. Only
+  `--rebuild` verifies it. The coverage (`verified of total`) is part of every result.
+- ATTESTED-ONLY: npm provenance exists and its subject digest equals the tarball's SHA-512, but the source could not be
+  compared (commit missing from the repository, unsupported host, attestation without commit).
+- UNLINKED: nothing ties this version to a commit (no repository, no provenance commit, no `gitHead`, no matching tag),
+  or the linked commit does not exist in the repository.
+- MISMATCH: a concrete contradiction. Every MISMATCH carries `review: "needs-review"`. The tool never says "malicious".
+  `check --confirm` repeats the byte comparison with a fresh tarball download and a `git fetch` of the commit; that is
+  how benign archive effects (export-subst, eol) are separated from differences that reproduce.
+
+## D4. The attestation signature is not verified
+`npm audit signatures` and `gh attestation verify` do that. We only check that the SLSA statement's subject digest is the
+tarball's SHA-512 and that its source repository equals the `repository` field. Every result says so.
+
+## D5. Commit sources, in order
+1. SLSA provenance `resolvedDependencies[].digest.gitCommit` (only when the subject digest matched),
+2. `gitHead` from the registry manifest,
+3. a tag (`v1.2.3`, `1.2.3`, `name@1.2.3`, `unscoped@1.2.3`, ...) read from the git smart-HTTP ref advertisement
+   (no GitHub API, so no 60 requests/hour limit). Two tags pointing at different commits = ambiguous = no link.
+Disagreement between `gitHead` and the attested commit is printed as a note; the attested one is used.
+
+## D6. Source archives come from codeload.github.com
+`https://codeload.github.com/<owner>/<repo>/tar.gz/<commit>` (a `git archive`). Not rate limited like the API, one
+request per commit, shared by all packages of a monorepo. Known blind spot: `export-ignore`/`export-subst` attributes
+change archive bytes. That is why a MISMATCH is re-checked against `git fetch` (`--confirm`, and always in `bench/`).
+
+## D7. P5 safety
+`--rebuild` runs the repository's build script, so it is the only mode that executes third-party code. It refuses to run
+without bubblewrap (no unsandboxed fallback, no flag to force one). Sandbox: read-only root, the real home directory
+hidden behind a tmpfs, a throw-away work directory, scrubbed environment (no inherited secrets), `npm ci
+--ignore-scripts` with network, then the build and `npm pack` with the network namespace removed. pnpm, yarn and
+repositories without `package-lock.json` are reported as `unsupported`, not guessed. Run it in a VM, container or WSL
+distribution you can throw away: bubblewrap is defence in depth, not a security boundary you should bet on.
+
+## D8. Scan reads, it does not execute
+`scan` parses the known config files (Claude Code `~/.claude.json` + `.mcp.json`, Claude Desktop, Cursor, VS Code) and
+never launches a server. `env` values are not copied into results. `--home` and `--config` redirect it, which is how the
+tests use only fixture files.
+
+## D9. Naming policy for the bench (decided by the maintainer)
+README shows totals and positive examples only. `bench/results.json` has the full named list, restricted to byte-level
+facts (which path differs, which commit) plus the command that reproduces the row. No row says "unexplained"; anything
+the tool cannot explain is `needs-review`, and each such row was re-checked a second time before it was written down.

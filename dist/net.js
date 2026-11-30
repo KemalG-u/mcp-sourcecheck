@@ -63,7 +63,7 @@ async function drain(r) {
 // ---------------------------------------------------------------- real fetcher
 const lastHit = new Map();
 const MIN_INTERVAL = {
-    "api.npmjs.org": 250,
+    "api.npmjs.org": 150,
     "registry.modelcontextprotocol.io": 300,
 };
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));

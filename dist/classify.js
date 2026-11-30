@@ -1,7 +1,11 @@
 import { lfNormalize, sha } from "./git.js";
+/** classes that count as "verified against the source" */
+export const VERIFIED_CLASSES = ["identical", "eol-only", "copied", "manifest-normalized", "version-stamped"];
+/** classes that are explained but NOT verified without a rebuild */
+export const UNVERIFIED_CLASSES = ["build-output", "bundled-dependency"];
 const BUILD_SCRIPT_KEYS = new Set(["build", "compile", "prepare", "prepack", "prepublish", "prepublishOnly", "postbuild", "bundle", "dist", "tsc"]);
-const BUILD_TOOLS = /\b(tsc|esbuild|rollup|webpack|vite|babel|tsup|swc|ncc|pkgroll|unbuild|bun build|parcel|microbundle|shx)\b/;
-const OUTPUT_DIRS = new Set(["dist", "build", "lib", "out", "esm", "cjs", "es", "es6", "umd", "types", "typings", "generated", "compiled", "output", "target"]);
+const BUILD_TOOLS = /\b(tsc|esbuild|rollup|webpack|vite|babel|tsup|swc|ncc|pkgroll|unbuild|bun build|parcel|microbundle|shx|nx|turbo|gulp|grunt|make|cargo|go build)\b/;
+const OUTPUT_DIRS = new Set(["dist", "build", "lib", "out", "esm", "cjs", "es", "es6", "umd", "types", "typings", "generated", "compiled", "output", "target", "bundled", "bundle"]);
 const SOURCE_EXTS = [".ts", ".tsx", ".mts", ".cts", ".jsx", ".js", ".mjs", ".cjs", ".coffee", ".svelte", ".vue"];
 const SRC_DIRS = ["", "src/", "source/", "lib/", "app/", "sources/"];
 const LIFECYCLE = ["preinstall", "install", "postinstall", "prepare", "prepublish"];
@@ -21,6 +25,9 @@ const IGNORABLE_KEYS = new Set([
     "_npmOperationalInternal", "_requested", "_where", "_phantomChildren", "_args", "_inBundle", "_inCache", "_location", "_optional", "_requiredBy",
     "_spec", "_development", "_integrity", "bugs", "homepage", "repository", "funding", "devDependencies", "directories", "mcpName", "contributors", "keywords",
 ]);
+/** developer-tooling fields that publish tooling routinely strips; only REMOVAL is treated as benign */
+const REMOVAL_OK = new Set(["packageManager", "pnpm", "nx", "workspaces", "volta", "husky", "lint-staged", "resolutions", "overrides", "publishConfig", "private", "jest", "eslintConfig", "prettier", "babel", "release", "commitlint", "config", "devEngines", "simple-git-hooks", "lint-staged"]);
+const DEP_KEYS = ["dependencies", "peerDependencies", "optionalDependencies"];
 function normBin(b, name) {
     const strip = (s) => (typeof s === "string" ? s.replace(/^\.\//, "") : s);
     if (typeof b === "string")
@@ -29,10 +36,10 @@ function normBin(b, name) {
         return Object.fromEntries(Object.entries(b).map(([k, v]) => [k, strip(v)]));
     return b;
 }
-/** Compare tarball package.json with the repo one. Returns null when only npm-normalisation differences exist. */
-export function manifestDiff(published, repoBuf) {
+/** Compare tarball package.json with the repo one. Explained differences go to `notes`, the rest to `keys`. */
+export function manifestCompare(published, repoBuf) {
     if (!repoBuf)
-        return { keys: ["(no package.json in source directory)"] };
+        return { keys: ["(no package.json in source directory)"], notes: [] };
     let a;
     let b;
     try {
@@ -40,52 +47,99 @@ export function manifestDiff(published, repoBuf) {
         b = JSON.parse(repoBuf.toString("utf8"));
     }
     catch {
-        return { keys: ["(unparseable)"] };
+        return { keys: ["(unparseable)"], notes: [] };
     }
     const keys = new Set([...Object.keys(a), ...Object.keys(b)]);
     const diff = [];
-    let workspaceHint = false;
+    const notes = [];
+    const same = (x, y) => JSON.stringify(x) === JSON.stringify(y);
     for (const k of keys) {
         if (IGNORABLE_KEYS.has(k))
             continue;
         if (k === "bin") {
-            if (JSON.stringify(normBin(a.bin, a.name)) !== JSON.stringify(normBin(b.bin, b.name)))
+            if (!same(normBin(a.bin, a.name), normBin(b.bin, b.name)))
                 diff.push(k);
             continue;
         }
-        if (JSON.stringify(a[k]) === JSON.stringify(b[k]))
+        if (same(a[k], b[k]))
             continue;
-        if (["dependencies", "peerDependencies", "optionalDependencies"].includes(k) && a[k] && b[k]) {
-            // pnpm/yarn replace workspace:/catalog: specifiers at publish time
-            const names = new Set([...Object.keys(a[k]), ...Object.keys(b[k])]);
-            let onlyWs = true;
-            for (const n of names) {
-                const av = a[k][n];
-                const bv = b[k][n];
-                if (av === bv)
-                    continue;
-                if (typeof bv === "string" && /^(workspace|catalog):/.test(bv) && typeof av === "string") {
-                    workspaceHint = true;
-                    continue;
-                }
-                onlyWs = false;
-            }
-            if (onlyWs)
+        if (k === "version" && typeof a.version === "string" && typeof b.version === "string") {
+            notes.push(`version stamped at release (commit ${b.version}, published ${a.version})`);
+            continue;
+        }
+        // publishConfig overrides (pnpm/yarn apply them at publish time)
+        if (b.publishConfig && k in b.publishConfig && same(a[k], b.publishConfig[k])) {
+            notes.push(`${k} taken from publishConfig`);
+            continue;
+        }
+        if (a[k] === undefined && REMOVAL_OK.has(k)) {
+            notes.push(`${k} removed (developer tooling field)`);
+            continue;
+        }
+        if (k === "scripts" && a.scripts && b.scripts) {
+            const added = Object.entries(a.scripts).filter(([n, v]) => b.scripts[n] !== v);
+            if (added.length === 0) {
+                notes.push(`${Object.keys(b.scripts).length - Object.keys(a.scripts).length} script(s) removed`);
                 continue;
+            }
+        }
+        if (k === "scripts" && a.scripts === undefined) {
+            notes.push("scripts removed");
+            continue;
+        }
+        if (DEP_KEYS.includes(k)) {
+            const av = a[k] ?? {};
+            const bv = b[k] ?? {};
+            let ok = true;
+            let ws = 0;
+            let removed = 0;
+            for (const n of Object.keys(av)) {
+                if (!(n in bv))
+                    ok = false; // a dependency that is not in the commit
+                else if (av[n] !== bv[n]) {
+                    if (typeof bv[n] === "string" && /^(workspace|catalog):/.test(bv[n]) && typeof av[n] === "string")
+                        ws++;
+                    else
+                        ok = false;
+                }
+            }
+            for (const n of Object.keys(bv))
+                if (!(n in av))
+                    removed++;
+            if (ok) {
+                if (ws)
+                    notes.push(`${ws} workspace:/catalog: specifier(s) resolved in ${k}`);
+                if (removed)
+                    notes.push(`${removed} entr${removed === 1 ? "y" : "ies"} removed from ${k} (bundled or dev-only)`);
+                continue;
+            }
         }
         diff.push(k);
     }
-    if (diff.length === 0)
-        return null;
-    return { keys: diff.sort(), hint: workspaceHint ? "workspace:/catalog: specifiers resolved at publish" : undefined };
+    return { keys: diff.sort(), notes };
 }
-export function classifyTarball(files, dir, idx, scripts) {
+/** backwards compatible wrapper: null when nothing unexplained remains */
+export function manifestDiff(published, repoBuf) {
+    const r = manifestCompare(published, repoBuf);
+    return r.keys.length === 0 ? null : r;
+}
+function stamped(tar, repo, tv, rv) {
+    if (tv === rv || tar.length > 2 * 1024 * 1024 || repo.length > 2 * 1024 * 1024)
+        return false;
+    const T = tar.toString("latin1").split(tv).join("\u0000V\u0000");
+    const R = repo.toString("latin1").split(rv).join("\u0000V\u0000");
+    return T === R && T.includes("\u0000V\u0000");
+}
+export function classifyTarball(files, dir, idx, ctx) {
+    const cx = ctx && "scripts" in ctx ? ctx : { scripts: ctx };
     const counts = {
-        identical: 0, "eol-only": 0, copied: 0, "manifest-normalized": 0, "build-output": 0, modified: 0, "manifest-diff": 0, unexplained: 0,
+        identical: 0, "eol-only": 0, copied: 0, "manifest-normalized": 0, "version-stamped": 0, "build-output": 0, "bundled-dependency": 0, modified: 0, "manifest-diff": 0, unexplained: 0,
     };
     const findings = [];
-    const buildScript = hasBuildScript(scripts);
-    const lifecycleText = LIFECYCLE.map((k) => scripts?.[k] ?? "").join("\n");
+    const manifestNotes = [];
+    const stampCandidates = [];
+    const buildScript = hasBuildScript(cx.scripts);
+    const lifecycleText = LIFECYCLE.map((k) => cx.scripts?.[k] ?? "").join("\n");
     let unmapped = 0;
     const prefix = dir ? `${dir}/` : "";
     const add = (c, path, detail) => {
@@ -100,11 +154,13 @@ export function classifyTarball(files, dir, idx, scripts) {
             continue;
         }
         if (f.path === "package.json") {
-            const d = manifestDiff(f.data ?? Buffer.alloc(0), idx.manifests.get(prefix + "package.json"));
-            if (d === null)
-                add("manifest-normalized", f.path, "only npm-normalised fields differ");
+            const d = manifestCompare(f.data ?? Buffer.alloc(0), idx.manifests.get(prefix + "package.json"));
+            if (d.keys.length === 0) {
+                add("manifest-normalized", f.path, d.notes.length ? d.notes.join("; ") : "only npm-normalised fields differ");
+                manifestNotes.push(...d.notes);
+            }
             else
-                add("manifest-diff", f.path, `differs in: ${d.keys.join(", ")}${d.hint ? ` (${d.hint})` : ""}`);
+                add("manifest-diff", f.path, `differs in: ${d.keys.join(", ")}${d.notes.length ? ` (explained: ${d.notes.join("; ")})` : ""}`);
             continue;
         }
         if (rf && f.data && sha(lfNormalize(f.data)) === rf.sha256Lf) {
@@ -112,6 +168,13 @@ export function classifyTarball(files, dir, idx, scripts) {
             continue;
         }
         if (rf) {
+            const rb = cx.repoBytes?.get(prefix + f.path);
+            if (rb && f.data && cx.tarballVersion && cx.repoVersion && stamped(f.data, rb, cx.tarballVersion, cx.repoVersion)) {
+                add("version-stamped", f.path, `identical to the commit once version ${cx.repoVersion} is read as ${cx.tarballVersion}`);
+                continue;
+            }
+            if (!cx.repoBytes && f.data && cx.tarballVersion && cx.repoVersion && cx.tarballVersion !== cx.repoVersion && f.data.includes(cx.tarballVersion))
+                stampCandidates.push(prefix + f.path);
             add("modified", f.path, `bytes differ from ${prefix + f.path} (tarball ${f.size} B, source ${rf.size} B)`);
             continue;
         }
@@ -120,10 +183,14 @@ export function classifyTarball(files, dir, idx, scripts) {
             add("copied", f.path, `identical to ${orig} in the repository`);
             continue;
         }
-        // not in repo: build output?
+        // not in the repo: bundled dependency or build output?
+        if (cx.bundled && f.path.startsWith("node_modules/")) {
+            add("bundled-dependency", f.path);
+            continue;
+        }
         const referencedByInstallScript = lifecycleText.includes(f.path) || lifecycleText.includes("./" + f.path);
-        const first = f.path.split("/")[0];
-        const inOutDir = f.path.includes("/") && OUTPUT_DIRS.has(first);
+        const segs = f.path.split("/");
+        const inOutDir = segs.length > 1 && segs.slice(0, -1).some((s) => OUTPUT_DIRS.has(s));
         const counterpart = hasCounterpart(f.path, prefix, idx);
         if (buildScript && !referencedByInstallScript && (inOutDir || counterpart)) {
             add("build-output", f.path, counterpart ? undefined : "no source counterpart found");
@@ -133,14 +200,13 @@ export function classifyTarball(files, dir, idx, scripts) {
         }
         add("unexplained", f.path, referencedByInstallScript ? "not in repository and run by an install script" : buildScript ? "not in repository and not in a build output directory" : "not in repository and package has no build script");
     }
-    return { counts, total: files.length, findings, buildOutputUnmapped: unmapped, hasBuildScript: buildScript };
+    return { counts, total: files.length, findings, buildOutputUnmapped: unmapped, hasBuildScript: buildScript, manifestNotes, stampCandidates };
 }
 function hasCounterpart(p, prefix, idx) {
     let rest = p;
     const segs = p.split("/");
     if (segs.length > 1 && OUTPUT_DIRS.has(segs[0]))
         rest = segs.slice(1).join("/");
-    // strip .d.ts / .map / .js etc to a stem
     const stem = rest.replace(/\.map$/, "").replace(/\.d\.[mc]?ts$/, "").replace(/\.[mc]?jsx?$/, "");
     for (const sd of SRC_DIRS)
         for (const ext of SOURCE_EXTS)

@@ -18,7 +18,7 @@ export function renderCheck(r, confirm) {
     L.push(`  commit     : ${r.p3.commit ? `${r.p3.commit.slice(0, 12)} via ${r.p3.basis}${r.p3.tag ? ` (${r.p3.tag})` : ""}` : "(none)"}`);
     if (r.p4?.status === "compared" && r.p4.counts) {
         const k = r.p4.counts;
-        L.push(`  files      : ${r.p4.total} in tarball: ${k.identical} identical, ${k["eol-only"] + k.copied + k["manifest-normalized"]} explained copies/normalised, ${k["build-output"]} build output (unverified)` +
+        L.push(`  files      : ${r.p4.total} in tarball: ${k.identical} identical, ${k["eol-only"] + k.copied + k["manifest-normalized"] + k["version-stamped"]} explained copies/normalised, ${k["build-output"] + k["bundled-dependency"]} build output or bundled (unverified)` +
             `, ${k.modified + k.unexplained + k["manifest-diff"]} flagged`);
     }
     else if (r.p4)
