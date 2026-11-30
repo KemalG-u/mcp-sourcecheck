@@ -1,5 +1,5 @@
 name: mcp-sourcecheck verify
-description: Fail the job when a pinned MCP server package (npm integrity, source commit, attestation) has drifted from its mcp-sourcecheck lock file.
+description: Fail CI when a pinned MCP server's npm package drifts from its mcp-sourcecheck lock (integrity, commit, attestation).
 author: KemalG-u
 branding:
   icon: shield
