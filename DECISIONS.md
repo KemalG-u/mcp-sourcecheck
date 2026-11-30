@@ -61,5 +61,5 @@ tests use only fixture files.
 
 ## D9. Naming policy for the bench (decided by the maintainer)
 README shows totals and positive examples only. `bench/results.json` has the full named list, restricted to byte-level
-facts (which path differs, which commit) plus the command that reproduces the row. No row says "unexplained"; anything
+facts (which path differs, which commit) plus the command that reproduces the row. No row says "unexplained"; files the tool cannot find in the source are classed `not-in-source` and anything
 the tool cannot explain is `needs-review`, and each such row was re-checked a second time before it was written down.

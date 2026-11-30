@@ -206,7 +206,7 @@ const rows = top.map((t, i) => {
     commitBasis: r.p3.basis,
     repository: r.p1.repo,
     directory: r.p1.directory,
-    files: r.p4?.status === "compared" ? { total: r.p4.total, verified: r.p4.verifiedFiles, buildOutput: r.p4.buildOutputFiles, flagged: c.modified + c.unexplained + c["manifest-diff"] } : null,
+    files: r.p4?.status === "compared" ? { total: r.p4.total, verified: r.p4.verifiedFiles, buildOutput: r.p4.buildOutputFiles, flagged: c.modified + c["not-in-source"] + c["manifest-diff"] } : null,
     reasons: r.reasons,
     mismatch: r.mismatch ? { kind: r.mismatch.kind, review: "needs-review", files: r.mismatch.files.map((x) => ({ path: x.path, class: x.class, detail: x.detail })) } : undefined,
     dismissedAfterSecondVerification: r.dismissedMismatch ? r.dismissedMismatch.files.map((x) => ({ path: x.path, class: x.class })) : undefined,

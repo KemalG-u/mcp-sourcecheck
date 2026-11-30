@@ -178,15 +178,15 @@
         "flagged": 1
       },
       "reasons": [
-        "1 of 577 tarball files do not correspond to commit 1642ef2386 (unexplained); needs review"
+        "1 of 577 tarball files do not correspond to commit 1642ef2386 (not-in-source); needs review"
       ],
       "mismatch": {
-        "kind": "unexplained-files",
+        "kind": "files-not-in-source",
         "review": "needs-review",
         "files": [
           {
             "path": "README.md",
-            "class": "unexplained",
+            "class": "not-in-source",
             "detail": "not in repository and not in a build output directory"
           }
         ]
@@ -196,7 +196,7 @@
         "files": [
           {
             "path": "README.md",
-            "class": "unexplained",
+            "class": "not-in-source",
             "reproduced": true,
             "detail": "no such path and no identical blob anywhere in the commit"
           }
@@ -295,20 +295,20 @@
         "flagged": 2
       },
       "reasons": [
-        "2 of 736 tarball files do not correspond to commit 8c0ef393ab (unexplained); needs review"
+        "2 of 736 tarball files do not correspond to commit 8c0ef393ab (not-in-source); needs review"
       ],
       "mismatch": {
-        "kind": "unexplained-files",
+        "kind": "files-not-in-source",
         "review": "needs-review",
         "files": [
           {
             "path": "conformance.json",
-            "class": "unexplained",
+            "class": "not-in-source",
             "detail": "not in repository and not in a build output directory"
           },
           {
             "path": "data.json",
-            "class": "unexplained",
+            "class": "not-in-source",
             "detail": "not in repository and not in a build output directory"
           }
         ]
@@ -318,13 +318,13 @@
         "files": [
           {
             "path": "conformance.json",
-            "class": "unexplained",
+            "class": "not-in-source",
             "reproduced": true,
             "detail": "no such path and no identical blob anywhere in the commit"
           },
           {
             "path": "data.json",
-            "class": "unexplained",
+            "class": "not-in-source",
             "reproduced": true,
             "detail": "no such path and no identical blob anywhere in the commit"
           }
@@ -390,15 +390,15 @@
         "flagged": 1
       },
       "reasons": [
-        "1 of 311 tarball files do not correspond to commit 5b14ca7edd (unexplained); needs review"
+        "1 of 311 tarball files do not correspond to commit 5b14ca7edd (not-in-source); needs review"
       ],
       "mismatch": {
-        "kind": "unexplained-files",
+        "kind": "files-not-in-source",
         "review": "needs-review",
         "files": [
           {
             "path": "dist/npm-scripts/verify-ripgrep.js",
-            "class": "unexplained",
+            "class": "not-in-source",
             "detail": "not in repository and run by an install script"
           }
         ]
@@ -408,7 +408,7 @@
         "files": [
           {
             "path": "dist/npm-scripts/verify-ripgrep.js",
-            "class": "unexplained",
+            "class": "not-in-source",
             "reproduced": true,
             "detail": "no such path and no identical blob anywhere in the commit"
           }
@@ -439,7 +439,7 @@
         "flagged": 15
       },
       "reasons": [
-        "15 of 501 tarball files do not correspond to commit 3a70970868 (modified, unexplained, manifest-diff); needs review"
+        "15 of 501 tarball files do not correspond to commit 3a70970868 (modified, not-in-source, manifest-diff); needs review"
       ],
       "mismatch": {
         "kind": "modified-files",
@@ -457,17 +457,17 @@
           },
           {
             "path": "wrapper_dist/bootstrap.js",
-            "class": "unexplained",
+            "class": "not-in-source",
             "detail": "not in repository and run by an install script"
           },
           {
             "path": "wrapper_dist/common.js",
-            "class": "unexplained",
+            "class": "not-in-source",
             "detail": "not in repository and not in a build output directory"
           },
           {
             "path": "wrapper_dist/index.js",
-            "class": "unexplained",
+            "class": "not-in-source",
             "detail": "not in repository and not in a build output directory"
           },
           {
@@ -487,37 +487,37 @@
           },
           {
             "path": "wrapper_dist/bootstrap.js.map",
-            "class": "unexplained",
+            "class": "not-in-source",
             "detail": "not in repository and not in a build output directory"
           },
           {
             "path": "wrapper_dist/common.js.map",
-            "class": "unexplained",
+            "class": "not-in-source",
             "detail": "not in repository and not in a build output directory"
           },
           {
             "path": "wrapper_dist/index.js.map",
-            "class": "unexplained",
+            "class": "not-in-source",
             "detail": "not in repository and not in a build output directory"
           },
           {
             "path": "wrapper_dist/bootstrap.d.ts",
-            "class": "unexplained",
+            "class": "not-in-source",
             "detail": "not in repository and not in a build output directory"
           },
           {
             "path": "wrapper_dist/common.d.ts",
-            "class": "unexplained",
+            "class": "not-in-source",
             "detail": "not in repository and not in a build output directory"
           },
           {
             "path": "wrapper_dist/index.d.ts",
-            "class": "unexplained",
+            "class": "not-in-source",
             "detail": "not in repository and not in a build output directory"
           },
           {
             "path": "tsconfig.tsbuildinfo",
-            "class": "unexplained",
+            "class": "not-in-source",
             "detail": "not in repository and not in a build output directory"
           }
         ]
@@ -539,19 +539,19 @@
           },
           {
             "path": "wrapper_dist/bootstrap.js",
-            "class": "unexplained",
+            "class": "not-in-source",
             "reproduced": true,
             "detail": "no such path and no identical blob anywhere in the commit"
           },
           {
             "path": "wrapper_dist/common.js",
-            "class": "unexplained",
+            "class": "not-in-source",
             "reproduced": true,
             "detail": "no such path and no identical blob anywhere in the commit"
           },
           {
             "path": "wrapper_dist/index.js",
-            "class": "unexplained",
+            "class": "not-in-source",
             "reproduced": true,
             "detail": "no such path and no identical blob anywhere in the commit"
           },
@@ -575,43 +575,43 @@
           },
           {
             "path": "wrapper_dist/bootstrap.js.map",
-            "class": "unexplained",
+            "class": "not-in-source",
             "reproduced": true,
             "detail": "no such path and no identical blob anywhere in the commit"
           },
           {
             "path": "wrapper_dist/common.js.map",
-            "class": "unexplained",
+            "class": "not-in-source",
             "reproduced": true,
             "detail": "no such path and no identical blob anywhere in the commit"
           },
           {
             "path": "wrapper_dist/index.js.map",
-            "class": "unexplained",
+            "class": "not-in-source",
             "reproduced": true,
             "detail": "no such path and no identical blob anywhere in the commit"
           },
           {
             "path": "wrapper_dist/bootstrap.d.ts",
-            "class": "unexplained",
+            "class": "not-in-source",
             "reproduced": true,
             "detail": "no such path and no identical blob anywhere in the commit"
           },
           {
             "path": "wrapper_dist/common.d.ts",
-            "class": "unexplained",
+            "class": "not-in-source",
             "reproduced": true,
             "detail": "no such path and no identical blob anywhere in the commit"
           },
           {
             "path": "wrapper_dist/index.d.ts",
-            "class": "unexplained",
+            "class": "not-in-source",
             "reproduced": true,
             "detail": "no such path and no identical blob anywhere in the commit"
           },
           {
             "path": "tsconfig.tsbuildinfo",
-            "class": "unexplained",
+            "class": "not-in-source",
             "reproduced": true,
             "detail": "no such path and no identical blob anywhere in the commit"
           }
@@ -642,15 +642,15 @@
         "flagged": 3
       },
       "reasons": [
-        "3 of 4746 tarball files do not correspond to commit 7c101bdb0e (unexplained, manifest-diff); needs review"
+        "3 of 4746 tarball files do not correspond to commit 7c101bdb0e (not-in-source, manifest-diff); needs review"
       ],
       "mismatch": {
-        "kind": "unexplained-files",
+        "kind": "files-not-in-source",
         "review": "needs-review",
         "files": [
           {
             "path": "internal/tslib.js",
-            "class": "unexplained",
+            "class": "not-in-source",
             "detail": "not in repository and not in a build output directory"
           },
           {
@@ -660,7 +660,7 @@
           },
           {
             "path": "internal/tslib.mjs",
-            "class": "unexplained",
+            "class": "not-in-source",
             "detail": "not in repository and not in a build output directory"
           }
         ]
@@ -670,7 +670,7 @@
         "files": [
           {
             "path": "internal/tslib.js",
-            "class": "unexplained",
+            "class": "not-in-source",
             "reproduced": true,
             "detail": "no such path and no identical blob anywhere in the commit"
           },
@@ -682,7 +682,7 @@
           },
           {
             "path": "internal/tslib.mjs",
-            "class": "unexplained",
+            "class": "not-in-source",
             "reproduced": true,
             "detail": "no such path and no identical blob anywhere in the commit"
           }
@@ -747,15 +747,15 @@
         "flagged": 3
       },
       "reasons": [
-        "3 of 10490 tarball files do not correspond to commit 8bb01b514a (unexplained, manifest-diff); needs review"
+        "3 of 10490 tarball files do not correspond to commit 8bb01b514a (not-in-source, manifest-diff); needs review"
       ],
       "mismatch": {
-        "kind": "unexplained-files",
+        "kind": "files-not-in-source",
         "review": "needs-review",
         "files": [
           {
             "path": "npm-shrinkwrap.json",
-            "class": "unexplained",
+            "class": "not-in-source",
             "detail": "not in repository and not in a build output directory"
           },
           {
@@ -765,7 +765,7 @@
           },
           {
             "path": "skills/reverse-engineer-anything/SKILL.md",
-            "class": "unexplained",
+            "class": "not-in-source",
             "detail": "not in repository and not in a build output directory"
           }
         ]
@@ -775,7 +775,7 @@
         "files": [
           {
             "path": "npm-shrinkwrap.json",
-            "class": "unexplained",
+            "class": "not-in-source",
             "reproduced": true,
             "detail": "no such path and no identical blob anywhere in the commit"
           },
@@ -787,7 +787,7 @@
           },
           {
             "path": "skills/reverse-engineer-anything/SKILL.md",
-            "class": "unexplained",
+            "class": "not-in-source",
             "reproduced": true,
             "detail": "no such path and no identical blob anywhere in the commit"
           }
@@ -1011,190 +1011,190 @@
         "flagged": 36
       },
       "reasons": [
-        "36 of 136 tarball files do not correspond to commit b3cbe2e4a0 (unexplained); needs review"
+        "36 of 136 tarball files do not correspond to commit b3cbe2e4a0 (not-in-source); needs review"
       ],
       "mismatch": {
-        "kind": "unexplained-files",
+        "kind": "files-not-in-source",
         "review": "needs-review",
         "files": [
           {
             "path": "assets/trace-processor/LICENSE",
-            "class": "unexplained",
+            "class": "not-in-source",
             "detail": "not in repository and not in a build output directory"
           },
           {
             "path": "assets/trace-processor/engine_bundle.node.js",
-            "class": "unexplained",
+            "class": "not-in-source",
             "detail": "not in repository and not in a build output directory"
           },
           {
             "path": "assets/trace-processor/trace_processor.wasm",
-            "class": "unexplained",
+            "class": "not-in-source",
             "detail": "not in repository and not in a build output directory"
           },
           {
             "path": "bin/argent-android-devtools-0.4.0.apk",
-            "class": "unexplained",
+            "class": "not-in-source",
             "detail": "not in repository and not in a build output directory"
           },
           {
             "path": "bin/darwin/argent-macos-helper",
-            "class": "unexplained",
+            "class": "not-in-source",
             "detail": "not in repository and not in a build output directory"
           },
           {
             "path": "bin/darwin/ax-service",
-            "class": "unexplained",
+            "class": "not-in-source",
             "detail": "not in repository and not in a build output directory"
           },
           {
             "path": "bin/darwin/simulator-server",
-            "class": "unexplained",
+            "class": "not-in-source",
             "detail": "not in repository and not in a build output directory"
           },
           {
             "path": "bin/darwin/tvos-ax-service",
-            "class": "unexplained",
+            "class": "not-in-source",
             "detail": "not in repository and not in a build output directory"
           },
           {
             "path": "bin/darwin/tvos-hid-daemon",
-            "class": "unexplained",
+            "class": "not-in-source",
             "detail": "not in repository and not in a build output directory"
           },
           {
             "path": "bin/linux-arm64/simulator-server",
-            "class": "unexplained",
+            "class": "not-in-source",
             "detail": "not in repository and not in a build output directory"
           },
           {
             "path": "bin/linux/simulator-server",
-            "class": "unexplained",
+            "class": "not-in-source",
             "detail": "not in repository and not in a build output directory"
           },
           {
             "path": "bin/network-inspector/arm64-v8a/libjvmti_network_inspector.so",
-            "class": "unexplained",
+            "class": "not-in-source",
             "detail": "not in repository and not in a build output directory"
           },
           {
             "path": "bin/network-inspector/network-inspector.jar",
-            "class": "unexplained",
+            "class": "not-in-source",
             "detail": "not in repository and not in a build output directory"
           },
           {
             "path": "bin/network-inspector/x86_64/libjvmti_network_inspector.so",
-            "class": "unexplained",
+            "class": "not-in-source",
             "detail": "not in repository and not in a build output directory"
           },
           {
             "path": "bin/resources/android/LICENSE.txt",
-            "class": "unexplained",
+            "class": "not-in-source",
             "detail": "not in repository and not in a build output directory"
           },
           {
             "path": "bin/resources/android/README.md",
-            "class": "unexplained",
+            "class": "not-in-source",
             "detail": "not in repository and not in a build output directory"
           },
           {
             "path": "bin/resources/android/arm64-v8a/libscreen-sharing-agent.so",
-            "class": "unexplained",
+            "class": "not-in-source",
             "detail": "not in repository and not in a build output directory"
           },
           {
             "path": "bin/resources/android/armeabi-v7a/libscreen-sharing-agent.so",
-            "class": "unexplained",
+            "class": "not-in-source",
             "detail": "not in repository and not in a build output directory"
           },
           {
             "path": "bin/resources/android/screen-sharing-agent.jar",
-            "class": "unexplained",
+            "class": "not-in-source",
             "detail": "not in repository and not in a build output directory"
           },
           {
             "path": "bin/resources/android/x86_64/libscreen-sharing-agent.so",
-            "class": "unexplained",
+            "class": "not-in-source",
             "detail": "not in repository and not in a build output directory"
           },
           {
             "path": "bin/tcp/ax-service",
-            "class": "unexplained",
+            "class": "not-in-source",
             "detail": "not in repository and not in a build output directory"
           },
           {
             "path": "bin/win32/simulator-server.exe",
-            "class": "unexplained",
+            "class": "not-in-source",
             "detail": "not in repository and not in a build output directory"
           },
           {
             "path": "dylibs/libArgentAudio.dylib",
-            "class": "unexplained",
+            "class": "not-in-source",
             "detail": "not in repository and not in a build output directory"
           },
           {
             "path": "dylibs/libArgentInjectionBootstrap.dylib",
-            "class": "unexplained",
+            "class": "not-in-source",
             "detail": "not in repository and not in a build output directory"
           },
           {
             "path": "dylibs/libKeyboardPatch.dylib",
-            "class": "unexplained",
+            "class": "not-in-source",
             "detail": "not in repository and not in a build output directory"
           },
           {
             "path": "dylibs/libNativeDevtoolsIos.dylib",
-            "class": "unexplained",
+            "class": "not-in-source",
             "detail": "not in repository and not in a build output directory"
           },
           {
             "path": "dylibs/macos/libArgentInjectionBootstrap.dylib",
-            "class": "unexplained",
+            "class": "not-in-source",
             "detail": "not in repository and not in a build output directory"
           },
           {
             "path": "dylibs/macos/libNativeDevtoolsMacos.dylib",
-            "class": "unexplained",
+            "class": "not-in-source",
             "detail": "not in repository and not in a build output directory"
           },
           {
             "path": "dylibs/tcp/argent-audio-feeder",
-            "class": "unexplained",
+            "class": "not-in-source",
             "detail": "not in repository and not in a build output directory"
           },
           {
             "path": "dylibs/tcp/libArgentAudio.dylib",
-            "class": "unexplained",
+            "class": "not-in-source",
             "detail": "not in repository and not in a build output directory"
           },
           {
             "path": "dylibs/tcp/libArgentInjectionBootstrap.dylib",
-            "class": "unexplained",
+            "class": "not-in-source",
             "detail": "not in repository and not in a build output directory"
           },
           {
             "path": "dylibs/tcp/libKeyboardPatch.dylib",
-            "class": "unexplained",
+            "class": "not-in-source",
             "detail": "not in repository and not in a build output directory"
           },
           {
             "path": "dylibs/tcp/libNativeDevtoolsIos.dylib",
-            "class": "unexplained",
+            "class": "not-in-source",
             "detail": "not in repository and not in a build output directory"
           },
           {
             "path": "dylibs/tvos/libArgentInjectionBootstrap.dylib",
-            "class": "unexplained",
+            "class": "not-in-source",
             "detail": "not in repository and not in a build output directory"
           },
           {
             "path": "dylibs/tvos/libKeyboardPatch.dylib",
-            "class": "unexplained",
+            "class": "not-in-source",
             "detail": "not in repository and not in a build output directory"
           },
           {
             "path": "dylibs/tvos/libNativeDevtoolsIos.dylib",
-            "class": "unexplained",
+            "class": "not-in-source",
             "detail": "not in repository and not in a build output directory"
           }
         ]
@@ -1204,217 +1204,217 @@
         "files": [
           {
             "path": "assets/trace-processor/LICENSE",
-            "class": "unexplained",
+            "class": "not-in-source",
             "reproduced": true,
             "detail": "no such path and no identical blob anywhere in the commit"
           },
           {
             "path": "assets/trace-processor/engine_bundle.node.js",
-            "class": "unexplained",
+            "class": "not-in-source",
             "reproduced": true,
             "detail": "no such path and no identical blob anywhere in the commit"
           },
           {
             "path": "assets/trace-processor/trace_processor.wasm",
-            "class": "unexplained",
+            "class": "not-in-source",
             "reproduced": true,
             "detail": "no such path and no identical blob anywhere in the commit"
           },
           {
             "path": "bin/argent-android-devtools-0.4.0.apk",
-            "class": "unexplained",
+            "class": "not-in-source",
             "reproduced": true,
             "detail": "no such path and no identical blob anywhere in the commit"
           },
           {
             "path": "bin/darwin/argent-macos-helper",
-            "class": "unexplained",
+            "class": "not-in-source",
             "reproduced": true,
             "detail": "no such path and no identical blob anywhere in the commit"
           },
           {
             "path": "bin/darwin/ax-service",
-            "class": "unexplained",
+            "class": "not-in-source",
             "reproduced": true,
             "detail": "no such path and no identical blob anywhere in the commit"
           },
           {
             "path": "bin/darwin/simulator-server",
-            "class": "unexplained",
+            "class": "not-in-source",
             "reproduced": true,
             "detail": "no such path and no identical blob anywhere in the commit"
           },
           {
             "path": "bin/darwin/tvos-ax-service",
-            "class": "unexplained",
+            "class": "not-in-source",
             "reproduced": true,
             "detail": "no such path and no identical blob anywhere in the commit"
           },
           {
             "path": "bin/darwin/tvos-hid-daemon",
-            "class": "unexplained",
+            "class": "not-in-source",
             "reproduced": true,
             "detail": "no such path and no identical blob anywhere in the commit"
           },
           {
             "path": "bin/linux-arm64/simulator-server",
-            "class": "unexplained",
+            "class": "not-in-source",
             "reproduced": true,
             "detail": "no such path and no identical blob anywhere in the commit"
           },
           {
             "path": "bin/linux/simulator-server",
-            "class": "unexplained",
+            "class": "not-in-source",
             "reproduced": true,
             "detail": "no such path and no identical blob anywhere in the commit"
           },
           {
             "path": "bin/network-inspector/arm64-v8a/libjvmti_network_inspector.so",
-            "class": "unexplained",
+            "class": "not-in-source",
             "reproduced": true,
             "detail": "no such path and no identical blob anywhere in the commit"
           },
           {
             "path": "bin/network-inspector/network-inspector.jar",
-            "class": "unexplained",
+            "class": "not-in-source",
             "reproduced": true,
             "detail": "no such path and no identical blob anywhere in the commit"
           },
           {
             "path": "bin/network-inspector/x86_64/libjvmti_network_inspector.so",
-            "class": "unexplained",
+            "class": "not-in-source",
             "reproduced": true,
             "detail": "no such path and no identical blob anywhere in the commit"
           },
           {
             "path": "bin/resources/android/LICENSE.txt",
-            "class": "unexplained",
+            "class": "not-in-source",
             "reproduced": true,
             "detail": "no such path and no identical blob anywhere in the commit"
           },
           {
             "path": "bin/resources/android/README.md",
-            "class": "unexplained",
+            "class": "not-in-source",
             "reproduced": true,
             "detail": "no such path and no identical blob anywhere in the commit"
           },
           {
             "path": "bin/resources/android/arm64-v8a/libscreen-sharing-agent.so",
-            "class": "unexplained",
+            "class": "not-in-source",
             "reproduced": true,
             "detail": "no such path and no identical blob anywhere in the commit"
           },
           {
             "path": "bin/resources/android/armeabi-v7a/libscreen-sharing-agent.so",
-            "class": "unexplained",
+            "class": "not-in-source",
             "reproduced": true,
             "detail": "no such path and no identical blob anywhere in the commit"
           },
           {
             "path": "bin/resources/android/screen-sharing-agent.jar",
-            "class": "unexplained",
+            "class": "not-in-source",
             "reproduced": true,
             "detail": "no such path and no identical blob anywhere in the commit"
           },
           {
             "path": "bin/resources/android/x86_64/libscreen-sharing-agent.so",
-            "class": "unexplained",
+            "class": "not-in-source",
             "reproduced": true,
             "detail": "no such path and no identical blob anywhere in the commit"
           },
           {
             "path": "bin/tcp/ax-service",
-            "class": "unexplained",
+            "class": "not-in-source",
             "reproduced": true,
             "detail": "no such path and no identical blob anywhere in the commit"
           },
           {
             "path": "bin/win32/simulator-server.exe",
-            "class": "unexplained",
+            "class": "not-in-source",
             "reproduced": true,
             "detail": "no such path and no identical blob anywhere in the commit"
           },
           {
             "path": "dylibs/libArgentAudio.dylib",
-            "class": "unexplained",
+            "class": "not-in-source",
             "reproduced": true,
             "detail": "no such path and no identical blob anywhere in the commit"
           },
           {
             "path": "dylibs/libArgentInjectionBootstrap.dylib",
-            "class": "unexplained",
+            "class": "not-in-source",
             "reproduced": true,
             "detail": "no such path and no identical blob anywhere in the commit"
           },
           {
             "path": "dylibs/libKeyboardPatch.dylib",
-            "class": "unexplained",
+            "class": "not-in-source",
             "reproduced": true,
             "detail": "no such path and no identical blob anywhere in the commit"
           },
           {
             "path": "dylibs/libNativeDevtoolsIos.dylib",
-            "class": "unexplained",
+            "class": "not-in-source",
             "reproduced": true,
             "detail": "no such path and no identical blob anywhere in the commit"
           },
           {
             "path": "dylibs/macos/libArgentInjectionBootstrap.dylib",
-            "class": "unexplained",
+            "class": "not-in-source",
             "reproduced": true,
             "detail": "no such path and no identical blob anywhere in the commit"
           },
           {
             "path": "dylibs/macos/libNativeDevtoolsMacos.dylib",
-            "class": "unexplained",
+            "class": "not-in-source",
             "reproduced": true,
             "detail": "no such path and no identical blob anywhere in the commit"
           },
           {
             "path": "dylibs/tcp/argent-audio-feeder",
-            "class": "unexplained",
+            "class": "not-in-source",
             "reproduced": true,
             "detail": "no such path and no identical blob anywhere in the commit"
           },
           {
             "path": "dylibs/tcp/libArgentAudio.dylib",
-            "class": "unexplained",
+            "class": "not-in-source",
             "reproduced": true,
             "detail": "no such path and no identical blob anywhere in the commit"
           },
           {
             "path": "dylibs/tcp/libArgentInjectionBootstrap.dylib",
-            "class": "unexplained",
+            "class": "not-in-source",
             "reproduced": true,
             "detail": "no such path and no identical blob anywhere in the commit"
           },
           {
             "path": "dylibs/tcp/libKeyboardPatch.dylib",
-            "class": "unexplained",
+            "class": "not-in-source",
             "reproduced": true,
             "detail": "no such path and no identical blob anywhere in the commit"
           },
           {
             "path": "dylibs/tcp/libNativeDevtoolsIos.dylib",
-            "class": "unexplained",
+            "class": "not-in-source",
             "reproduced": true,
             "detail": "no such path and no identical blob anywhere in the commit"
           },
           {
             "path": "dylibs/tvos/libArgentInjectionBootstrap.dylib",
-            "class": "unexplained",
+            "class": "not-in-source",
             "reproduced": true,
             "detail": "no such path and no identical blob anywhere in the commit"
           },
           {
             "path": "dylibs/tvos/libKeyboardPatch.dylib",
-            "class": "unexplained",
+            "class": "not-in-source",
             "reproduced": true,
             "detail": "no such path and no identical blob anywhere in the commit"
           },
           {
             "path": "dylibs/tvos/libNativeDevtoolsIos.dylib",
-            "class": "unexplained",
+            "class": "not-in-source",
             "reproduced": true,
             "detail": "no such path and no identical blob anywhere in the commit"
           }
@@ -1824,15 +1824,15 @@
         "flagged": 1
       },
       "reasons": [
-        "1 of 90 tarball files do not correspond to commit a8ba52d1b1 (unexplained); needs review"
+        "1 of 90 tarball files do not correspond to commit a8ba52d1b1 (not-in-source); needs review"
       ],
       "mismatch": {
-        "kind": "unexplained-files",
+        "kind": "files-not-in-source",
         "review": "needs-review",
         "files": [
           {
             "path": "browsers.json",
-            "class": "unexplained",
+            "class": "not-in-source",
             "detail": "not in repository and not in a build output directory"
           }
         ]
@@ -1842,7 +1842,7 @@
         "files": [
           {
             "path": "browsers.json",
-            "class": "unexplained",
+            "class": "not-in-source",
             "reproduced": true,
             "detail": "no such path and no identical blob anywhere in the commit"
           }
@@ -1911,13 +1911,13 @@
         "flagged": 1
       },
       "reasons": [
-        "1 of 4 tarball files do not correspond to commit 3c62d69383 (unexplained); needs review",
+        "1 of 4 tarball files do not correspond to commit 3c62d69383 (not-in-source); needs review",
         "the 1 flagged file(s) did not reproduce when compared with a git fetch of the commit (archive artefact such as export-ignore); first finding dismissed"
       ],
       "dismissedAfterSecondVerification": [
         {
           "path": "main.js",
-          "class": "unexplained"
+          "class": "not-in-source"
         }
       ],
       "secondVerification": {
@@ -1925,7 +1925,7 @@
         "files": [
           {
             "path": "main.js",
-            "class": "unexplained",
+            "class": "not-in-source",
             "reproduced": false,
             "detail": "identical to apps/nxls/src/assets/.gitkeep in git"
           }
@@ -1933,7 +1933,7 @@
       },
       "rebuild": {
         "verdict": "MISMATCH",
-        "status": null,
+        "status": "not-run (verdict MISMATCH on re-check)",
         "detail": null,
         "differingFiles": null,
         "durationMs": null
@@ -2193,15 +2193,15 @@
         "flagged": 1
       },
       "reasons": [
-        "1 of 47 tarball files do not correspond to commit 3a41ab26f7 (unexplained); needs review"
+        "1 of 47 tarball files do not correspond to commit 3a41ab26f7 (not-in-source); needs review"
       ],
       "mismatch": {
-        "kind": "unexplained-files",
+        "kind": "files-not-in-source",
         "review": "needs-review",
         "files": [
           {
             "path": "README.md-draft",
-            "class": "unexplained",
+            "class": "not-in-source",
             "detail": "not in repository and not in a build output directory"
           }
         ]
@@ -2211,7 +2211,7 @@
         "files": [
           {
             "path": "README.md-draft",
-            "class": "unexplained",
+            "class": "not-in-source",
             "reproduced": true,
             "detail": "no such path and no identical blob anywhere in the commit"
           }
@@ -2695,169 +2695,169 @@
         "flagged": 40
       },
       "reasons": [
-        "40 of 1197 tarball files do not correspond to commit 7bdf1ae3fe (unexplained); needs review",
+        "40 of 1197 tarball files do not correspond to commit 7bdf1ae3fe (not-in-source); needs review",
         "the 40 flagged file(s) did not reproduce when compared with a git fetch of the commit (archive artefact such as export-ignore); first finding dismissed"
       ],
       "dismissedAfterSecondVerification": [
         {
           "path": "AGENTS.md",
-          "class": "unexplained"
+          "class": "not-in-source"
         },
         {
           "path": "CLAUDE.md",
-          "class": "unexplained"
+          "class": "not-in-source"
         },
         {
           "path": "biome.json",
-          "class": "unexplained"
+          "class": "not-in-source"
         },
         {
           "path": "scripts/build-changelog.ts",
-          "class": "unexplained"
+          "class": "not-in-source"
         },
         {
           "path": "scripts/build.ts",
-          "class": "unexplained"
+          "class": "not-in-source"
         },
         {
           "path": "scripts/check-dependency-specifiers.ts",
-          "class": "unexplained"
+          "class": "not-in-source"
         },
         {
           "path": "scripts/check-docs-sync.ts",
-          "class": "unexplained"
+          "class": "not-in-source"
         },
         {
           "path": "scripts/check-framework-antipatterns.ts",
-          "class": "unexplained"
+          "class": "not-in-source"
         },
         {
           "path": "scripts/check-skill-versions.ts",
-          "class": "unexplained"
+          "class": "not-in-source"
         },
         {
           "path": "scripts/check-skills-sync.ts",
-          "class": "unexplained"
+          "class": "not-in-source"
         },
         {
           "path": "scripts/clean-mcpb.ts",
-          "class": "unexplained"
+          "class": "not-in-source"
         },
         {
           "path": "scripts/clean.ts",
-          "class": "unexplained"
+          "class": "not-in-source"
         },
         {
           "path": "scripts/devcheck.ts",
-          "class": "unexplained"
+          "class": "not-in-source"
         },
         {
           "path": "scripts/install-otel.ts",
-          "class": "unexplained"
+          "class": "not-in-source"
         },
         {
           "path": "scripts/lint-mcp.ts",
-          "class": "unexplained"
+          "class": "not-in-source"
         },
         {
           "path": "scripts/lint-packaging.ts",
-          "class": "unexplained"
+          "class": "not-in-source"
         },
         {
           "path": "scripts/list-skills.ts",
-          "class": "unexplained"
+          "class": "not-in-source"
         },
         {
           "path": "scripts/prune-musl-packages.ts",
-          "class": "unexplained"
+          "class": "not-in-source"
         },
         {
           "path": "scripts/release-github.ts",
-          "class": "unexplained"
+          "class": "not-in-source"
         },
         {
           "path": "scripts/tree.ts",
-          "class": "unexplained"
+          "class": "not-in-source"
         },
         {
           "path": "templates/.env.example",
-          "class": "unexplained"
+          "class": "not-in-source"
         },
         {
           "path": "templates/.github/CODE_OF_CONDUCT.md",
-          "class": "unexplained"
+          "class": "not-in-source"
         },
         {
           "path": "templates/.github/CONTRIBUTING.md",
-          "class": "unexplained"
+          "class": "not-in-source"
         },
         {
           "path": "templates/.github/ISSUE_TEMPLATE/bug_report.yml",
-          "class": "unexplained"
+          "class": "not-in-source"
         },
         {
           "path": "templates/.github/ISSUE_TEMPLATE/config.yml",
-          "class": "unexplained"
+          "class": "not-in-source"
         },
         {
           "path": "templates/.github/ISSUE_TEMPLATE/feature_request.yml",
-          "class": "unexplained"
+          "class": "not-in-source"
         },
         {
           "path": "templates/.github/SECURITY.md",
-          "class": "unexplained"
+          "class": "not-in-source"
         },
         {
           "path": "templates/.github/workflows/codeql.yml",
-          "class": "unexplained"
+          "class": "not-in-source"
         },
         {
           "path": "templates/.vscode/extensions.json",
-          "class": "unexplained"
+          "class": "not-in-source"
         },
         {
           "path": "templates/.vscode/settings.json",
-          "class": "unexplained"
+          "class": "not-in-source"
         },
         {
           "path": "templates/AGENTS.md",
-          "class": "unexplained"
+          "class": "not-in-source"
         },
         {
           "path": "templates/CLAUDE.md",
-          "class": "unexplained"
+          "class": "not-in-source"
         },
         {
           "path": "templates/Dockerfile",
-          "class": "unexplained"
+          "class": "not-in-source"
         },
         {
           "path": "templates/tests/fuzz/echo-tool.fuzz.test.ts",
-          "class": "unexplained"
+          "class": "not-in-source"
         },
         {
           "path": "templates/tests/integration/echo-contract.int.test.ts",
-          "class": "unexplained"
+          "class": "not-in-source"
         },
         {
           "path": "templates/tests/prompts/echo.prompt.test.ts",
-          "class": "unexplained"
+          "class": "not-in-source"
         },
         {
           "path": "templates/tests/resources/echo.resource.test.ts",
-          "class": "unexplained"
+          "class": "not-in-source"
         },
         {
           "path": "templates/tests/smoke/definitions.smoke.test.ts",
-          "class": "unexplained"
+          "class": "not-in-source"
         },
         {
           "path": "templates/tests/tools/echo.tool.test.ts",
-          "class": "unexplained"
+          "class": "not-in-source"
         },
         {
           "path": "templates/vitest.config.ts",
-          "class": "unexplained"
+          "class": "not-in-source"
         }
       ],
       "secondVerification": {
@@ -2865,241 +2865,241 @@
         "files": [
           {
             "path": "AGENTS.md",
-            "class": "unexplained",
+            "class": "not-in-source",
             "reproduced": false,
             "detail": "git blob is byte-identical to the tarball file"
           },
           {
             "path": "CLAUDE.md",
-            "class": "unexplained",
+            "class": "not-in-source",
             "reproduced": false,
             "detail": "git blob is byte-identical to the tarball file"
           },
           {
             "path": "biome.json",
-            "class": "unexplained",
+            "class": "not-in-source",
             "reproduced": false,
             "detail": "git blob is byte-identical to the tarball file"
           },
           {
             "path": "scripts/build-changelog.ts",
-            "class": "unexplained",
+            "class": "not-in-source",
             "reproduced": false,
             "detail": "git blob is byte-identical to the tarball file"
           },
           {
             "path": "scripts/build.ts",
-            "class": "unexplained",
+            "class": "not-in-source",
             "reproduced": false,
             "detail": "git blob is byte-identical to the tarball file"
           },
           {
             "path": "scripts/check-dependency-specifiers.ts",
-            "class": "unexplained",
+            "class": "not-in-source",
             "reproduced": false,
             "detail": "git blob is byte-identical to the tarball file"
           },
           {
             "path": "scripts/check-docs-sync.ts",
-            "class": "unexplained",
+            "class": "not-in-source",
             "reproduced": false,
             "detail": "git blob is byte-identical to the tarball file"
           },
           {
             "path": "scripts/check-framework-antipatterns.ts",
-            "class": "unexplained",
+            "class": "not-in-source",
             "reproduced": false,
             "detail": "git blob is byte-identical to the tarball file"
           },
           {
             "path": "scripts/check-skill-versions.ts",
-            "class": "unexplained",
+            "class": "not-in-source",
             "reproduced": false,
             "detail": "git blob is byte-identical to the tarball file"
           },
           {
             "path": "scripts/check-skills-sync.ts",
-            "class": "unexplained",
+            "class": "not-in-source",
             "reproduced": false,
             "detail": "git blob is byte-identical to the tarball file"
           },
           {
             "path": "scripts/clean-mcpb.ts",
-            "class": "unexplained",
+            "class": "not-in-source",
             "reproduced": false,
             "detail": "git blob is byte-identical to the tarball file"
           },
           {
             "path": "scripts/clean.ts",
-            "class": "unexplained",
+            "class": "not-in-source",
             "reproduced": false,
             "detail": "git blob is byte-identical to the tarball file"
           },
           {
             "path": "scripts/devcheck.ts",
-            "class": "unexplained",
+            "class": "not-in-source",
             "reproduced": false,
             "detail": "git blob is byte-identical to the tarball file"
           },
           {
             "path": "scripts/install-otel.ts",
-            "class": "unexplained",
+            "class": "not-in-source",
             "reproduced": false,
             "detail": "git blob is byte-identical to the tarball file"
           },
           {
             "path": "scripts/lint-mcp.ts",
-            "class": "unexplained",
+            "class": "not-in-source",
             "reproduced": false,
             "detail": "git blob is byte-identical to the tarball file"
           },
           {
             "path": "scripts/lint-packaging.ts",
-            "class": "unexplained",
+            "class": "not-in-source",
             "reproduced": false,
             "detail": "git blob is byte-identical to the tarball file"
           },
           {
             "path": "scripts/list-skills.ts",
-            "class": "unexplained",
+            "class": "not-in-source",
             "reproduced": false,
             "detail": "git blob is byte-identical to the tarball file"
           },
           {
             "path": "scripts/prune-musl-packages.ts",
-            "class": "unexplained",
+            "class": "not-in-source",
             "reproduced": false,
             "detail": "git blob is byte-identical to the tarball file"
           },
           {
             "path": "scripts/release-github.ts",
-            "class": "unexplained",
+            "class": "not-in-source",
             "reproduced": false,
             "detail": "git blob is byte-identical to the tarball file"
           },
           {
             "path": "scripts/tree.ts",
-            "class": "unexplained",
+            "class": "not-in-source",
             "reproduced": false,
             "detail": "git blob is byte-identical to the tarball file"
           },
           {
             "path": "templates/.env.example",
-            "class": "unexplained",
+            "class": "not-in-source",
             "reproduced": false,
             "detail": "git blob is byte-identical to the tarball file"
           },
           {
             "path": "templates/.github/CODE_OF_CONDUCT.md",
-            "class": "unexplained",
+            "class": "not-in-source",
             "reproduced": false,
             "detail": "git blob is byte-identical to the tarball file"
           },
           {
             "path": "templates/.github/CONTRIBUTING.md",
-            "class": "unexplained",
+            "class": "not-in-source",
             "reproduced": false,
             "detail": "git blob is byte-identical to the tarball file"
           },
           {
             "path": "templates/.github/ISSUE_TEMPLATE/bug_report.yml",
-            "class": "unexplained",
+            "class": "not-in-source",
             "reproduced": false,
             "detail": "git blob is byte-identical to the tarball file"
           },
           {
             "path": "templates/.github/ISSUE_TEMPLATE/config.yml",
-            "class": "unexplained",
+            "class": "not-in-source",
             "reproduced": false,
             "detail": "git blob is byte-identical to the tarball file"
           },
           {
             "path": "templates/.github/ISSUE_TEMPLATE/feature_request.yml",
-            "class": "unexplained",
+            "class": "not-in-source",
             "reproduced": false,
             "detail": "git blob is byte-identical to the tarball file"
           },
           {
             "path": "templates/.github/SECURITY.md",
-            "class": "unexplained",
+            "class": "not-in-source",
             "reproduced": false,
             "detail": "git blob is byte-identical to the tarball file"
           },
           {
             "path": "templates/.github/workflows/codeql.yml",
-            "class": "unexplained",
+            "class": "not-in-source",
             "reproduced": false,
             "detail": "git blob is byte-identical to the tarball file"
           },
           {
             "path": "templates/.vscode/extensions.json",
-            "class": "unexplained",
+            "class": "not-in-source",
             "reproduced": false,
             "detail": "git blob is byte-identical to the tarball file"
           },
           {
             "path": "templates/.vscode/settings.json",
-            "class": "unexplained",
+            "class": "not-in-source",
             "reproduced": false,
             "detail": "git blob is byte-identical to the tarball file"
           },
           {
             "path": "templates/AGENTS.md",
-            "class": "unexplained",
+            "class": "not-in-source",
             "reproduced": false,
             "detail": "git blob is byte-identical to the tarball file"
           },
           {
             "path": "templates/CLAUDE.md",
-            "class": "unexplained",
+            "class": "not-in-source",
             "reproduced": false,
             "detail": "git blob is byte-identical to the tarball file"
           },
           {
             "path": "templates/Dockerfile",
-            "class": "unexplained",
+            "class": "not-in-source",
             "reproduced": false,
             "detail": "git blob is byte-identical to the tarball file"
           },
           {
             "path": "templates/tests/fuzz/echo-tool.fuzz.test.ts",
-            "class": "unexplained",
+            "class": "not-in-source",
             "reproduced": false,
             "detail": "git blob is byte-identical to the tarball file"
           },
           {
             "path": "templates/tests/integration/echo-contract.int.test.ts",
-            "class": "unexplained",
+            "class": "not-in-source",
             "reproduced": false,
             "detail": "git blob is byte-identical to the tarball file"
           },
           {
             "path": "templates/tests/prompts/echo.prompt.test.ts",
-            "class": "unexplained",
+            "class": "not-in-source",
             "reproduced": false,
             "detail": "git blob is byte-identical to the tarball file"
           },
           {
             "path": "templates/tests/resources/echo.resource.test.ts",
-            "class": "unexplained",
+            "class": "not-in-source",
             "reproduced": false,
             "detail": "git blob is byte-identical to the tarball file"
           },
           {
             "path": "templates/tests/smoke/definitions.smoke.test.ts",
-            "class": "unexplained",
+            "class": "not-in-source",
             "reproduced": false,
             "detail": "git blob is byte-identical to the tarball file"
           },
           {
             "path": "templates/tests/tools/echo.tool.test.ts",
-            "class": "unexplained",
+            "class": "not-in-source",
             "reproduced": false,
             "detail": "git blob is byte-identical to the tarball file"
           },
           {
             "path": "templates/vitest.config.ts",
-            "class": "unexplained",
+            "class": "not-in-source",
             "reproduced": false,
             "detail": "git blob is byte-identical to the tarball file"
           }
@@ -3363,15 +3363,15 @@
         "flagged": 1
       },
       "reasons": [
-        "1 of 26 tarball files do not correspond to commit 380f2eef23 (unexplained); needs review"
+        "1 of 26 tarball files do not correspond to commit 380f2eef23 (not-in-source); needs review"
       ],
       "mismatch": {
-        "kind": "unexplained-files",
+        "kind": "files-not-in-source",
         "review": "needs-review",
         "files": [
           {
             "path": "tools.json",
-            "class": "unexplained",
+            "class": "not-in-source",
             "detail": "not in repository and not in a build output directory"
           }
         ]
@@ -3381,7 +3381,7 @@
         "files": [
           {
             "path": "tools.json",
-            "class": "unexplained",
+            "class": "not-in-source",
             "reproduced": true,
             "detail": "no such path and no identical blob anywhere in the commit"
           }
@@ -3586,220 +3586,220 @@
         "flagged": 42
       },
       "reasons": [
-        "42 of 45 tarball files do not correspond to commit 51eae8b01b (unexplained); needs review"
+        "42 of 45 tarball files do not correspond to commit 51eae8b01b (not-in-source); needs review"
       ],
       "mismatch": {
-        "kind": "unexplained-files",
+        "kind": "files-not-in-source",
         "review": "needs-review",
         "files": [
           {
             "path": "server/api.js",
-            "class": "unexplained",
+            "class": "not-in-source",
             "detail": "not in repository and not in a build output directory"
           },
           {
             "path": "server/http.js",
-            "class": "unexplained",
+            "class": "not-in-source",
             "detail": "not in repository and not in a build output directory"
           },
           {
             "path": "server/index.js",
-            "class": "unexplained",
+            "class": "not-in-source",
             "detail": "not in repository and not in a build output directory"
           },
           {
             "path": "server/skills.js",
-            "class": "unexplained",
+            "class": "not-in-source",
             "detail": "not in repository and not in a build output directory"
           },
           {
             "path": "server/tools.js",
-            "class": "unexplained",
+            "class": "not-in-source",
             "detail": "not in repository and not in a build output directory"
           },
           {
             "path": "server/skills/analytics/references/analytics-explore.md",
-            "class": "unexplained",
+            "class": "not-in-source",
             "detail": "not in repository and not in a build output directory"
           },
           {
             "path": "server/skills/analytics/references/dashboard-create.md",
-            "class": "unexplained",
+            "class": "not-in-source",
             "detail": "not in repository and not in a build output directory"
           },
           {
             "path": "server/skills/analytics/references/dashboard-edit.md",
-            "class": "unexplained",
+            "class": "not-in-source",
             "detail": "not in repository and not in a build output directory"
           },
           {
             "path": "server/skills/experiments/references/experiment-analyze.md",
-            "class": "unexplained",
+            "class": "not-in-source",
             "detail": "not in repository and not in a build output directory"
           },
           {
             "path": "server/skills/experiments/references/experiment-brainstorm.md",
-            "class": "unexplained",
+            "class": "not-in-source",
             "detail": "not in repository and not in a build output directory"
           },
           {
             "path": "server/skills/experiments/references/experiment-design.md",
-            "class": "unexplained",
+            "class": "not-in-source",
             "detail": "not in repository and not in a build output directory"
           },
           {
             "path": "server/skills/experiments/references/experiment-launch.md",
-            "class": "unexplained",
+            "class": "not-in-source",
             "detail": "not in repository and not in a build output directory"
           },
           {
             "path": "server/skills/experiments/references/experiment-stop.md",
-            "class": "unexplained",
+            "class": "not-in-source",
             "detail": "not in repository and not in a build output directory"
           },
           {
             "path": "server/skills/feature-flags/references/flag-cleanup.md",
-            "class": "unexplained",
+            "class": "not-in-source",
             "detail": "not in repository and not in a build output directory"
           },
           {
             "path": "server/skills/feature-flags/references/flag-create.md",
-            "class": "unexplained",
+            "class": "not-in-source",
             "detail": "not in repository and not in a build output directory"
           },
           {
             "path": "server/skills/feature-flags/references/flag-default-value.md",
-            "class": "unexplained",
+            "class": "not-in-source",
             "detail": "not in repository and not in a build output directory"
           },
           {
             "path": "server/skills/feature-flags/references/flag-experiment.md",
-            "class": "unexplained",
+            "class": "not-in-source",
             "detail": "not in repository and not in a build output directory"
           },
           {
             "path": "server/skills/feature-flags/references/flag-graph.md",
-            "class": "unexplained",
+            "class": "not-in-source",
             "detail": "not in repository and not in a build output directory"
           },
           {
             "path": "server/skills/feature-flags/references/flag-metadata.md",
-            "class": "unexplained",
+            "class": "not-in-source",
             "detail": "not in repository and not in a build output directory"
           },
           {
             "path": "server/skills/feature-flags/references/flag-monitoring.md",
-            "class": "unexplained",
+            "class": "not-in-source",
             "detail": "not in repository and not in a build output directory"
           },
           {
             "path": "server/skills/feature-flags/references/flag-prerequisites.md",
-            "class": "unexplained",
+            "class": "not-in-source",
             "detail": "not in repository and not in a build output directory"
           },
           {
             "path": "server/skills/feature-flags/references/flag-publish.md",
-            "class": "unexplained",
+            "class": "not-in-source",
             "detail": "not in repository and not in a build output directory"
           },
           {
             "path": "server/skills/feature-flags/references/flag-ramp.md",
-            "class": "unexplained",
+            "class": "not-in-source",
             "detail": "not in repository and not in a build output directory"
           },
           {
             "path": "server/skills/feature-flags/references/flag-review.md",
-            "class": "unexplained",
+            "class": "not-in-source",
             "detail": "not in repository and not in a build output directory"
           },
           {
             "path": "server/skills/feature-flags/references/flag-revisions.md",
-            "class": "unexplained",
+            "class": "not-in-source",
             "detail": "not in repository and not in a build output directory"
           },
           {
             "path": "server/skills/feature-flags/references/flag-rules.md",
-            "class": "unexplained",
+            "class": "not-in-source",
             "detail": "not in repository and not in a build output directory"
           },
           {
             "path": "server/skills/feature-flags/references/flag-schedule.md",
-            "class": "unexplained",
+            "class": "not-in-source",
             "detail": "not in repository and not in a build output directory"
           },
           {
             "path": "server/skills/feature-flags/references/flag-search.md",
-            "class": "unexplained",
+            "class": "not-in-source",
             "detail": "not in repository and not in a build output directory"
           },
           {
             "path": "server/skills/feature-flags/references/flag-targeting.md",
-            "class": "unexplained",
+            "class": "not-in-source",
             "detail": "not in repository and not in a build output directory"
           },
           {
             "path": "server/skills/feature-flags/references/flag-toggle.md",
-            "class": "unexplained",
+            "class": "not-in-source",
             "detail": "not in repository and not in a build output directory"
           },
           {
             "path": "server/skills/experiments/references/learnings.md",
-            "class": "unexplained",
+            "class": "not-in-source",
             "detail": "not in repository and not in a build output directory"
           },
           {
             "path": "server/skills/analytics/references/metric-create.md",
-            "class": "unexplained",
+            "class": "not-in-source",
             "detail": "not in repository and not in a build output directory"
           },
           {
             "path": "server/skills/analytics/references/metric-search.md",
-            "class": "unexplained",
+            "class": "not-in-source",
             "detail": "not in repository and not in a build output directory"
           },
           {
             "path": "server/skills/analytics/SKILL.md",
-            "class": "unexplained",
+            "class": "not-in-source",
             "detail": "not in repository and not in a build output directory"
           },
           {
             "path": "server/skills/experiments/SKILL.md",
-            "class": "unexplained",
+            "class": "not-in-source",
             "detail": "not in repository and not in a build output directory"
           },
           {
             "path": "server/skills/feature-flags/SKILL.md",
-            "class": "unexplained",
+            "class": "not-in-source",
             "detail": "not in repository and not in a build output directory"
           },
           {
             "path": "server/skills/analytics/references/sql-query.md",
-            "class": "unexplained",
+            "class": "not-in-source",
             "detail": "not in repository and not in a build output directory"
           },
           {
             "path": "server/api.d.ts",
-            "class": "unexplained",
+            "class": "not-in-source",
             "detail": "not in repository and not in a build output directory"
           },
           {
             "path": "server/http.d.ts",
-            "class": "unexplained",
+            "class": "not-in-source",
             "detail": "not in repository and not in a build output directory"
           },
           {
             "path": "server/index.d.ts",
-            "class": "unexplained",
+            "class": "not-in-source",
             "detail": "not in repository and not in a build output directory"
           },
           {
             "path": "server/skills.d.ts",
-            "class": "unexplained",
+            "class": "not-in-source",
             "detail": "not in repository and not in a build output directory"
           },
           {
             "path": "server/tools.d.ts",
-            "class": "unexplained",
+            "class": "not-in-source",
             "detail": "not in repository and not in a build output directory"
           }
         ]
@@ -3809,253 +3809,253 @@
         "files": [
           {
             "path": "server/api.js",
-            "class": "unexplained",
+            "class": "not-in-source",
             "reproduced": true,
             "detail": "no such path and no identical blob anywhere in the commit"
           },
           {
             "path": "server/http.js",
-            "class": "unexplained",
+            "class": "not-in-source",
             "reproduced": true,
             "detail": "no such path and no identical blob anywhere in the commit"
           },
           {
             "path": "server/index.js",
-            "class": "unexplained",
+            "class": "not-in-source",
             "reproduced": true,
             "detail": "no such path and no identical blob anywhere in the commit"
           },
           {
             "path": "server/skills.js",
-            "class": "unexplained",
+            "class": "not-in-source",
             "reproduced": true,
             "detail": "no such path and no identical blob anywhere in the commit"
           },
           {
             "path": "server/tools.js",
-            "class": "unexplained",
+            "class": "not-in-source",
             "reproduced": true,
             "detail": "no such path and no identical blob anywhere in the commit"
           },
           {
             "path": "server/skills/analytics/references/analytics-explore.md",
-            "class": "unexplained",
+            "class": "not-in-source",
             "reproduced": true,
             "detail": "no such path and no identical blob anywhere in the commit"
           },
           {
             "path": "server/skills/analytics/references/dashboard-create.md",
-            "class": "unexplained",
+            "class": "not-in-source",
             "reproduced": true,
             "detail": "no such path and no identical blob anywhere in the commit"
           },
           {
             "path": "server/skills/analytics/references/dashboard-edit.md",
-            "class": "unexplained",
+            "class": "not-in-source",
             "reproduced": true,
             "detail": "no such path and no identical blob anywhere in the commit"
           },
           {
             "path": "server/skills/experiments/references/experiment-analyze.md",
-            "class": "unexplained",
+            "class": "not-in-source",
             "reproduced": true,
             "detail": "no such path and no identical blob anywhere in the commit"
           },
           {
             "path": "server/skills/experiments/references/experiment-brainstorm.md",
-            "class": "unexplained",
+            "class": "not-in-source",
             "reproduced": true,
             "detail": "no such path and no identical blob anywhere in the commit"
           },
           {
             "path": "server/skills/experiments/references/experiment-design.md",
-            "class": "unexplained",
+            "class": "not-in-source",
             "reproduced": true,
             "detail": "no such path and no identical blob anywhere in the commit"
           },
           {
             "path": "server/skills/experiments/references/experiment-launch.md",
-            "class": "unexplained",
+            "class": "not-in-source",
             "reproduced": true,
             "detail": "no such path and no identical blob anywhere in the commit"
           },
           {
             "path": "server/skills/experiments/references/experiment-stop.md",
-            "class": "unexplained",
+            "class": "not-in-source",
             "reproduced": true,
             "detail": "no such path and no identical blob anywhere in the commit"
           },
           {
             "path": "server/skills/feature-flags/references/flag-cleanup.md",
-            "class": "unexplained",
+            "class": "not-in-source",
             "reproduced": true,
             "detail": "no such path and no identical blob anywhere in the commit"
           },
           {
             "path": "server/skills/feature-flags/references/flag-create.md",
-            "class": "unexplained",
+            "class": "not-in-source",
             "reproduced": true,
             "detail": "no such path and no identical blob anywhere in the commit"
           },
           {
             "path": "server/skills/feature-flags/references/flag-default-value.md",
-            "class": "unexplained",
+            "class": "not-in-source",
             "reproduced": true,
             "detail": "no such path and no identical blob anywhere in the commit"
           },
           {
             "path": "server/skills/feature-flags/references/flag-experiment.md",
-            "class": "unexplained",
+            "class": "not-in-source",
             "reproduced": true,
             "detail": "no such path and no identical blob anywhere in the commit"
           },
           {
             "path": "server/skills/feature-flags/references/flag-graph.md",
-            "class": "unexplained",
+            "class": "not-in-source",
             "reproduced": true,
             "detail": "no such path and no identical blob anywhere in the commit"
           },
           {
             "path": "server/skills/feature-flags/references/flag-metadata.md",
-            "class": "unexplained",
+            "class": "not-in-source",
             "reproduced": true,
             "detail": "no such path and no identical blob anywhere in the commit"
           },
           {
             "path": "server/skills/feature-flags/references/flag-monitoring.md",
-            "class": "unexplained",
+            "class": "not-in-source",
             "reproduced": true,
             "detail": "no such path and no identical blob anywhere in the commit"
           },
           {
             "path": "server/skills/feature-flags/references/flag-prerequisites.md",
-            "class": "unexplained",
+            "class": "not-in-source",
             "reproduced": true,
             "detail": "no such path and no identical blob anywhere in the commit"
           },
           {
             "path": "server/skills/feature-flags/references/flag-publish.md",
-            "class": "unexplained",
+            "class": "not-in-source",
             "reproduced": true,
             "detail": "no such path and no identical blob anywhere in the commit"
           },
           {
             "path": "server/skills/feature-flags/references/flag-ramp.md",
-            "class": "unexplained",
+            "class": "not-in-source",
             "reproduced": true,
             "detail": "no such path and no identical blob anywhere in the commit"
           },
           {
             "path": "server/skills/feature-flags/references/flag-review.md",
-            "class": "unexplained",
+            "class": "not-in-source",
             "reproduced": true,
             "detail": "no such path and no identical blob anywhere in the commit"
           },
           {
             "path": "server/skills/feature-flags/references/flag-revisions.md",
-            "class": "unexplained",
+            "class": "not-in-source",
             "reproduced": true,
             "detail": "no such path and no identical blob anywhere in the commit"
           },
           {
             "path": "server/skills/feature-flags/references/flag-rules.md",
-            "class": "unexplained",
+            "class": "not-in-source",
             "reproduced": true,
             "detail": "no such path and no identical blob anywhere in the commit"
           },
           {
             "path": "server/skills/feature-flags/references/flag-schedule.md",
-            "class": "unexplained",
+            "class": "not-in-source",
             "reproduced": true,
             "detail": "no such path and no identical blob anywhere in the commit"
           },
           {
             "path": "server/skills/feature-flags/references/flag-search.md",
-            "class": "unexplained",
+            "class": "not-in-source",
             "reproduced": true,
             "detail": "no such path and no identical blob anywhere in the commit"
           },
           {
             "path": "server/skills/feature-flags/references/flag-targeting.md",
-            "class": "unexplained",
+            "class": "not-in-source",
             "reproduced": true,
             "detail": "no such path and no identical blob anywhere in the commit"
           },
           {
             "path": "server/skills/feature-flags/references/flag-toggle.md",
-            "class": "unexplained",
+            "class": "not-in-source",
             "reproduced": true,
             "detail": "no such path and no identical blob anywhere in the commit"
           },
           {
             "path": "server/skills/experiments/references/learnings.md",
-            "class": "unexplained",
+            "class": "not-in-source",
             "reproduced": true,
             "detail": "no such path and no identical blob anywhere in the commit"
           },
           {
             "path": "server/skills/analytics/references/metric-create.md",
-            "class": "unexplained",
+            "class": "not-in-source",
             "reproduced": true,
             "detail": "no such path and no identical blob anywhere in the commit"
           },
           {
             "path": "server/skills/analytics/references/metric-search.md",
-            "class": "unexplained",
+            "class": "not-in-source",
             "reproduced": true,
             "detail": "no such path and no identical blob anywhere in the commit"
           },
           {
             "path": "server/skills/analytics/SKILL.md",
-            "class": "unexplained",
+            "class": "not-in-source",
             "reproduced": true,
             "detail": "no such path and no identical blob anywhere in the commit"
           },
           {
             "path": "server/skills/experiments/SKILL.md",
-            "class": "unexplained",
+            "class": "not-in-source",
             "reproduced": true,
             "detail": "no such path and no identical blob anywhere in the commit"
           },
           {
             "path": "server/skills/feature-flags/SKILL.md",
-            "class": "unexplained",
+            "class": "not-in-source",
             "reproduced": true,
             "detail": "no such path and no identical blob anywhere in the commit"
           },
           {
             "path": "server/skills/analytics/references/sql-query.md",
-            "class": "unexplained",
+            "class": "not-in-source",
             "reproduced": true,
             "detail": "no such path and no identical blob anywhere in the commit"
           },
           {
             "path": "server/api.d.ts",
-            "class": "unexplained",
+            "class": "not-in-source",
             "reproduced": true,
             "detail": "no such path and no identical blob anywhere in the commit"
           },
           {
             "path": "server/http.d.ts",
-            "class": "unexplained",
+            "class": "not-in-source",
             "reproduced": true,
             "detail": "no such path and no identical blob anywhere in the commit"
           },
           {
             "path": "server/index.d.ts",
-            "class": "unexplained",
+            "class": "not-in-source",
             "reproduced": true,
             "detail": "no such path and no identical blob anywhere in the commit"
           },
           {
             "path": "server/skills.d.ts",
-            "class": "unexplained",
+            "class": "not-in-source",
             "reproduced": true,
             "detail": "no such path and no identical blob anywhere in the commit"
           },
           {
             "path": "server/tools.d.ts",
-            "class": "unexplained",
+            "class": "not-in-source",
             "reproduced": true,
             "detail": "no such path and no identical blob anywhere in the commit"
           }
@@ -4523,110 +4523,110 @@
         "flagged": 20
       },
       "reasons": [
-        "20 of 764 tarball files do not correspond to commit 6a0ac7e7b6 (unexplained); needs review"
+        "20 of 764 tarball files do not correspond to commit 6a0ac7e7b6 (not-in-source); needs review"
       ],
       "mismatch": {
-        "kind": "unexplained-files",
+        "kind": "files-not-in-source",
         "review": "needs-review",
         "files": [
           {
             "path": "sdk/core-dist/binding-file.js",
-            "class": "unexplained",
+            "class": "not-in-source",
             "detail": "not in repository and not in a build output directory"
           },
           {
             "path": "sdk/core-dist/config.js",
-            "class": "unexplained",
+            "class": "not-in-source",
             "detail": "not in repository and not in a build output directory"
           },
           {
             "path": "sdk/core-dist/control-plane-session.js",
-            "class": "unexplained",
+            "class": "not-in-source",
             "detail": "not in repository and not in a build output directory"
           },
           {
             "path": "sdk/core-dist/keystore.js",
-            "class": "unexplained",
+            "class": "not-in-source",
             "detail": "not in repository and not in a build output directory"
           },
           {
             "path": "sdk/core-dist/profile-state.js",
-            "class": "unexplained",
+            "class": "not-in-source",
             "detail": "not in repository and not in a build output directory"
           },
           {
             "path": "sdk/core-dist/profiles.js",
-            "class": "unexplained",
+            "class": "not-in-source",
             "detail": "not in repository and not in a build output directory"
           },
           {
             "path": "sdk/core-dist/redact.js",
-            "class": "unexplained",
+            "class": "not-in-source",
             "detail": "not in repository and not in a build output directory"
           },
           {
             "path": "sdk/core-dist/wallet-auth.js",
-            "class": "unexplained",
+            "class": "not-in-source",
             "detail": "not in repository and not in a build output directory"
           },
           {
             "path": "sdk/core-dist/wallet.js",
-            "class": "unexplained",
+            "class": "not-in-source",
             "detail": "not in repository and not in a build output directory"
           },
           {
             "path": "sdk/core-dist/write-approvals.js",
-            "class": "unexplained",
+            "class": "not-in-source",
             "detail": "not in repository and not in a build output directory"
           },
           {
             "path": "sdk/core-dist/binding-file.d.ts",
-            "class": "unexplained",
+            "class": "not-in-source",
             "detail": "not in repository and not in a build output directory"
           },
           {
             "path": "sdk/core-dist/config.d.ts",
-            "class": "unexplained",
+            "class": "not-in-source",
             "detail": "not in repository and not in a build output directory"
           },
           {
             "path": "sdk/core-dist/control-plane-session.d.ts",
-            "class": "unexplained",
+            "class": "not-in-source",
             "detail": "not in repository and not in a build output directory"
           },
           {
             "path": "sdk/core-dist/keystore.d.ts",
-            "class": "unexplained",
+            "class": "not-in-source",
             "detail": "not in repository and not in a build output directory"
           },
           {
             "path": "sdk/core-dist/profile-state.d.ts",
-            "class": "unexplained",
+            "class": "not-in-source",
             "detail": "not in repository and not in a build output directory"
           },
           {
             "path": "sdk/core-dist/profiles.d.ts",
-            "class": "unexplained",
+            "class": "not-in-source",
             "detail": "not in repository and not in a build output directory"
           },
           {
             "path": "sdk/core-dist/redact.d.ts",
-            "class": "unexplained",
+            "class": "not-in-source",
             "detail": "not in repository and not in a build output directory"
           },
           {
             "path": "sdk/core-dist/wallet-auth.d.ts",
-            "class": "unexplained",
+            "class": "not-in-source",
             "detail": "not in repository and not in a build output directory"
           },
           {
             "path": "sdk/core-dist/wallet.d.ts",
-            "class": "unexplained",
+            "class": "not-in-source",
             "detail": "not in repository and not in a build output directory"
           },
           {
             "path": "sdk/core-dist/write-approvals.d.ts",
-            "class": "unexplained",
+            "class": "not-in-source",
             "detail": "not in repository and not in a build output directory"
           }
         ]
@@ -4636,121 +4636,121 @@
         "files": [
           {
             "path": "sdk/core-dist/binding-file.js",
-            "class": "unexplained",
+            "class": "not-in-source",
             "reproduced": true,
             "detail": "no such path and no identical blob anywhere in the commit"
           },
           {
             "path": "sdk/core-dist/config.js",
-            "class": "unexplained",
+            "class": "not-in-source",
             "reproduced": true,
             "detail": "no such path and no identical blob anywhere in the commit"
           },
           {
             "path": "sdk/core-dist/control-plane-session.js",
-            "class": "unexplained",
+            "class": "not-in-source",
             "reproduced": true,
             "detail": "no such path and no identical blob anywhere in the commit"
           },
           {
             "path": "sdk/core-dist/keystore.js",
-            "class": "unexplained",
+            "class": "not-in-source",
             "reproduced": true,
             "detail": "no such path and no identical blob anywhere in the commit"
           },
           {
             "path": "sdk/core-dist/profile-state.js",
-            "class": "unexplained",
+            "class": "not-in-source",
             "reproduced": true,
             "detail": "no such path and no identical blob anywhere in the commit"
           },
           {
             "path": "sdk/core-dist/profiles.js",
-            "class": "unexplained",
+            "class": "not-in-source",
             "reproduced": true,
             "detail": "no such path and no identical blob anywhere in the commit"
           },
           {
             "path": "sdk/core-dist/redact.js",
-            "class": "unexplained",
+            "class": "not-in-source",
             "reproduced": true,
             "detail": "no such path and no identical blob anywhere in the commit"
           },
           {
             "path": "sdk/core-dist/wallet-auth.js",
-            "class": "unexplained",
+            "class": "not-in-source",
             "reproduced": true,
             "detail": "no such path and no identical blob anywhere in the commit"
           },
           {
             "path": "sdk/core-dist/wallet.js",
-            "class": "unexplained",
+            "class": "not-in-source",
             "reproduced": true,
             "detail": "no such path and no identical blob anywhere in the commit"
           },
           {
             "path": "sdk/core-dist/write-approvals.js",
-            "class": "unexplained",
+            "class": "not-in-source",
             "reproduced": true,
             "detail": "no such path and no identical blob anywhere in the commit"
           },
           {
             "path": "sdk/core-dist/binding-file.d.ts",
-            "class": "unexplained",
+            "class": "not-in-source",
             "reproduced": true,
             "detail": "no such path and no identical blob anywhere in the commit"
           },
           {
             "path": "sdk/core-dist/config.d.ts",
-            "class": "unexplained",
+            "class": "not-in-source",
             "reproduced": true,
             "detail": "no such path and no identical blob anywhere in the commit"
           },
           {
             "path": "sdk/core-dist/control-plane-session.d.ts",
-            "class": "unexplained",
+            "class": "not-in-source",
             "reproduced": true,
             "detail": "no such path and no identical blob anywhere in the commit"
           },
           {
             "path": "sdk/core-dist/keystore.d.ts",
-            "class": "unexplained",
+            "class": "not-in-source",
             "reproduced": true,
             "detail": "no such path and no identical blob anywhere in the commit"
           },
           {
             "path": "sdk/core-dist/profile-state.d.ts",
-            "class": "unexplained",
+            "class": "not-in-source",
             "reproduced": true,
             "detail": "no such path and no identical blob anywhere in the commit"
           },
           {
             "path": "sdk/core-dist/profiles.d.ts",
-            "class": "unexplained",
+            "class": "not-in-source",
             "reproduced": true,
             "detail": "no such path and no identical blob anywhere in the commit"
           },
           {
             "path": "sdk/core-dist/redact.d.ts",
-            "class": "unexplained",
+            "class": "not-in-source",
             "reproduced": true,
             "detail": "no such path and no identical blob anywhere in the commit"
           },
           {
             "path": "sdk/core-dist/wallet-auth.d.ts",
-            "class": "unexplained",
+            "class": "not-in-source",
             "reproduced": true,
             "detail": "no such path and no identical blob anywhere in the commit"
           },
           {
             "path": "sdk/core-dist/wallet.d.ts",
-            "class": "unexplained",
+            "class": "not-in-source",
             "reproduced": true,
             "detail": "no such path and no identical blob anywhere in the commit"
           },
           {
             "path": "sdk/core-dist/write-approvals.d.ts",
-            "class": "unexplained",
+            "class": "not-in-source",
             "reproduced": true,
             "detail": "no such path and no identical blob anywhere in the commit"
           }
@@ -5005,7 +5005,7 @@
         "flagged": 21
       },
       "reasons": [
-        "21 of 22 tarball files do not correspond to commit ffd8887f6c (unexplained, manifest-diff, modified); needs review"
+        "21 of 22 tarball files do not correspond to commit ffd8887f6c (not-in-source, manifest-diff, modified); needs review"
       ],
       "mismatch": {
         "kind": "modified-files",
@@ -5013,52 +5013,52 @@
         "files": [
           {
             "path": "tor/darwin-arm64/tor/tor",
-            "class": "unexplained",
+            "class": "not-in-source",
             "detail": "not in repository and package has no build script"
           },
           {
             "path": "tor/darwin-x64/tor/tor",
-            "class": "unexplained",
+            "class": "not-in-source",
             "detail": "not in repository and package has no build script"
           },
           {
             "path": "tor/linux-x64/tor/tor",
-            "class": "unexplained",
+            "class": "not-in-source",
             "detail": "not in repository and package has no build script"
           },
           {
             "path": "tor/linux-x64/tor/libcrypto.so.3",
-            "class": "unexplained",
+            "class": "not-in-source",
             "detail": "not in repository and package has no build script"
           },
           {
             "path": "tor/linux-x64/tor/libssl.so.3",
-            "class": "unexplained",
+            "class": "not-in-source",
             "detail": "not in repository and package has no build script"
           },
           {
             "path": "tor/linux-x64/tor/libevent-2.1.so.7",
-            "class": "unexplained",
+            "class": "not-in-source",
             "detail": "not in repository and package has no build script"
           },
           {
             "path": "tor/darwin-arm64/tor/libevent-2.1.7.dylib",
-            "class": "unexplained",
+            "class": "not-in-source",
             "detail": "not in repository and package has no build script"
           },
           {
             "path": "tor/darwin-x64/tor/libevent-2.1.7.dylib",
-            "class": "unexplained",
+            "class": "not-in-source",
             "detail": "not in repository and package has no build script"
           },
           {
             "path": "tor/win32-x64/tor/tor.exe",
-            "class": "unexplained",
+            "class": "not-in-source",
             "detail": "not in repository and package has no build script"
           },
           {
             "path": "manifest.json",
-            "class": "unexplained",
+            "class": "not-in-source",
             "detail": "not in repository and package has no build script"
           },
           {
@@ -5073,47 +5073,47 @@
           },
           {
             "path": "shinjuku-seller.mjs",
-            "class": "unexplained",
+            "class": "not-in-source",
             "detail": "not in repository and package has no build script"
           },
           {
             "path": "shinjuku-wallet.mjs",
-            "class": "unexplained",
+            "class": "not-in-source",
             "detail": "not in repository and package has no build script"
           },
           {
             "path": "tor/docs/libevent.txt",
-            "class": "unexplained",
+            "class": "not-in-source",
             "detail": "not in repository and package has no build script"
           },
           {
             "path": "LICENSE.txt",
-            "class": "unexplained",
+            "class": "not-in-source",
             "detail": "not in repository and package has no build script"
           },
           {
             "path": "tor/docs/openssl.txt",
-            "class": "unexplained",
+            "class": "not-in-source",
             "detail": "not in repository and package has no build script"
           },
           {
             "path": "SELLER_THIRD_PARTY_NOTICES.txt",
-            "class": "unexplained",
+            "class": "not-in-source",
             "detail": "not in repository and package has no build script"
           },
           {
             "path": "THIRD_PARTY_NOTICES.txt",
-            "class": "unexplained",
+            "class": "not-in-source",
             "detail": "not in repository and package has no build script"
           },
           {
             "path": "tor/docs/tor.txt",
-            "class": "unexplained",
+            "class": "not-in-source",
             "detail": "not in repository and package has no build script"
           },
           {
             "path": "tor/docs/zlib.txt",
-            "class": "unexplained",
+            "class": "not-in-source",
             "detail": "not in repository and package has no build script"
           }
         ]
@@ -5123,61 +5123,61 @@
         "files": [
           {
             "path": "tor/darwin-arm64/tor/tor",
-            "class": "unexplained",
+            "class": "not-in-source",
             "reproduced": true,
             "detail": "no such path and no identical blob anywhere in the commit"
           },
           {
             "path": "tor/darwin-x64/tor/tor",
-            "class": "unexplained",
+            "class": "not-in-source",
             "reproduced": true,
             "detail": "no such path and no identical blob anywhere in the commit"
           },
           {
             "path": "tor/linux-x64/tor/tor",
-            "class": "unexplained",
+            "class": "not-in-source",
             "reproduced": true,
             "detail": "no such path and no identical blob anywhere in the commit"
           },
           {
             "path": "tor/linux-x64/tor/libcrypto.so.3",
-            "class": "unexplained",
+            "class": "not-in-source",
             "reproduced": true,
             "detail": "no such path and no identical blob anywhere in the commit"
           },
           {
             "path": "tor/linux-x64/tor/libssl.so.3",
-            "class": "unexplained",
+            "class": "not-in-source",
             "reproduced": true,
             "detail": "no such path and no identical blob anywhere in the commit"
           },
           {
             "path": "tor/linux-x64/tor/libevent-2.1.so.7",
-            "class": "unexplained",
+            "class": "not-in-source",
             "reproduced": true,
             "detail": "no such path and no identical blob anywhere in the commit"
           },
           {
             "path": "tor/darwin-arm64/tor/libevent-2.1.7.dylib",
-            "class": "unexplained",
+            "class": "not-in-source",
             "reproduced": true,
             "detail": "no such path and no identical blob anywhere in the commit"
           },
           {
             "path": "tor/darwin-x64/tor/libevent-2.1.7.dylib",
-            "class": "unexplained",
+            "class": "not-in-source",
             "reproduced": true,
             "detail": "no such path and no identical blob anywhere in the commit"
           },
           {
             "path": "tor/win32-x64/tor/tor.exe",
-            "class": "unexplained",
+            "class": "not-in-source",
             "reproduced": true,
             "detail": "no such path and no identical blob anywhere in the commit"
           },
           {
             "path": "manifest.json",
-            "class": "unexplained",
+            "class": "not-in-source",
             "reproduced": true,
             "detail": "no such path and no identical blob anywhere in the commit"
           },
@@ -5195,55 +5195,55 @@
           },
           {
             "path": "shinjuku-seller.mjs",
-            "class": "unexplained",
+            "class": "not-in-source",
             "reproduced": true,
             "detail": "no such path and no identical blob anywhere in the commit"
           },
           {
             "path": "shinjuku-wallet.mjs",
-            "class": "unexplained",
+            "class": "not-in-source",
             "reproduced": true,
             "detail": "no such path and no identical blob anywhere in the commit"
           },
           {
             "path": "tor/docs/libevent.txt",
-            "class": "unexplained",
+            "class": "not-in-source",
             "reproduced": true,
             "detail": "no such path and no identical blob anywhere in the commit"
           },
           {
             "path": "LICENSE.txt",
-            "class": "unexplained",
+            "class": "not-in-source",
             "reproduced": true,
             "detail": "no such path and no identical blob anywhere in the commit"
           },
           {
             "path": "tor/docs/openssl.txt",
-            "class": "unexplained",
+            "class": "not-in-source",
             "reproduced": true,
             "detail": "no such path and no identical blob anywhere in the commit"
           },
           {
             "path": "SELLER_THIRD_PARTY_NOTICES.txt",
-            "class": "unexplained",
+            "class": "not-in-source",
             "reproduced": true,
             "detail": "no such path and no identical blob anywhere in the commit"
           },
           {
             "path": "THIRD_PARTY_NOTICES.txt",
-            "class": "unexplained",
+            "class": "not-in-source",
             "reproduced": true,
             "detail": "no such path and no identical blob anywhere in the commit"
           },
           {
             "path": "tor/docs/tor.txt",
-            "class": "unexplained",
+            "class": "not-in-source",
             "reproduced": true,
             "detail": "no such path and no identical blob anywhere in the commit"
           },
           {
             "path": "tor/docs/zlib.txt",
-            "class": "unexplained",
+            "class": "not-in-source",
             "reproduced": true,
             "detail": "no such path and no identical blob anywhere in the commit"
           }

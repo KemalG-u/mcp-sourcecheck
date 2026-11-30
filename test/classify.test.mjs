@@ -38,18 +38,18 @@ test("classes: identical, eol-only, copied, build-output, modified, unexplained"
     file("scripts/install.js", "evil"),         // unexplained (not output dir, no counterpart)
   ];
   const c = classifyTarball(files, "pkg", repoIdx, { build: "tsc" });
-  assert.deepEqual(c.counts, { identical: 2, "eol-only": 1, copied: 1, "manifest-normalized": 0, "version-stamped": 0, "build-output": 2, "bundled-dependency": 0, modified: 1, "manifest-diff": 0, unexplained: 1 });
+  assert.deepEqual(c.counts, { identical: 2, "eol-only": 1, copied: 1, "manifest-normalized": 0, "version-stamped": 0, "build-output": 2, "bundled-dependency": 0, modified: 1, "manifest-diff": 0, "not-in-source": 1 });
 });
 
 test("a file run by an install script can never be build output", () => {
   const c = classifyTarball([file("dist/setup.js", "x")], "", idx({ "src/setup.ts": "" }), { build: "tsc", postinstall: "node dist/setup.js" });
-  assert.equal(c.counts.unexplained, 1);
+  assert.equal(c.counts["not-in-source"], 1);
   assert.equal(c.counts["build-output"], 0);
 });
 
 test("without a build script nothing is build output", () => {
   const c = classifyTarball([file("dist/a.js", "x")], "", idx({}), {});
-  assert.equal(c.counts.unexplained, 1);
+  assert.equal(c.counts["not-in-source"], 1);
   assert.equal(hasBuildScript({ test: "node t.js" }), false);
   assert.equal(hasBuildScript({ prepare: "x" }), true);
 });

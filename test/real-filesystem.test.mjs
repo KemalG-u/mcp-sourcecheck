@@ -26,7 +26,7 @@ test("real data: gitHead is empty, attestation gives the commit, monorepo direct
   assert.equal(r.p4.total, 14);
   assert.equal(r.p4.counts.identical, 2);
   assert.equal(r.p4.counts["build-output"], 12);
-  assert.equal(r.p4.counts.unexplained, 0);
+  assert.equal(r.p4.counts["not-in-source"], 0);
 });
 
 // serve the real data, but swap one response

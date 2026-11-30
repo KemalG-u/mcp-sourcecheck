@@ -25,7 +25,7 @@ export function renderCheck(r: CheckResult, confirm?: ConfirmResult): string {
     const k = r.p4.counts;
     L.push(
       `  files      : ${r.p4.total} in tarball: ${k.identical} identical, ${k["eol-only"] + k.copied + k["manifest-normalized"] + k["version-stamped"]} explained copies/normalised, ${k["build-output"] + k["bundled-dependency"]} build output or bundled (unverified)` +
-        `, ${k.modified + k.unexplained + k["manifest-diff"]} flagged`,
+        `, ${k.modified + k["not-in-source"] + k["manifest-diff"]} flagged`,
     );
   } else if (r.p4) L.push(`  files      : not compared (${r.p4.reason})`);
   if (r.p5) L.push(`  rebuild    : ${r.p5.status}${r.p5.detail ? ` - ${r.p5.detail}` : ""}`);

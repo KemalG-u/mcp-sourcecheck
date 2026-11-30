@@ -133,7 +133,7 @@ function stamped(tar, repo, tv, rv) {
 export function classifyTarball(files, dir, idx, ctx) {
     const cx = ctx && "scripts" in ctx ? ctx : { scripts: ctx };
     const counts = {
-        identical: 0, "eol-only": 0, copied: 0, "manifest-normalized": 0, "version-stamped": 0, "build-output": 0, "bundled-dependency": 0, modified: 0, "manifest-diff": 0, unexplained: 0,
+        identical: 0, "eol-only": 0, copied: 0, "manifest-normalized": 0, "version-stamped": 0, "build-output": 0, "bundled-dependency": 0, modified: 0, "manifest-diff": 0, "not-in-source": 0,
     };
     const findings = [];
     const manifestNotes = [];
@@ -198,7 +198,7 @@ export function classifyTarball(files, dir, idx, ctx) {
                 unmapped++;
             continue;
         }
-        add("unexplained", f.path, referencedByInstallScript ? "not in repository and run by an install script" : buildScript ? "not in repository and not in a build output directory" : "not in repository and package has no build script");
+        add("not-in-source", f.path, referencedByInstallScript ? "not in repository and run by an install script" : buildScript ? "not in repository and not in a build output directory" : "not in repository and package has no build script");
     }
     return { counts, total: files.length, findings, buildOutputUnmapped: unmapped, hasBuildScript: buildScript, manifestNotes, stampCandidates };
 }

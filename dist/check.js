@@ -287,10 +287,10 @@ export async function check(input, opts) {
         findings: cls.findings,
         archiveCommit: idx.archiveCommit ?? null,
     };
-    const bad = cls.findings.filter((f) => f.class === "modified" || f.class === "unexplained" || f.class === "manifest-diff");
+    const bad = cls.findings.filter((f) => f.class === "modified" || f.class === "not-in-source" || f.class === "manifest-diff");
     if (bad.length > 0) {
         res.verdict = "MISMATCH";
-        const kind = bad.some((f) => f.class === "modified") ? "modified-files" : bad.some((f) => f.class === "unexplained") ? "unexplained-files" : "manifest-diff";
+        const kind = bad.some((f) => f.class === "modified") ? "modified-files" : bad.some((f) => f.class === "not-in-source") ? "files-not-in-source" : "manifest-diff";
         res.mismatch = { kind, review: "needs-review", files: bad };
         reasons.push(`${bad.length} of ${cls.total} tarball files do not correspond to commit ${commit.slice(0, 10)} (${bad.map((b) => b.class).filter((v, i, a) => a.indexOf(v) === i).join(", ")}); needs review`);
         return res;

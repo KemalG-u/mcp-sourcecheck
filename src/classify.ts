@@ -12,7 +12,7 @@ export type FileClass =
   | "bundled-dependency"
   | "modified"
   | "manifest-diff"
-  | "unexplained";
+  | "not-in-source";
 
 /** classes that count as "verified against the source" */
 export const VERIFIED_CLASSES: FileClass[] = ["identical", "eol-only", "copied", "manifest-normalized", "version-stamped"];
@@ -177,7 +177,7 @@ function stamped(tar: Buffer, repo: Buffer, tv: string, rv: string): boolean {
 export function classifyTarball(files: TarballFile[], dir: string, idx: RepoIndex, ctx: ClassifyContext | Record<string, string> | undefined): Classification {
   const cx: ClassifyContext = ctx && "scripts" in (ctx as object) ? (ctx as ClassifyContext) : { scripts: ctx as Record<string, string> | undefined };
   const counts: Record<FileClass, number> = {
-    identical: 0, "eol-only": 0, copied: 0, "manifest-normalized": 0, "version-stamped": 0, "build-output": 0, "bundled-dependency": 0, modified: 0, "manifest-diff": 0, unexplained: 0,
+    identical: 0, "eol-only": 0, copied: 0, "manifest-normalized": 0, "version-stamped": 0, "build-output": 0, "bundled-dependency": 0, modified: 0, "manifest-diff": 0, "not-in-source": 0,
   };
   const findings: FileFinding[] = [];
   const manifestNotes: string[] = [];
@@ -238,7 +238,7 @@ export function classifyTarball(files: TarballFile[], dir: string, idx: RepoInde
       if (!counterpart) unmapped++;
       continue;
     }
-    add("unexplained", f.path, referencedByInstallScript ? "not in repository and run by an install script" : buildScript ? "not in repository and not in a build output directory" : "not in repository and package has no build script");
+    add("not-in-source", f.path, referencedByInstallScript ? "not in repository and run by an install script" : buildScript ? "not in repository and not in a build output directory" : "not in repository and package has no build script");
   }
   return { counts, total: files.length, findings, buildOutputUnmapped: unmapped, hasBuildScript: buildScript, manifestNotes, stampCandidates };
 }

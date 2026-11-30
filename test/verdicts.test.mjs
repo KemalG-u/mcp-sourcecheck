@@ -99,7 +99,7 @@ test("MISMATCH: unexplained extra file outside any build directory", async () =>
   const sc = scenario({ ...base, attest: {}, published: { ...published, "scripts/postinstall.js": "x" } });
   const r = await run(sc);
   assert.equal(r.verdict, "MISMATCH");
-  assert.equal(r.mismatch.kind, "unexplained-files");
+  assert.equal(r.mismatch.kind, "files-not-in-source");
 });
 
 test("MISMATCH: package.json with an added install script", async () => {
