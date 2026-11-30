@@ -3,7 +3,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
 import { check, CheckError } from "./check.js";
-import { confirmMismatch } from "./confirm.js";
+import { applyConfirmation, confirmMismatch } from "./confirm.js";
 import { doctor } from "./doctor.js";
 import { LOCK_FILE, makeLock, readLock, serializeLock, verify } from "./lock.js";
 import { defaultFetcher } from "./net.js";
@@ -119,10 +119,12 @@ async function cmdCheck(p, io, json) {
     let code = 0;
     for (const spec of p.pos) {
         try {
-            const r = await runCheck(spec, p, io, cache);
+            let r = await runCheck(spec, p, io, cache);
             let conf;
-            if (has(p, "confirm") && r.verdict === "MISMATCH")
+            if (has(p, "confirm") && r.verdict === "MISMATCH") {
                 conf = await confirmMismatch(r, { fetch: io.fetch });
+                r = applyConfirmation(r, conf);
+            }
             out.push({ result: r, confirm: conf });
             if (failOn.has(r.verdict))
                 code = 1;

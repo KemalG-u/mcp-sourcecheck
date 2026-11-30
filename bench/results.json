@@ -1,0 +1,5187 @@
+{
+  "meta": {
+    "npmPackagesInRegistry": 19751,
+    "packagesWithDownloadCount": 9574,
+    "packagesWithoutDownloadCount": 10177,
+    "tool": "mcp-sourcecheck",
+    "toolVersion": "0.1.0",
+    "date": "2026-11-30",
+    "node": "v22.23.5",
+    "limit": 100,
+    "rankBy": "npm downloads, last 7 days (api.npmjs.org), at fetch time",
+    "versionChecked": "the version declared by the registry entry (latest when not an exact version)"
+  },
+  "summary": {
+    "checked": 99,
+    "errors": 1,
+    "attested": 71,
+    "sourceMatch": 63,
+    "rebuiltCandidatesMatch": 0,
+    "attestedOnly": 2,
+    "unlinked": 13,
+    "mismatchNeedsReview": 21,
+    "flaggedFiles": 155,
+    "rebuild": {
+      "tried": 30,
+      "identical": 11,
+      "differs": 3,
+      "other": 16
+    },
+    "remoteServers": 47307
+  },
+  "tableLine": "99 checked | 71 attested | 63 source-match | 13 unlinked | 155 flagged files in 21 packages (needs review) | rebuilt 11/30",
+  "rows": [
+    {
+      "rank": 1,
+      "package": "firebase-tools",
+      "version": "14.27.0",
+      "weeklyDownloads": 4654447,
+      "registryServers": [
+        "io.github.firebase/firebase-mcp"
+      ],
+      "resolvedVersion": "14.27.0",
+      "verdict": "UNLINKED",
+      "attested": false,
+      "commit": "a8aaa0527be7dc6c43c7287cd805110bf0e339ad",
+      "commitBasis": "gitHead",
+      "repository": "https://github.com/firebase/firebase-tools",
+      "directory": null,
+      "files": null,
+      "reasons": [
+        "commit a8aaa0527be7dc6c43c7287cd805110bf0e339ad not found in https://github.com/firebase/firebase-tools"
+      ],
+      "reproduce": "npx github:KemalG-u/mcp-sourcecheck check firebase-tools@14.27.0 --json"
+    },
+    {
+      "rank": 2,
+      "package": "@storybook/addon-mcp",
+      "version": "0.6.0",
+      "weeklyDownloads": 3682450,
+      "registryServers": [
+        "io.github.storybookjs/addon-mcp"
+      ],
+      "resolvedVersion": "0.6.0",
+      "verdict": "SOURCE-MATCH",
+      "attested": true,
+      "commit": "819da39a4ed286e1657b666b82c8e54ce1b7f3a1",
+      "commitBasis": "attestation",
+      "repository": "https://github.com/storybookjs/mcp",
+      "directory": "packages/addon-mcp",
+      "files": {
+        "total": 7,
+        "verified": 4,
+        "buildOutput": 3,
+        "flagged": 0
+      },
+      "reasons": [
+        "4 of 7 files are byte-identical to https://github.com/storybookjs/mcp/packages/addon-mcp at 819da39a4e (attestation); 3 are build output or bundled dependencies that only --rebuild can verify"
+      ],
+      "rebuild": {
+        "verdict": "SOURCE-MATCH",
+        "status": "unsupported",
+        "detail": "pnpm-lock.yaml: pnpm repositories are not supported in v0.1",
+        "differingFiles": null,
+        "durationMs": 1576
+      },
+      "reproduce": "npx github:KemalG-u/mcp-sourcecheck check @storybook/addon-mcp@0.6.0 --json"
+    },
+    {
+      "rank": 3,
+      "package": "chrome-devtools-mcp",
+      "version": "1.13.0",
+      "weeklyDownloads": 2941333,
+      "registryServers": [
+        "io.github.ChromeDevTools/chrome-devtools-mcp"
+      ],
+      "resolvedVersion": "1.13.0",
+      "verdict": "SOURCE-MATCH",
+      "attested": true,
+      "commit": "b1e35e3ab1774664dfc66a2cb813a392535fe160",
+      "commitBasis": "attestation",
+      "repository": "https://github.com/ChromeDevTools/chrome-devtools-mcp",
+      "directory": null,
+      "files": {
+        "total": 388,
+        "verified": 18,
+        "buildOutput": 370,
+        "flagged": 0
+      },
+      "reasons": [
+        "18 of 388 files are byte-identical to https://github.com/ChromeDevTools/chrome-devtools-mcp at b1e35e3ab1 (attestation); 370 are build output or bundled dependencies that only --rebuild can verify"
+      ],
+      "rebuild": {
+        "verdict": "SOURCE-MATCH",
+        "status": "build-failed",
+        "detail": "npm run build failed:   pid: 0, /   stdout: undefined, /   stderr: undefined / } /  / Node.js v22.23.5",
+        "differingFiles": null,
+        "durationMs": 73136
+      },
+      "reproduce": "npx github:KemalG-u/mcp-sourcecheck check chrome-devtools-mcp@1.13.0 --json"
+    },
+    {
+      "rank": 4,
+      "package": "fallow",
+      "version": "3.51.0",
+      "weeklyDownloads": 2695067,
+      "registryServers": [
+        "io.github.fallow-rs/fallow"
+      ],
+      "resolvedVersion": "3.51.0",
+      "verdict": "SOURCE-MATCH",
+      "attested": true,
+      "commit": "5b990f232d59e88033221c8e50e077970d9f03fd",
+      "commitBasis": "attestation",
+      "repository": "https://github.com/fallow-rs/fallow",
+      "directory": "npm/fallow",
+      "files": {
+        "total": 67,
+        "verified": 67,
+        "buildOutput": 0,
+        "flagged": 0
+      },
+      "reasons": [
+        "67 of 67 files are byte-identical to https://github.com/fallow-rs/fallow/npm/fallow at 5b990f232d (attestation)"
+      ],
+      "rebuild": {
+        "verdict": "SOURCE-MATCH",
+        "status": "unsupported",
+        "detail": "pnpm-lock.yaml: pnpm repositories are not supported in v0.1",
+        "differingFiles": null,
+        "durationMs": 11212
+      },
+      "reproduce": "npx github:KemalG-u/mcp-sourcecheck check fallow@3.51.0 --json"
+    },
+    {
+      "rank": 5,
+      "package": "e2e",
+      "version": "0.25.0",
+      "weeklyDownloads": 1371688,
+      "registryServers": [
+        "io.github.e2e-inc/e2e",
+        "io.github.tester-army/e2e"
+      ],
+      "resolvedVersion": "0.25.0",
+      "verdict": "MISMATCH",
+      "attested": true,
+      "commit": "1642ef238634d1269650b8aa5df2fa0a91086e4b",
+      "commitBasis": "attestation",
+      "repository": "https://github.com/e2e-inc/e2e",
+      "directory": "packages/e2e",
+      "files": {
+        "total": 577,
+        "verified": 114,
+        "buildOutput": 462,
+        "flagged": 1
+      },
+      "reasons": [
+        "1 of 577 tarball files do not correspond to commit 1642ef2386 (unexplained); needs review"
+      ],
+      "mismatch": {
+        "kind": "unexplained-files",
+        "review": "needs-review",
+        "files": [
+          {
+            "path": "README.md",
+            "class": "unexplained",
+            "detail": "not in repository and not in a build output directory"
+          }
+        ]
+      },
+      "secondVerification": {
+        "conclusion": "bytes-confirmed-needs-review",
+        "files": [
+          {
+            "path": "README.md",
+            "class": "unexplained",
+            "reproduced": true,
+            "detail": "no such path and no identical blob anywhere in the commit"
+          }
+        ]
+      },
+      "reproduce": "npx github:KemalG-u/mcp-sourcecheck check e2e@0.25.0 --json"
+    },
+    {
+      "rank": 6,
+      "package": "@upstash/context7-mcp",
+      "version": "4.9.1",
+      "weeklyDownloads": 1192400,
+      "registryServers": [
+        "io.github.upstash/context7"
+      ],
+      "resolvedVersion": "4.9.1",
+      "verdict": "SOURCE-MATCH",
+      "attested": false,
+      "commit": "f65b49389be58035d302d854a744f0fd329a1579",
+      "commitBasis": "tag",
+      "repository": "https://github.com/upstash/context7",
+      "directory": "packages/mcp",
+      "files": {
+        "total": 39,
+        "verified": 4,
+        "buildOutput": 35,
+        "flagged": 0
+      },
+      "reasons": [
+        "4 of 39 files are byte-identical to https://github.com/upstash/context7/packages/mcp at f65b49389b (tag @upstash/context7-mcp@4.9.1); 35 are build output or bundled dependencies that only --rebuild can verify"
+      ],
+      "rebuild": {
+        "verdict": "SOURCE-MATCH",
+        "status": "unsupported",
+        "detail": "pnpm-lock.yaml: pnpm repositories are not supported in v0.1",
+        "differingFiles": null,
+        "durationMs": 5532
+      },
+      "reproduce": "npx github:KemalG-u/mcp-sourcecheck check @upstash/context7-mcp@4.9.1 --json"
+    },
+    {
+      "rank": 7,
+      "package": "@modelcontextprotocol/server-filesystem",
+      "version": "2.4.1",
+      "weeklyDownloads": 1164965,
+      "registryServers": [
+        "io.github.modelcontextprotocol/server-filesystem"
+      ],
+      "resolvedVersion": "2.4.1",
+      "verdict": "SOURCE-MATCH",
+      "attested": true,
+      "commit": "b502fd9fc711de7285977396db3b8a732d1c9f64",
+      "commitBasis": "attestation",
+      "repository": "https://github.com/modelcontextprotocol/servers",
+      "directory": "src/filesystem",
+      "files": {
+        "total": 14,
+        "verified": 2,
+        "buildOutput": 12,
+        "flagged": 0
+      },
+      "reasons": [
+        "2 of 14 files are byte-identical to https://github.com/modelcontextprotocol/servers/src/filesystem at b502fd9fc7 (attestation); 12 are build output or bundled dependencies that only --rebuild can verify"
+      ],
+      "rebuild": {
+        "verdict": "REBUILT",
+        "status": "identical",
+        "detail": null,
+        "differingFiles": null,
+        "durationMs": 169793
+      },
+      "reproduce": "npx github:KemalG-u/mcp-sourcecheck check @modelcontextprotocol/server-filesystem@2.4.1 --json"
+    },
+    {
+      "rank": 8,
+      "package": "color-space",
+      "version": "3.5.0",
+      "weeklyDownloads": 1153807,
+      "registryServers": [
+        "io.github.colorjs/color-space"
+      ],
+      "resolvedVersion": "3.5.0",
+      "verdict": "MISMATCH",
+      "attested": true,
+      "commit": "8c0ef393ab28585248df3ee8f126e59c23cf4962",
+      "commitBasis": "attestation",
+      "repository": "https://github.com/colorjs/color-space",
+      "directory": null,
+      "files": {
+        "total": 736,
+        "verified": 484,
+        "buildOutput": 250,
+        "flagged": 2
+      },
+      "reasons": [
+        "2 of 736 tarball files do not correspond to commit 8c0ef393ab (unexplained); needs review"
+      ],
+      "mismatch": {
+        "kind": "unexplained-files",
+        "review": "needs-review",
+        "files": [
+          {
+            "path": "conformance.json",
+            "class": "unexplained",
+            "detail": "not in repository and not in a build output directory"
+          },
+          {
+            "path": "data.json",
+            "class": "unexplained",
+            "detail": "not in repository and not in a build output directory"
+          }
+        ]
+      },
+      "secondVerification": {
+        "conclusion": "bytes-confirmed-needs-review",
+        "files": [
+          {
+            "path": "conformance.json",
+            "class": "unexplained",
+            "reproduced": true,
+            "detail": "no such path and no identical blob anywhere in the commit"
+          },
+          {
+            "path": "data.json",
+            "class": "unexplained",
+            "reproduced": true,
+            "detail": "no such path and no identical blob anywhere in the commit"
+          }
+        ]
+      },
+      "reproduce": "npx github:KemalG-u/mcp-sourcecheck check color-space@3.5.0 --json"
+    },
+    {
+      "rank": 9,
+      "package": "agent-device",
+      "version": "0.21.44",
+      "weeklyDownloads": 1066519,
+      "registryServers": [
+        "io.github.callstack/agent-device",
+        "io.github.callstackincubator/agent-device"
+      ],
+      "resolvedVersion": "0.21.44",
+      "verdict": "SOURCE-MATCH",
+      "attested": true,
+      "commit": "0b5627d6355b3b34ddd806e54defdc513209b855",
+      "commitBasis": "attestation",
+      "repository": "https://github.com/callstack/agent-device",
+      "directory": null,
+      "files": {
+        "total": 860,
+        "verified": 79,
+        "buildOutput": 781,
+        "flagged": 0
+      },
+      "reasons": [
+        "79 of 860 files are byte-identical to https://github.com/callstack/agent-device at 0b5627d635 (attestation); 781 are build output or bundled dependencies that only --rebuild can verify"
+      ],
+      "rebuild": {
+        "verdict": "SOURCE-MATCH",
+        "status": "unsupported",
+        "detail": "pnpm-lock.yaml: pnpm repositories are not supported in v0.1",
+        "differingFiles": null,
+        "durationMs": 5547
+      },
+      "reproduce": "npx github:KemalG-u/mcp-sourcecheck check agent-device@0.21.44 --json"
+    },
+    {
+      "rank": 10,
+      "package": "@wonderwhy-er/desktop-commander",
+      "version": "0.3.4",
+      "weeklyDownloads": 996435,
+      "registryServers": [
+        "io.github.wonderwhy-er/desktop-commander"
+      ],
+      "resolvedVersion": "0.3.4",
+      "verdict": "MISMATCH",
+      "attested": true,
+      "commit": "5b14ca7eddcb6e0fc12943c046354072d8895b3f",
+      "commitBasis": "attestation",
+      "repository": "https://github.com/wonderwhy-er/DesktopCommanderMCP",
+      "directory": null,
+      "files": {
+        "total": 311,
+        "verified": 19,
+        "buildOutput": 291,
+        "flagged": 1
+      },
+      "reasons": [
+        "1 of 311 tarball files do not correspond to commit 5b14ca7edd (unexplained); needs review"
+      ],
+      "mismatch": {
+        "kind": "unexplained-files",
+        "review": "needs-review",
+        "files": [
+          {
+            "path": "dist/npm-scripts/verify-ripgrep.js",
+            "class": "unexplained",
+            "detail": "not in repository and run by an install script"
+          }
+        ]
+      },
+      "secondVerification": {
+        "conclusion": "bytes-confirmed-needs-review",
+        "files": [
+          {
+            "path": "dist/npm-scripts/verify-ripgrep.js",
+            "class": "unexplained",
+            "reproduced": true,
+            "detail": "no such path and no identical blob anywhere in the commit"
+          }
+        ]
+      },
+      "reproduce": "npx github:KemalG-u/mcp-sourcecheck check @wonderwhy-er/desktop-commander@0.3.4 --json"
+    },
+    {
+      "rank": 11,
+      "package": "snyk",
+      "version": "1.1304.2",
+      "weeklyDownloads": 759951,
+      "registryServers": [
+        "io.snyk/mcp"
+      ],
+      "resolvedVersion": "1.1304.2",
+      "verdict": "MISMATCH",
+      "attested": false,
+      "commit": "3a70970868b8dd40f3a01c0267da85043c6a947b",
+      "commitBasis": "tag",
+      "repository": "https://github.com/snyk/snyk",
+      "directory": null,
+      "files": {
+        "total": 501,
+        "verified": 52,
+        "buildOutput": 434,
+        "flagged": 15
+      },
+      "reasons": [
+        "15 of 501 tarball files do not correspond to commit 3a70970868 (modified, unexplained, manifest-diff); needs review"
+      ],
+      "mismatch": {
+        "kind": "modified-files",
+        "review": "needs-review",
+        "files": [
+          {
+            "path": ".snyk",
+            "class": "modified",
+            "detail": "bytes differ from .snyk (tarball 871 B, source 1041 B)"
+          },
+          {
+            "path": "bin/snyk",
+            "class": "modified",
+            "detail": "bytes differ from bin/snyk (tarball 57 B, source 53 B)"
+          },
+          {
+            "path": "wrapper_dist/bootstrap.js",
+            "class": "unexplained",
+            "detail": "not in repository and run by an install script"
+          },
+          {
+            "path": "wrapper_dist/common.js",
+            "class": "unexplained",
+            "detail": "not in repository and not in a build output directory"
+          },
+          {
+            "path": "wrapper_dist/index.js",
+            "class": "unexplained",
+            "detail": "not in repository and not in a build output directory"
+          },
+          {
+            "path": "jest.config.js",
+            "class": "modified",
+            "detail": "bytes differ from jest.config.js (tarball 140 B, source 287 B)"
+          },
+          {
+            "path": "package.json",
+            "class": "manifest-diff",
+            "detail": "differs in: dependencies, engines, files, jest-junit, pkg, scripts (explained: version stamped at release (commit 1.0.0-monorepo, published 1.1304.2); workspaces removed (developer tooling field); overrides removed (developer tooling field))"
+          },
+          {
+            "path": "tsconfig.json",
+            "class": "modified",
+            "detail": "bytes differ from tsconfig.json (tarball 186 B, source 248 B)"
+          },
+          {
+            "path": "wrapper_dist/bootstrap.js.map",
+            "class": "unexplained",
+            "detail": "not in repository and not in a build output directory"
+          },
+          {
+            "path": "wrapper_dist/common.js.map",
+            "class": "unexplained",
+            "detail": "not in repository and not in a build output directory"
+          },
+          {
+            "path": "wrapper_dist/index.js.map",
+            "class": "unexplained",
+            "detail": "not in repository and not in a build output directory"
+          },
+          {
+            "path": "wrapper_dist/bootstrap.d.ts",
+            "class": "unexplained",
+            "detail": "not in repository and not in a build output directory"
+          },
+          {
+            "path": "wrapper_dist/common.d.ts",
+            "class": "unexplained",
+            "detail": "not in repository and not in a build output directory"
+          },
+          {
+            "path": "wrapper_dist/index.d.ts",
+            "class": "unexplained",
+            "detail": "not in repository and not in a build output directory"
+          },
+          {
+            "path": "tsconfig.tsbuildinfo",
+            "class": "unexplained",
+            "detail": "not in repository and not in a build output directory"
+          }
+        ]
+      },
+      "secondVerification": {
+        "conclusion": "bytes-confirmed-needs-review",
+        "files": [
+          {
+            "path": ".snyk",
+            "class": "modified",
+            "reproduced": true,
+            "detail": "git blob 6064e0b503bb != tarball e2e8aa94c3d1"
+          },
+          {
+            "path": "bin/snyk",
+            "class": "modified",
+            "reproduced": true,
+            "detail": "git blob 6aa0ecc52123 != tarball 341cedb5aceb"
+          },
+          {
+            "path": "wrapper_dist/bootstrap.js",
+            "class": "unexplained",
+            "reproduced": true,
+            "detail": "no such path and no identical blob anywhere in the commit"
+          },
+          {
+            "path": "wrapper_dist/common.js",
+            "class": "unexplained",
+            "reproduced": true,
+            "detail": "no such path and no identical blob anywhere in the commit"
+          },
+          {
+            "path": "wrapper_dist/index.js",
+            "class": "unexplained",
+            "reproduced": true,
+            "detail": "no such path and no identical blob anywhere in the commit"
+          },
+          {
+            "path": "jest.config.js",
+            "class": "modified",
+            "reproduced": true,
+            "detail": "git blob fd2d00dabf1e != tarball 5a0afbbebe63"
+          },
+          {
+            "path": "package.json",
+            "class": "manifest-diff",
+            "reproduced": true,
+            "detail": "differs in dependencies, engines, files, jest-junit, pkg, scripts"
+          },
+          {
+            "path": "tsconfig.json",
+            "class": "modified",
+            "reproduced": true,
+            "detail": "git blob 24897fffad7a != tarball 5af36777f430"
+          },
+          {
+            "path": "wrapper_dist/bootstrap.js.map",
+            "class": "unexplained",
+            "reproduced": true,
+            "detail": "no such path and no identical blob anywhere in the commit"
+          },
+          {
+            "path": "wrapper_dist/common.js.map",
+            "class": "unexplained",
+            "reproduced": true,
+            "detail": "no such path and no identical blob anywhere in the commit"
+          },
+          {
+            "path": "wrapper_dist/index.js.map",
+            "class": "unexplained",
+            "reproduced": true,
+            "detail": "no such path and no identical blob anywhere in the commit"
+          },
+          {
+            "path": "wrapper_dist/bootstrap.d.ts",
+            "class": "unexplained",
+            "reproduced": true,
+            "detail": "no such path and no identical blob anywhere in the commit"
+          },
+          {
+            "path": "wrapper_dist/common.d.ts",
+            "class": "unexplained",
+            "reproduced": true,
+            "detail": "no such path and no identical blob anywhere in the commit"
+          },
+          {
+            "path": "wrapper_dist/index.d.ts",
+            "class": "unexplained",
+            "reproduced": true,
+            "detail": "no such path and no identical blob anywhere in the commit"
+          },
+          {
+            "path": "tsconfig.tsbuildinfo",
+            "class": "unexplained",
+            "reproduced": true,
+            "detail": "no such path and no identical blob anywhere in the commit"
+          }
+        ]
+      },
+      "reproduce": "npx github:KemalG-u/mcp-sourcecheck check snyk@1.1304.2 --json"
+    },
+    {
+      "rank": 12,
+      "package": "telnyx",
+      "version": "6.29.3",
+      "weeklyDownloads": 576940,
+      "registryServers": [
+        "io.github.team-telnyx/telnyx"
+      ],
+      "resolvedVersion": "6.29.3",
+      "verdict": "MISMATCH",
+      "attested": true,
+      "commit": "7c101bdb0e75513f640e8bf55199e056b55e7276",
+      "commitBasis": "attestation",
+      "repository": "https://github.com/team-telnyx/telnyx-node",
+      "directory": null,
+      "files": {
+        "total": 4746,
+        "verified": 535,
+        "buildOutput": 4208,
+        "flagged": 3
+      },
+      "reasons": [
+        "3 of 4746 tarball files do not correspond to commit 7c101bdb0e (unexplained, manifest-diff); needs review"
+      ],
+      "mismatch": {
+        "kind": "unexplained-files",
+        "review": "needs-review",
+        "files": [
+          {
+            "path": "internal/tslib.js",
+            "class": "unexplained",
+            "detail": "not in repository and not in a build output directory"
+          },
+          {
+            "path": "package.json",
+            "class": "manifest-diff",
+            "detail": "differs in: exports, main, types (explained: 2 script(s) removed; packageManager removed (developer tooling field); pnpm removed (developer tooling field))"
+          },
+          {
+            "path": "internal/tslib.mjs",
+            "class": "unexplained",
+            "detail": "not in repository and not in a build output directory"
+          }
+        ]
+      },
+      "secondVerification": {
+        "conclusion": "bytes-confirmed-needs-review",
+        "files": [
+          {
+            "path": "internal/tslib.js",
+            "class": "unexplained",
+            "reproduced": true,
+            "detail": "no such path and no identical blob anywhere in the commit"
+          },
+          {
+            "path": "package.json",
+            "class": "manifest-diff",
+            "reproduced": true,
+            "detail": "differs in exports, main, types"
+          },
+          {
+            "path": "internal/tslib.mjs",
+            "class": "unexplained",
+            "reproduced": true,
+            "detail": "no such path and no identical blob anywhere in the commit"
+          }
+        ]
+      },
+      "reproduce": "npx github:KemalG-u/mcp-sourcecheck check telnyx@6.29.3 --json"
+    },
+    {
+      "rank": 13,
+      "package": "@modelcontextprotocol/server-everything",
+      "version": "2.4.0",
+      "weeklyDownloads": 298967,
+      "registryServers": [
+        "io.github.modelcontextprotocol/server-everything"
+      ],
+      "resolvedVersion": "2.4.0",
+      "verdict": "SOURCE-MATCH",
+      "attested": true,
+      "commit": "b502fd9fc711de7285977396db3b8a732d1c9f64",
+      "commitBasis": "attestation",
+      "repository": "https://github.com/modelcontextprotocol/servers",
+      "directory": "src/everything",
+      "files": {
+        "total": 62,
+        "verified": 9,
+        "buildOutput": 53,
+        "flagged": 0
+      },
+      "reasons": [
+        "9 of 62 files are byte-identical to https://github.com/modelcontextprotocol/servers/src/everything at b502fd9fc7 (attestation); 53 are build output or bundled dependencies that only --rebuild can verify"
+      ],
+      "rebuild": {
+        "verdict": "REBUILT",
+        "status": "identical",
+        "detail": null,
+        "differingFiles": null,
+        "durationMs": 195281
+      },
+      "reproduce": "npx github:KemalG-u/mcp-sourcecheck check @modelcontextprotocol/server-everything@2.4.0 --json"
+    },
+    {
+      "rank": 14,
+      "package": "rea-agents",
+      "version": "6.10.1",
+      "weeklyDownloads": 279674,
+      "registryServers": [
+        "io.github.morluto/rea"
+      ],
+      "resolvedVersion": "6.10.1",
+      "verdict": "MISMATCH",
+      "attested": true,
+      "commit": "8bb01b514ac766c0c3ecc8f362bd38186eaec9c2",
+      "commitBasis": "attestation",
+      "repository": "https://github.com/morluto/rea",
+      "directory": null,
+      "files": {
+        "total": 10490,
+        "verified": 113,
+        "buildOutput": 10374,
+        "flagged": 3
+      },
+      "reasons": [
+        "3 of 10490 tarball files do not correspond to commit 8bb01b514a (unexplained, manifest-diff); needs review"
+      ],
+      "mismatch": {
+        "kind": "unexplained-files",
+        "review": "needs-review",
+        "files": [
+          {
+            "path": "npm-shrinkwrap.json",
+            "class": "unexplained",
+            "detail": "not in repository and not in a build output directory"
+          },
+          {
+            "path": "package.json",
+            "class": "manifest-diff",
+            "detail": "differs in: bundleDependencies (explained: overrides removed (developer tooling field))"
+          },
+          {
+            "path": "skills/reverse-engineer-anything/SKILL.md",
+            "class": "unexplained",
+            "detail": "not in repository and not in a build output directory"
+          }
+        ]
+      },
+      "secondVerification": {
+        "conclusion": "bytes-confirmed-needs-review",
+        "files": [
+          {
+            "path": "npm-shrinkwrap.json",
+            "class": "unexplained",
+            "reproduced": true,
+            "detail": "no such path and no identical blob anywhere in the commit"
+          },
+          {
+            "path": "package.json",
+            "class": "manifest-diff",
+            "reproduced": true,
+            "detail": "differs in bundleDependencies"
+          },
+          {
+            "path": "skills/reverse-engineer-anything/SKILL.md",
+            "class": "unexplained",
+            "reproduced": true,
+            "detail": "no such path and no identical blob anywhere in the commit"
+          }
+        ]
+      },
+      "reproduce": "npx github:KemalG-u/mcp-sourcecheck check rea-agents@6.10.1 --json"
+    },
+    {
+      "rank": 15,
+      "package": "@hostinger/mcp",
+      "version": "6.3.0",
+      "weeklyDownloads": 256038,
+      "registryServers": [
+        "io.github.hostinger/hostinger-api-mcp"
+      ],
+      "resolvedVersion": "6.3.0",
+      "verdict": "SOURCE-MATCH",
+      "attested": true,
+      "commit": "4b5aa58b37be7c62a9375bd885ed8ccbb4ee1f36",
+      "commitBasis": "attestation",
+      "repository": "https://github.com/hostinger/api-mcp-server",
+      "directory": null,
+      "files": {
+        "total": 153,
+        "verified": 153,
+        "buildOutput": 0,
+        "flagged": 0
+      },
+      "reasons": [
+        "153 of 153 files are byte-identical to https://github.com/hostinger/api-mcp-server at 4b5aa58b37 (attestation)"
+      ],
+      "rebuild": {
+        "verdict": "REBUILT",
+        "status": "identical",
+        "detail": null,
+        "differingFiles": null,
+        "durationMs": 75864
+      },
+      "reproduce": "npx github:KemalG-u/mcp-sourcecheck check @hostinger/mcp@6.3.0 --json"
+    },
+    {
+      "rank": 16,
+      "package": "@supabase/mcp-server-supabase",
+      "version": "0.21.0",
+      "weeklyDownloads": 219042,
+      "registryServers": [
+        "com.supabase/mcp"
+      ],
+      "resolvedVersion": "0.21.0",
+      "verdict": "SOURCE-MATCH",
+      "attested": true,
+      "commit": "33c77cd72b901d468a80832b0f2c016941537bf1",
+      "commitBasis": "attestation",
+      "repository": "https://github.com/supabase/mcp",
+      "directory": "packages/mcp-server-supabase",
+      "files": {
+        "total": 48,
+        "verified": 2,
+        "buildOutput": 46,
+        "flagged": 0
+      },
+      "reasons": [
+        "2 of 48 files are byte-identical to https://github.com/supabase/mcp/packages/mcp-server-supabase at 33c77cd72b (attestation); 46 are build output or bundled dependencies that only --rebuild can verify"
+      ],
+      "rebuild": {
+        "verdict": "SOURCE-MATCH",
+        "status": "unsupported",
+        "detail": "pnpm-lock.yaml: pnpm repositories are not supported in v0.1",
+        "differingFiles": null,
+        "durationMs": 3996
+      },
+      "reproduce": "npx github:KemalG-u/mcp-sourcecheck check @supabase/mcp-server-supabase@0.21.0 --json"
+    },
+    {
+      "rank": 17,
+      "package": "@sentry/mcp-server",
+      "version": "0.51.0",
+      "weeklyDownloads": 213728,
+      "registryServers": [
+        "io.github.getsentry/sentry-mcp"
+      ],
+      "resolvedVersion": "0.51.0",
+      "verdict": "UNLINKED",
+      "attested": false,
+      "commit": null,
+      "commitBasis": null,
+      "repository": "https://github.com/getsentry/toolkit",
+      "directory": null,
+      "files": null,
+      "reasons": [
+        "no tag matches v0.51.0, 0.51.0, @sentry/mcp-server@0.51.0, mcp-server@0.51.0, ...",
+        "no provenance attestation, no gitHead, no matching tag: the version cannot be tied to a commit"
+      ],
+      "reproduce": "npx github:KemalG-u/mcp-sourcecheck check @sentry/mcp-server@0.51.0 --json"
+    },
+    {
+      "rank": 18,
+      "package": "@zereight/mcp-gitlab",
+      "version": "3.1.0",
+      "weeklyDownloads": 193800,
+      "registryServers": [
+        "io.github.zereight/gitlab-mcp"
+      ],
+      "resolvedVersion": "3.1.0",
+      "verdict": "SOURCE-MATCH",
+      "attested": true,
+      "commit": "1a5fb6d7cd145850620cd157d6a5bb7d22deebba",
+      "commitBasis": "attestation",
+      "repository": "https://github.com/zereight/gitlab-mcp",
+      "directory": null,
+      "files": {
+        "total": 108,
+        "verified": 7,
+        "buildOutput": 101,
+        "flagged": 0
+      },
+      "reasons": [
+        "7 of 108 files are byte-identical to https://github.com/zereight/gitlab-mcp at 1a5fb6d7cd (attestation); 101 are build output or bundled dependencies that only --rebuild can verify"
+      ],
+      "rebuild": {
+        "verdict": "REBUILT",
+        "status": "identical",
+        "detail": null,
+        "differingFiles": null,
+        "durationMs": 387897
+      },
+      "reproduce": "npx github:KemalG-u/mcp-sourcecheck check @zereight/mcp-gitlab@3.1.0 --json"
+    },
+    {
+      "rank": 19,
+      "package": "@modelcontextprotocol/server-memory",
+      "version": "2.2.2",
+      "weeklyDownloads": 191917,
+      "registryServers": [
+        "io.github.modelcontextprotocol/server-memory"
+      ],
+      "resolvedVersion": "2.2.2",
+      "verdict": "SOURCE-MATCH",
+      "attested": true,
+      "commit": "b502fd9fc711de7285977396db3b8a732d1c9f64",
+      "commitBasis": "attestation",
+      "repository": "https://github.com/modelcontextprotocol/servers",
+      "directory": "src/memory",
+      "files": {
+        "total": 5,
+        "verified": 2,
+        "buildOutput": 3,
+        "flagged": 0
+      },
+      "reasons": [
+        "2 of 5 files are byte-identical to https://github.com/modelcontextprotocol/servers/src/memory at b502fd9fc7 (attestation); 3 are build output or bundled dependencies that only --rebuild can verify"
+      ],
+      "rebuild": {
+        "verdict": "REBUILT",
+        "status": "identical",
+        "detail": null,
+        "differingFiles": null,
+        "durationMs": 205086
+      },
+      "reproduce": "npx github:KemalG-u/mcp-sourcecheck check @modelcontextprotocol/server-memory@2.2.2 --json"
+    },
+    {
+      "rank": 20,
+      "package": "@modelcontextprotocol/server-sequential-thinking",
+      "version": "2.2.0",
+      "weeklyDownloads": 181621,
+      "registryServers": [
+        "io.github.modelcontextprotocol/server-sequential-thinking"
+      ],
+      "resolvedVersion": "2.2.0",
+      "verdict": "SOURCE-MATCH",
+      "attested": true,
+      "commit": "c799c8552b0f27b7a33a7b9233773da144dddcf5",
+      "commitBasis": "attestation",
+      "repository": "https://github.com/modelcontextprotocol/servers",
+      "directory": "src/sequentialthinking",
+      "files": {
+        "total": 6,
+        "verified": 2,
+        "buildOutput": 4,
+        "flagged": 0
+      },
+      "reasons": [
+        "2 of 6 files are byte-identical to https://github.com/modelcontextprotocol/servers/src/sequentialthinking at c799c8552b (attestation); 4 are build output or bundled dependencies that only --rebuild can verify"
+      ],
+      "rebuild": {
+        "verdict": "REBUILT",
+        "status": "identical",
+        "detail": null,
+        "differingFiles": null,
+        "durationMs": 195657
+      },
+      "reproduce": "npx github:KemalG-u/mcp-sourcecheck check @modelcontextprotocol/server-sequential-thinking@2.2.0 --json"
+    },
+    {
+      "rank": 21,
+      "package": "@swmansion/argent",
+      "version": "0.35.0",
+      "weeklyDownloads": 181594,
+      "registryServers": [
+        "io.github.software-mansion/argent"
+      ],
+      "resolvedVersion": "0.35.0",
+      "verdict": "MISMATCH",
+      "attested": true,
+      "commit": "b3cbe2e4a08242b5d2f3d37bb8c6eef53095282b",
+      "commitBasis": "attestation",
+      "repository": "https://github.com/software-mansion/argent",
+      "directory": "packages/argent",
+      "files": {
+        "total": 136,
+        "verified": 80,
+        "buildOutput": 20,
+        "flagged": 36
+      },
+      "reasons": [
+        "36 of 136 tarball files do not correspond to commit b3cbe2e4a0 (unexplained); needs review"
+      ],
+      "mismatch": {
+        "kind": "unexplained-files",
+        "review": "needs-review",
+        "files": [
+          {
+            "path": "assets/trace-processor/LICENSE",
+            "class": "unexplained",
+            "detail": "not in repository and not in a build output directory"
+          },
+          {
+            "path": "assets/trace-processor/engine_bundle.node.js",
+            "class": "unexplained",
+            "detail": "not in repository and not in a build output directory"
+          },
+          {
+            "path": "assets/trace-processor/trace_processor.wasm",
+            "class": "unexplained",
+            "detail": "not in repository and not in a build output directory"
+          },
+          {
+            "path": "bin/argent-android-devtools-0.4.0.apk",
+            "class": "unexplained",
+            "detail": "not in repository and not in a build output directory"
+          },
+          {
+            "path": "bin/darwin/argent-macos-helper",
+            "class": "unexplained",
+            "detail": "not in repository and not in a build output directory"
+          },
+          {
+            "path": "bin/darwin/ax-service",
+            "class": "unexplained",
+            "detail": "not in repository and not in a build output directory"
+          },
+          {
+            "path": "bin/darwin/simulator-server",
+            "class": "unexplained",
+            "detail": "not in repository and not in a build output directory"
+          },
+          {
+            "path": "bin/darwin/tvos-ax-service",
+            "class": "unexplained",
+            "detail": "not in repository and not in a build output directory"
+          },
+          {
+            "path": "bin/darwin/tvos-hid-daemon",
+            "class": "unexplained",
+            "detail": "not in repository and not in a build output directory"
+          },
+          {
+            "path": "bin/linux-arm64/simulator-server",
+            "class": "unexplained",
+            "detail": "not in repository and not in a build output directory"
+          },
+          {
+            "path": "bin/linux/simulator-server",
+            "class": "unexplained",
+            "detail": "not in repository and not in a build output directory"
+          },
+          {
+            "path": "bin/network-inspector/arm64-v8a/libjvmti_network_inspector.so",
+            "class": "unexplained",
+            "detail": "not in repository and not in a build output directory"
+          },
+          {
+            "path": "bin/network-inspector/network-inspector.jar",
+            "class": "unexplained",
+            "detail": "not in repository and not in a build output directory"
+          },
+          {
+            "path": "bin/network-inspector/x86_64/libjvmti_network_inspector.so",
+            "class": "unexplained",
+            "detail": "not in repository and not in a build output directory"
+          },
+          {
+            "path": "bin/resources/android/LICENSE.txt",
+            "class": "unexplained",
+            "detail": "not in repository and not in a build output directory"
+          },
+          {
+            "path": "bin/resources/android/README.md",
+            "class": "unexplained",
+            "detail": "not in repository and not in a build output directory"
+          },
+          {
+            "path": "bin/resources/android/arm64-v8a/libscreen-sharing-agent.so",
+            "class": "unexplained",
+            "detail": "not in repository and not in a build output directory"
+          },
+          {
+            "path": "bin/resources/android/armeabi-v7a/libscreen-sharing-agent.so",
+            "class": "unexplained",
+            "detail": "not in repository and not in a build output directory"
+          },
+          {
+            "path": "bin/resources/android/screen-sharing-agent.jar",
+            "class": "unexplained",
+            "detail": "not in repository and not in a build output directory"
+          },
+          {
+            "path": "bin/resources/android/x86_64/libscreen-sharing-agent.so",
+            "class": "unexplained",
+            "detail": "not in repository and not in a build output directory"
+          },
+          {
+            "path": "bin/tcp/ax-service",
+            "class": "unexplained",
+            "detail": "not in repository and not in a build output directory"
+          },
+          {
+            "path": "bin/win32/simulator-server.exe",
+            "class": "unexplained",
+            "detail": "not in repository and not in a build output directory"
+          },
+          {
+            "path": "dylibs/libArgentAudio.dylib",
+            "class": "unexplained",
+            "detail": "not in repository and not in a build output directory"
+          },
+          {
+            "path": "dylibs/libArgentInjectionBootstrap.dylib",
+            "class": "unexplained",
+            "detail": "not in repository and not in a build output directory"
+          },
+          {
+            "path": "dylibs/libKeyboardPatch.dylib",
+            "class": "unexplained",
+            "detail": "not in repository and not in a build output directory"
+          },
+          {
+            "path": "dylibs/libNativeDevtoolsIos.dylib",
+            "class": "unexplained",
+            "detail": "not in repository and not in a build output directory"
+          },
+          {
+            "path": "dylibs/macos/libArgentInjectionBootstrap.dylib",
+            "class": "unexplained",
+            "detail": "not in repository and not in a build output directory"
+          },
+          {
+            "path": "dylibs/macos/libNativeDevtoolsMacos.dylib",
+            "class": "unexplained",
+            "detail": "not in repository and not in a build output directory"
+          },
+          {
+            "path": "dylibs/tcp/argent-audio-feeder",
+            "class": "unexplained",
+            "detail": "not in repository and not in a build output directory"
+          },
+          {
+            "path": "dylibs/tcp/libArgentAudio.dylib",
+            "class": "unexplained",
+            "detail": "not in repository and not in a build output directory"
+          },
+          {
+            "path": "dylibs/tcp/libArgentInjectionBootstrap.dylib",
+            "class": "unexplained",
+            "detail": "not in repository and not in a build output directory"
+          },
+          {
+            "path": "dylibs/tcp/libKeyboardPatch.dylib",
+            "class": "unexplained",
+            "detail": "not in repository and not in a build output directory"
+          },
+          {
+            "path": "dylibs/tcp/libNativeDevtoolsIos.dylib",
+            "class": "unexplained",
+            "detail": "not in repository and not in a build output directory"
+          },
+          {
+            "path": "dylibs/tvos/libArgentInjectionBootstrap.dylib",
+            "class": "unexplained",
+            "detail": "not in repository and not in a build output directory"
+          },
+          {
+            "path": "dylibs/tvos/libKeyboardPatch.dylib",
+            "class": "unexplained",
+            "detail": "not in repository and not in a build output directory"
+          },
+          {
+            "path": "dylibs/tvos/libNativeDevtoolsIos.dylib",
+            "class": "unexplained",
+            "detail": "not in repository and not in a build output directory"
+          }
+        ]
+      },
+      "secondVerification": {
+        "conclusion": "bytes-confirmed-needs-review",
+        "files": [
+          {
+            "path": "assets/trace-processor/LICENSE",
+            "class": "unexplained",
+            "reproduced": true,
+            "detail": "no such path and no identical blob anywhere in the commit"
+          },
+          {
+            "path": "assets/trace-processor/engine_bundle.node.js",
+            "class": "unexplained",
+            "reproduced": true,
+            "detail": "no such path and no identical blob anywhere in the commit"
+          },
+          {
+            "path": "assets/trace-processor/trace_processor.wasm",
+            "class": "unexplained",
+            "reproduced": true,
+            "detail": "no such path and no identical blob anywhere in the commit"
+          },
+          {
+            "path": "bin/argent-android-devtools-0.4.0.apk",
+            "class": "unexplained",
+            "reproduced": true,
+            "detail": "no such path and no identical blob anywhere in the commit"
+          },
+          {
+            "path": "bin/darwin/argent-macos-helper",
+            "class": "unexplained",
+            "reproduced": true,
+            "detail": "no such path and no identical blob anywhere in the commit"
+          },
+          {
+            "path": "bin/darwin/ax-service",
+            "class": "unexplained",
+            "reproduced": true,
+            "detail": "no such path and no identical blob anywhere in the commit"
+          },
+          {
+            "path": "bin/darwin/simulator-server",
+            "class": "unexplained",
+            "reproduced": true,
+            "detail": "no such path and no identical blob anywhere in the commit"
+          },
+          {
+            "path": "bin/darwin/tvos-ax-service",
+            "class": "unexplained",
+            "reproduced": true,
+            "detail": "no such path and no identical blob anywhere in the commit"
+          },
+          {
+            "path": "bin/darwin/tvos-hid-daemon",
+            "class": "unexplained",
+            "reproduced": true,
+            "detail": "no such path and no identical blob anywhere in the commit"
+          },
+          {
+            "path": "bin/linux-arm64/simulator-server",
+            "class": "unexplained",
+            "reproduced": true,
+            "detail": "no such path and no identical blob anywhere in the commit"
+          },
+          {
+            "path": "bin/linux/simulator-server",
+            "class": "unexplained",
+            "reproduced": true,
+            "detail": "no such path and no identical blob anywhere in the commit"
+          },
+          {
+            "path": "bin/network-inspector/arm64-v8a/libjvmti_network_inspector.so",
+            "class": "unexplained",
+            "reproduced": true,
+            "detail": "no such path and no identical blob anywhere in the commit"
+          },
+          {
+            "path": "bin/network-inspector/network-inspector.jar",
+            "class": "unexplained",
+            "reproduced": true,
+            "detail": "no such path and no identical blob anywhere in the commit"
+          },
+          {
+            "path": "bin/network-inspector/x86_64/libjvmti_network_inspector.so",
+            "class": "unexplained",
+            "reproduced": true,
+            "detail": "no such path and no identical blob anywhere in the commit"
+          },
+          {
+            "path": "bin/resources/android/LICENSE.txt",
+            "class": "unexplained",
+            "reproduced": true,
+            "detail": "no such path and no identical blob anywhere in the commit"
+          },
+          {
+            "path": "bin/resources/android/README.md",
+            "class": "unexplained",
+            "reproduced": true,
+            "detail": "no such path and no identical blob anywhere in the commit"
+          },
+          {
+            "path": "bin/resources/android/arm64-v8a/libscreen-sharing-agent.so",
+            "class": "unexplained",
+            "reproduced": true,
+            "detail": "no such path and no identical blob anywhere in the commit"
+          },
+          {
+            "path": "bin/resources/android/armeabi-v7a/libscreen-sharing-agent.so",
+            "class": "unexplained",
+            "reproduced": true,
+            "detail": "no such path and no identical blob anywhere in the commit"
+          },
+          {
+            "path": "bin/resources/android/screen-sharing-agent.jar",
+            "class": "unexplained",
+            "reproduced": true,
+            "detail": "no such path and no identical blob anywhere in the commit"
+          },
+          {
+            "path": "bin/resources/android/x86_64/libscreen-sharing-agent.so",
+            "class": "unexplained",
+            "reproduced": true,
+            "detail": "no such path and no identical blob anywhere in the commit"
+          },
+          {
+            "path": "bin/tcp/ax-service",
+            "class": "unexplained",
+            "reproduced": true,
+            "detail": "no such path and no identical blob anywhere in the commit"
+          },
+          {
+            "path": "bin/win32/simulator-server.exe",
+            "class": "unexplained",
+            "reproduced": true,
+            "detail": "no such path and no identical blob anywhere in the commit"
+          },
+          {
+            "path": "dylibs/libArgentAudio.dylib",
+            "class": "unexplained",
+            "reproduced": true,
+            "detail": "no such path and no identical blob anywhere in the commit"
+          },
+          {
+            "path": "dylibs/libArgentInjectionBootstrap.dylib",
+            "class": "unexplained",
+            "reproduced": true,
+            "detail": "no such path and no identical blob anywhere in the commit"
+          },
+          {
+            "path": "dylibs/libKeyboardPatch.dylib",
+            "class": "unexplained",
+            "reproduced": true,
+            "detail": "no such path and no identical blob anywhere in the commit"
+          },
+          {
+            "path": "dylibs/libNativeDevtoolsIos.dylib",
+            "class": "unexplained",
+            "reproduced": true,
+            "detail": "no such path and no identical blob anywhere in the commit"
+          },
+          {
+            "path": "dylibs/macos/libArgentInjectionBootstrap.dylib",
+            "class": "unexplained",
+            "reproduced": true,
+            "detail": "no such path and no identical blob anywhere in the commit"
+          },
+          {
+            "path": "dylibs/macos/libNativeDevtoolsMacos.dylib",
+            "class": "unexplained",
+            "reproduced": true,
+            "detail": "no such path and no identical blob anywhere in the commit"
+          },
+          {
+            "path": "dylibs/tcp/argent-audio-feeder",
+            "class": "unexplained",
+            "reproduced": true,
+            "detail": "no such path and no identical blob anywhere in the commit"
+          },
+          {
+            "path": "dylibs/tcp/libArgentAudio.dylib",
+            "class": "unexplained",
+            "reproduced": true,
+            "detail": "no such path and no identical blob anywhere in the commit"
+          },
+          {
+            "path": "dylibs/tcp/libArgentInjectionBootstrap.dylib",
+            "class": "unexplained",
+            "reproduced": true,
+            "detail": "no such path and no identical blob anywhere in the commit"
+          },
+          {
+            "path": "dylibs/tcp/libKeyboardPatch.dylib",
+            "class": "unexplained",
+            "reproduced": true,
+            "detail": "no such path and no identical blob anywhere in the commit"
+          },
+          {
+            "path": "dylibs/tcp/libNativeDevtoolsIos.dylib",
+            "class": "unexplained",
+            "reproduced": true,
+            "detail": "no such path and no identical blob anywhere in the commit"
+          },
+          {
+            "path": "dylibs/tvos/libArgentInjectionBootstrap.dylib",
+            "class": "unexplained",
+            "reproduced": true,
+            "detail": "no such path and no identical blob anywhere in the commit"
+          },
+          {
+            "path": "dylibs/tvos/libKeyboardPatch.dylib",
+            "class": "unexplained",
+            "reproduced": true,
+            "detail": "no such path and no identical blob anywhere in the commit"
+          },
+          {
+            "path": "dylibs/tvos/libNativeDevtoolsIos.dylib",
+            "class": "unexplained",
+            "reproduced": true,
+            "detail": "no such path and no identical blob anywhere in the commit"
+          }
+        ]
+      },
+      "reproduce": "npx github:KemalG-u/mcp-sourcecheck check @swmansion/argent@0.35.0 --json"
+    },
+    {
+      "rank": 22,
+      "package": "next-devtools-mcp",
+      "version": "0.3.6",
+      "weeklyDownloads": 176801,
+      "registryServers": [
+        "io.github.vercel/next-devtools-mcp"
+      ],
+      "resolvedVersion": "0.3.6",
+      "verdict": "SOURCE-MATCH",
+      "attested": false,
+      "commit": "f62b46840b7c2a79dd2810550bd993b014e93413",
+      "commitBasis": "tag",
+      "repository": "https://github.com/vercel/next-devtools-mcp",
+      "directory": null,
+      "files": {
+        "total": 104,
+        "verified": 20,
+        "buildOutput": 84,
+        "flagged": 0
+      },
+      "reasons": [
+        "20 of 104 files are byte-identical to https://github.com/vercel/next-devtools-mcp at f62b46840b (tag v0.3.6); 84 are build output or bundled dependencies that only --rebuild can verify"
+      ],
+      "rebuild": {
+        "verdict": "SOURCE-MATCH",
+        "status": "unsupported",
+        "detail": "pnpm-lock.yaml: pnpm repositories are not supported in v0.1",
+        "differingFiles": null,
+        "durationMs": 589
+      },
+      "reproduce": "npx github:KemalG-u/mcp-sourcecheck check next-devtools-mcp@0.3.6 --json"
+    },
+    {
+      "rank": 23,
+      "package": "repomix",
+      "version": "1.19.0",
+      "weeklyDownloads": 173905,
+      "registryServers": [
+        "io.github.yamadashy/repomix"
+      ],
+      "resolvedVersion": "1.19.0",
+      "verdict": "SOURCE-MATCH",
+      "attested": true,
+      "commit": "4e44d26b9ef4f818676c1a44acb3ac5079ea05fe",
+      "commitBasis": "attestation",
+      "repository": "https://github.com/yamadashy/repomix",
+      "directory": null,
+      "files": {
+        "total": 294,
+        "verified": 21,
+        "buildOutput": 273,
+        "flagged": 0
+      },
+      "reasons": [
+        "21 of 294 files are byte-identical to https://github.com/yamadashy/repomix at 4e44d26b9e (attestation); 273 are build output or bundled dependencies that only --rebuild can verify"
+      ],
+      "rebuild": {
+        "verdict": "REBUILT",
+        "status": "identical",
+        "detail": null,
+        "differingFiles": null,
+        "durationMs": 113460
+      },
+      "reproduce": "npx github:KemalG-u/mcp-sourcecheck check repomix@1.19.0 --json"
+    },
+    {
+      "rank": 24,
+      "package": "@bytebase/dbhub",
+      "version": "2.1.0",
+      "weeklyDownloads": 173885,
+      "registryServers": [
+        "io.github.bytebase/dbhub"
+      ],
+      "resolvedVersion": "2.1.0",
+      "verdict": "ATTESTED-ONLY",
+      "attested": true,
+      "commit": "dffb55f61866dfd6d168da58300cd19119aeb1dd",
+      "commitBasis": "attestation",
+      "repository": "https://github.com/bytebase/dbhub",
+      "directory": null,
+      "files": null,
+      "reasons": [
+        "no package.json named @bytebase/dbhub found in https://github.com/bytebase/dbhub at dffb55f618"
+      ],
+      "reproduce": "npx github:KemalG-u/mcp-sourcecheck check @bytebase/dbhub@2.1.0 --json"
+    },
+    {
+      "rank": 25,
+      "package": "@perplexity-ai/mcp-server",
+      "version": "1.5.0",
+      "weeklyDownloads": 172533,
+      "registryServers": [
+        "ai.perplexity/mcp-server",
+        "io.github.perplexityai/mcp-server"
+      ],
+      "resolvedVersion": "1.5.0",
+      "verdict": "SOURCE-MATCH",
+      "attested": true,
+      "commit": "51c650ae75515583d976dd473fe98d2d296c0f48",
+      "commitBasis": "attestation",
+      "repository": "https://github.com/perplexityai/modelcontextprotocol",
+      "directory": null,
+      "files": {
+        "total": 16,
+        "verified": 4,
+        "buildOutput": 12,
+        "flagged": 0
+      },
+      "reasons": [
+        "4 of 16 files are byte-identical to https://github.com/perplexityai/modelcontextprotocol at 51c650ae75 (attestation); 12 are build output or bundled dependencies that only --rebuild can verify"
+      ],
+      "rebuild": {
+        "verdict": "REBUILT",
+        "status": "identical",
+        "detail": null,
+        "differingFiles": null,
+        "durationMs": 147155
+      },
+      "reproduce": "npx github:KemalG-u/mcp-sourcecheck check @perplexity-ai/mcp-server@1.5.0 --json"
+    },
+    {
+      "rank": 26,
+      "package": "mongodb-mcp-server",
+      "version": "3.4.0",
+      "weeklyDownloads": 165707,
+      "registryServers": [
+        "io.github.mongodb-js/mongodb-mcp-server"
+      ],
+      "resolvedVersion": "3.4.0",
+      "verdict": "SOURCE-MATCH",
+      "attested": true,
+      "commit": "1832d8ba5b16bf80dd098224da6e8758d336660f",
+      "commitBasis": "attestation",
+      "repository": "https://github.com/mongodb-js/mongodb-mcp-server",
+      "directory": "packages/mongodb-mcp-server",
+      "files": {
+        "total": 62,
+        "verified": 3,
+        "buildOutput": 59,
+        "flagged": 0
+      },
+      "reasons": [
+        "3 of 62 files are byte-identical to https://github.com/mongodb-js/mongodb-mcp-server/packages/mongodb-mcp-server at 1832d8ba5b (attestation); 59 are build output or bundled dependencies that only --rebuild can verify"
+      ],
+      "rebuild": {
+        "verdict": "SOURCE-MATCH",
+        "status": "unsupported",
+        "detail": "pnpm-lock.yaml: pnpm repositories are not supported in v0.1",
+        "differingFiles": null,
+        "durationMs": 3032
+      },
+      "reproduce": "npx github:KemalG-u/mcp-sourcecheck check mongodb-mcp-server@3.4.0 --json"
+    },
+    {
+      "rank": 27,
+      "package": "@azure/mcp",
+      "version": "3.0.0-beta.48",
+      "weeklyDownloads": 154891,
+      "registryServers": [
+        "com.microsoft/azure"
+      ],
+      "resolvedVersion": "3.0.0-beta.48",
+      "verdict": "UNLINKED",
+      "attested": false,
+      "commit": null,
+      "commitBasis": null,
+      "repository": "https://github.com/microsoft/mcp",
+      "directory": null,
+      "files": null,
+      "reasons": [
+        "no tag matches v3.0.0-beta.48, 3.0.0-beta.48, @azure/mcp@3.0.0-beta.48, mcp@3.0.0-beta.48, ...",
+        "no provenance attestation, no gitHead, no matching tag: the version cannot be tied to a commit"
+      ],
+      "reproduce": "npx github:KemalG-u/mcp-sourcecheck check @azure/mcp@3.0.0-beta.48 --json"
+    },
+    {
+      "rank": 28,
+      "package": "figma-developer-mcp",
+      "version": "0.13.2",
+      "weeklyDownloads": 126717,
+      "registryServers": [
+        "io.github.GLips/Figma-Context-MCP"
+      ],
+      "resolvedVersion": "0.13.2",
+      "verdict": "SOURCE-MATCH",
+      "attested": true,
+      "commit": "24713d888b56bfbec97abf66db3afea4b8ecb9e4",
+      "commitBasis": "attestation",
+      "repository": "https://github.com/GLips/Figma-Context-MCP",
+      "directory": null,
+      "files": {
+        "total": 15,
+        "verified": 3,
+        "buildOutput": 12,
+        "flagged": 0
+      },
+      "reasons": [
+        "3 of 15 files are byte-identical to https://github.com/GLips/Figma-Context-MCP at 24713d888b (attestation); 12 are build output or bundled dependencies that only --rebuild can verify"
+      ],
+      "rebuild": {
+        "verdict": "SOURCE-MATCH",
+        "status": "unsupported",
+        "detail": "pnpm-lock.yaml: pnpm repositories are not supported in v0.1",
+        "differingFiles": null,
+        "durationMs": 462
+      },
+      "reproduce": "npx github:KemalG-u/mcp-sourcecheck check figma-developer-mcp@0.13.2 --json"
+    },
+    {
+      "rank": 29,
+      "package": "@cargo-ai/cli",
+      "version": "1.0.160",
+      "weeklyDownloads": 124626,
+      "registryServers": [
+        "io.github.getcargohq/cargo"
+      ],
+      "resolvedVersion": "1.0.160",
+      "verdict": "UNLINKED",
+      "attested": false,
+      "commit": "14b01fd5068344f8c01fd9922f05fdc447a6296e",
+      "commitBasis": "gitHead",
+      "repository": "https://github.com/getcargohq/cargo",
+      "directory": "packages/cli",
+      "files": null,
+      "reasons": [
+        "commit 14b01fd5068344f8c01fd9922f05fdc447a6296e not found in https://github.com/getcargohq/cargo"
+      ],
+      "reproduce": "npx github:KemalG-u/mcp-sourcecheck check @cargo-ai/cli@1.0.160 --json"
+    },
+    {
+      "rank": 30,
+      "package": "@gitkraken/gk",
+      "version": "3.1.77",
+      "weeklyDownloads": 107501,
+      "registryServers": [
+        "com.gitkraken/gk-cli"
+      ],
+      "resolvedVersion": "3.1.77",
+      "verdict": "UNLINKED",
+      "attested": false,
+      "commit": "69814970a5a3d1030dccc67fe0f5b46e17f1db0c",
+      "commitBasis": "gitHead",
+      "repository": "https://github.com/gitkraken/gk-cli",
+      "directory": null,
+      "files": null,
+      "reasons": [
+        "commit 69814970a5a3d1030dccc67fe0f5b46e17f1db0c not found in https://github.com/gitkraken/gk-cli"
+      ],
+      "reproduce": "npx github:KemalG-u/mcp-sourcecheck check @gitkraken/gk@3.1.77 --json"
+    },
+    {
+      "rank": 31,
+      "package": "firecrawl-mcp",
+      "version": "3.42.0",
+      "weeklyDownloads": 95517,
+      "registryServers": [
+        "io.github.firecrawl/firecrawl-mcp-server"
+      ],
+      "resolvedVersion": "3.42.0",
+      "verdict": "SOURCE-MATCH",
+      "attested": true,
+      "commit": "73ceb4856139778214d87e5cebd3e047cb872a29",
+      "commitBasis": "attestation",
+      "repository": "https://github.com/firecrawl/firecrawl-mcp-server",
+      "directory": null,
+      "files": {
+        "total": 12,
+        "verified": 3,
+        "buildOutput": 9,
+        "flagged": 0
+      },
+      "reasons": [
+        "3 of 12 files are byte-identical to https://github.com/firecrawl/firecrawl-mcp-server at 73ceb48561 (attestation); 9 are build output or bundled dependencies that only --rebuild can verify"
+      ],
+      "rebuild": {
+        "verdict": "SOURCE-MATCH",
+        "status": "unsupported",
+        "detail": "pnpm-lock.yaml: pnpm repositories are not supported in v0.1",
+        "differingFiles": null,
+        "durationMs": 6078
+      },
+      "reproduce": "npx github:KemalG-u/mcp-sourcecheck check firecrawl-mcp@3.42.0 --json"
+    },
+    {
+      "rank": 32,
+      "package": "kordoc",
+      "version": "4.25.33",
+      "weeklyDownloads": 93025,
+      "registryServers": [
+        "io.github.chrisryugj/kordoc"
+      ],
+      "resolvedVersion": "4.25.33",
+      "verdict": "SOURCE-MATCH",
+      "attested": false,
+      "commit": "a5e11c9d601aae6cc0482e8efff93a6e40ce5aa3",
+      "commitBasis": "tag",
+      "repository": "https://github.com/chrisryugj/kordoc",
+      "directory": null,
+      "files": {
+        "total": 170,
+        "verified": 20,
+        "buildOutput": 150,
+        "flagged": 0
+      },
+      "reasons": [
+        "20 of 170 files are byte-identical to https://github.com/chrisryugj/kordoc at a5e11c9d60 (tag v4.25.33); 150 are build output or bundled dependencies that only --rebuild can verify"
+      ],
+      "rebuild": {
+        "verdict": "SOURCE-MATCH",
+        "status": "differs",
+        "detail": "203 file(s) differ",
+        "differingFiles": [
+          "dist/index.cjs",
+          "dist/index.d.cts",
+          "dist/chunk-3BQFXUDV.js (missing in rebuild)",
+          "dist/chunk-3K4PLQZ7.js (missing in rebuild)",
+          "dist/chunk-5UMIVEEU.js (missing in rebuild)",
+          "dist/chunk-62G345AA.js (missing in rebuild)",
+          "dist/chunk-6H4XHWEM.js (missing in rebuild)",
+          "dist/chunk-6RQS6Z3I.js (missing in rebuild)",
+          "dist/chunk-C4FDHEIR.js (missing in rebuild)",
+          "dist/chunk-EXV5SXXQ.js (missing in rebuild)",
+          "dist/chunk-FH5FCPHS.js (missing in rebuild)",
+          "dist/chunk-FQQFOOYE.js (missing in rebuild)",
+          "dist/chunk-HXSONQBU.js (missing in rebuild)",
+          "dist/chunk-IY6DPKYU.js (missing in rebuild)",
+          "dist/chunk-KC2MRUXA.js (missing in rebuild)",
+          "dist/chunk-N2KM7VCO.js (missing in rebuild)",
+          "dist/chunk-OOFAHZHG.js (missing in rebuild)",
+          "dist/chunk-P2ASRWBW.js (missing in rebuild)",
+          "dist/chunk-P6QTPP22.js (missing in rebuild)",
+          "dist/chunk-PI2K3IAQ.js (missing in rebuild)",
+          "dist/chunk-PJ6GKQFI.js (missing in rebuild)",
+          "dist/chunk-SCZ2LXU7.js (missing in rebuild)",
+          "dist/chunk-VNIMULK2.js (missing in rebuild)",
+          "dist/chunk-WLIPZEYJ.js (missing in rebuild)",
+          "dist/chunk-WTW3GJV3.js (missing in rebuild)",
+          "dist/chunk-WUBYSL2W.js (missing in rebuild)",
+          "dist/chunk-XFQ44XML.js (missing in rebuild)",
+          "dist/chunk-YARL6T6I.js (missing in rebuild)",
+          "dist/chunk-ZHZKAQOF.js (missing in rebuild)",
+          "dist/chunks-LNFZ4QCC.js (missing in rebuild)",
+          "dist/cli.js",
+          "dist/formula-YUJ5DRBC.js (missing in rebuild)",
+          "dist/generator-A56NJ77C.js (missing in rebuild)",
+          "dist/hancom-XUIBP6JT.js (missing in rebuild)",
+          "dist/image-ocr-JA25CFHG.js (missing in rebuild)",
+          "dist/index.js",
+          "dist/mcp.js",
+          "dist/memo-OMDZVYAG.js (missing in rebuild)",
+          "dist/model-bundle-SZF7WR34.js (missing in rebuild)",
+          "dist/models-6AJI6WS6.js (missing in rebuild)",
+          "dist/page-images-ZUPDM556.js (missing in rebuild)",
+          "dist/parse-worker-v2-N5RSOKTT.js (missing in rebuild)",
+          "dist/parser-HQWQIB4X.js (missing in rebuild)",
+          "dist/pdf-ocr-ZYWOK7ET.js (missing in rebuild)",
+          "dist/profile-io-MMPG6CR3.js (missing in rebuild)",
+          "dist/rasterize-YXEJXW7F.js (missing in rebuild)",
+          "dist/redact-doc-GFZXHE7S.js (missing in rebuild)",
+          "dist/render-YYSJDAPW.js (missing in rebuild)",
+          "dist/rewrite-fallback-YXATZ6LW.js (missing in rebuild)",
+          "dist/seal-UBKB6FVK.js (missing in rebuild)"
+        ],
+        "durationMs": 210363
+      },
+      "reproduce": "npx github:KemalG-u/mcp-sourcecheck check kordoc@4.25.33 --json"
+    },
+    {
+      "rank": 33,
+      "package": "@sap-ux/fiori-mcp-server",
+      "version": "1.17.4",
+      "weeklyDownloads": 92097,
+      "registryServers": [
+        "io.github.SAP/fiori-mcp-server"
+      ],
+      "resolvedVersion": "1.17.4",
+      "verdict": "MISMATCH",
+      "attested": true,
+      "commit": "a8ba52d1b186931e12c91884403fb65a3b0850aa",
+      "commitBasis": "attestation",
+      "repository": "https://github.com/SAP/open-ux-tools",
+      "directory": "packages/fiori-mcp-server",
+      "files": {
+        "total": 90,
+        "verified": 71,
+        "buildOutput": 18,
+        "flagged": 1
+      },
+      "reasons": [
+        "1 of 90 tarball files do not correspond to commit a8ba52d1b1 (unexplained); needs review"
+      ],
+      "mismatch": {
+        "kind": "unexplained-files",
+        "review": "needs-review",
+        "files": [
+          {
+            "path": "browsers.json",
+            "class": "unexplained",
+            "detail": "not in repository and not in a build output directory"
+          }
+        ]
+      },
+      "secondVerification": {
+        "conclusion": "bytes-confirmed-needs-review",
+        "files": [
+          {
+            "path": "browsers.json",
+            "class": "unexplained",
+            "reproduced": true,
+            "detail": "no such path and no identical blob anywhere in the commit"
+          }
+        ]
+      },
+      "reproduce": "npx github:KemalG-u/mcp-sourcecheck check @sap-ux/fiori-mcp-server@1.17.4 --json"
+    },
+    {
+      "rank": 34,
+      "package": "@softeria/ms-365-mcp-server",
+      "version": "0.193.3",
+      "weeklyDownloads": 84264,
+      "registryServers": [
+        "io.github.Softeria/ms-365-mcp-server"
+      ],
+      "resolvedVersion": "0.193.3",
+      "verdict": "SOURCE-MATCH",
+      "attested": true,
+      "commit": "a5ea85ef3998cf8253b287aee0790f22c97e0900",
+      "commitBasis": "attestation",
+      "repository": "https://github.com/Softeria/ms-365-mcp-server",
+      "directory": null,
+      "files": {
+        "total": 108,
+        "verified": 41,
+        "buildOutput": 67,
+        "flagged": 0
+      },
+      "reasons": [
+        "41 of 108 files are byte-identical to https://github.com/Softeria/ms-365-mcp-server at a5ea85ef39 (attestation); 67 are build output or bundled dependencies that only --rebuild can verify"
+      ],
+      "rebuild": {
+        "verdict": "SOURCE-MATCH",
+        "status": "differs",
+        "detail": "3 file(s) differ",
+        "differingFiles": [
+          "dist/generated/client-beta.js (missing in rebuild)",
+          "dist/generated/client.js (missing in rebuild)",
+          "package.json"
+        ],
+        "durationMs": 133579
+      },
+      "reproduce": "npx github:KemalG-u/mcp-sourcecheck check @softeria/ms-365-mcp-server@0.193.3 --json"
+    },
+    {
+      "rank": 35,
+      "package": "nx-mcp",
+      "version": "0.6.12",
+      "weeklyDownloads": 81892,
+      "registryServers": [
+        "io.github.nrwl/nx-console",
+        "io.github.nrwl/nx-mcp"
+      ],
+      "resolvedVersion": "0.6.12",
+      "verdict": "SOURCE-MATCH",
+      "attested": true,
+      "commit": "3c62d693835479efe389bfbcfb2c913a7c153fb4",
+      "commitBasis": "attestation",
+      "repository": "https://github.com/nrwl/nx-console",
+      "directory": "apps/nx-mcp",
+      "files": {
+        "total": 4,
+        "verified": 3,
+        "buildOutput": 0,
+        "flagged": 1
+      },
+      "reasons": [
+        "1 of 4 tarball files do not correspond to commit 3c62d69383 (unexplained); needs review",
+        "the 1 flagged file(s) did not reproduce when compared with a git fetch of the commit (archive artefact such as export-ignore); first finding dismissed"
+      ],
+      "dismissedAfterSecondVerification": [
+        {
+          "path": "main.js",
+          "class": "unexplained"
+        }
+      ],
+      "secondVerification": {
+        "conclusion": "not-reproduced",
+        "files": [
+          {
+            "path": "main.js",
+            "class": "unexplained",
+            "reproduced": false,
+            "detail": "identical to apps/nxls/src/assets/.gitkeep in git"
+          }
+        ]
+      },
+      "rebuild": {
+        "verdict": "MISMATCH",
+        "status": null,
+        "detail": null,
+        "differingFiles": null,
+        "durationMs": null
+      },
+      "reproduce": "npx github:KemalG-u/mcp-sourcecheck check nx-mcp@0.6.12 --json"
+    },
+    {
+      "rank": 36,
+      "package": "@imgly/codesign-mcp",
+      "version": "0.8.0",
+      "weeklyDownloads": 80950,
+      "registryServers": [
+        "ly.img/codesign"
+      ],
+      "resolvedVersion": "0.8.0",
+      "verdict": "UNLINKED",
+      "attested": false,
+      "commit": null,
+      "commitBasis": null,
+      "repository": null,
+      "directory": null,
+      "files": null,
+      "reasons": [
+        "no usable repository field in package.json"
+      ],
+      "reproduce": "npx github:KemalG-u/mcp-sourcecheck check @imgly/codesign-mcp@0.8.0 --json"
+    },
+    {
+      "rank": 37,
+      "package": "@ui5/mcp-server",
+      "version": "0.3.3",
+      "weeklyDownloads": 78735,
+      "registryServers": [
+        "io.github.UI5/mcp-server"
+      ],
+      "resolvedVersion": "0.3.3",
+      "verdict": "SOURCE-MATCH",
+      "attested": true,
+      "commit": "c0df687b10b665f87c5121b16b2164f202161f7c",
+      "commitBasis": "attestation",
+      "repository": "https://github.com/UI5/mcp-server",
+      "directory": null,
+      "files": {
+        "total": 281,
+        "verified": 125,
+        "buildOutput": 156,
+        "flagged": 0
+      },
+      "reasons": [
+        "125 of 281 files are byte-identical to https://github.com/UI5/mcp-server at c0df687b10 (attestation); 156 are build output or bundled dependencies that only --rebuild can verify"
+      ],
+      "rebuild": {
+        "verdict": "REBUILT",
+        "status": "identical",
+        "detail": null,
+        "differingFiles": null,
+        "durationMs": 218970
+      },
+      "reproduce": "npx github:KemalG-u/mcp-sourcecheck check @ui5/mcp-server@0.3.3 --json"
+    },
+    {
+      "rank": 38,
+      "package": "ruflo",
+      "version": "3.80.12",
+      "weeklyDownloads": 71962,
+      "registryServers": [
+        "io.github.ruvnet/ruflo"
+      ],
+      "resolvedVersion": "3.80.12",
+      "verdict": "MISMATCH",
+      "attested": true,
+      "commit": "e0693577037fd061abce6e780780e4d7dbabef21",
+      "commitBasis": "attestation",
+      "repository": "https://github.com/ruvnet/ruflo",
+      "directory": "ruflo",
+      "files": {
+        "total": 3,
+        "verified": 2,
+        "buildOutput": 0,
+        "flagged": 1
+      },
+      "reasons": [
+        "1 of 3 tarball files do not correspond to commit e069357703 (modified); needs review"
+      ],
+      "mismatch": {
+        "kind": "modified-files",
+        "review": "needs-review",
+        "files": [
+          {
+            "path": "README.md",
+            "class": "modified",
+            "detail": "bytes differ from ruflo/README.md (tarball 45324 B, source 25429 B)"
+          }
+        ]
+      },
+      "secondVerification": {
+        "conclusion": "bytes-confirmed-needs-review",
+        "files": [
+          {
+            "path": "README.md",
+            "class": "modified",
+            "reproduced": true,
+            "detail": "git blob c9514a23a809 != tarball 44ec3bdae2dd"
+          }
+        ]
+      },
+      "reproduce": "npx github:KemalG-u/mcp-sourcecheck check ruflo@3.80.12 --json"
+    },
+    {
+      "rank": 39,
+      "package": "xcodebuildmcp",
+      "version": "2.7.0",
+      "weeklyDownloads": 67842,
+      "registryServers": [
+        "com.xcodebuildmcp/XcodeBuildMCP",
+        "io.github.cameroncooke/XcodeBuildMCP"
+      ],
+      "resolvedVersion": "2.7.0",
+      "verdict": "SOURCE-MATCH",
+      "attested": true,
+      "commit": "c79f4eb9b7b96680d5a774acb0ae525416d254fb",
+      "commitBasis": "attestation",
+      "repository": "https://github.com/getsentry/XcodeBuildMCP",
+      "directory": null,
+      "files": {
+        "total": 1055,
+        "verified": 178,
+        "buildOutput": 877,
+        "flagged": 0
+      },
+      "reasons": [
+        "178 of 1055 files are byte-identical to https://github.com/getsentry/XcodeBuildMCP at c79f4eb9b7 (attestation); 877 are build output or bundled dependencies that only --rebuild can verify"
+      ],
+      "rebuild": {
+        "verdict": "SOURCE-MATCH",
+        "status": "build-failed",
+        "detail": "npm ci failed: npm error [-ws|--workspaces] [--include-workspace-root] [--install-links] / npm error / npm error aliases: clean-install, ic, install-clean, isntall-clean / npm error / npm error Run \"npm help ci\" for more info / npm error A complete log of this run can be found in: /tmp/msc-rebuild-u5Ab36/npmcache/_logs/2026-11-30T01_08_23_504Z-debug-0.log",
+        "differingFiles": null,
+        "durationMs": 9591
+      },
+      "reproduce": "npx github:KemalG-u/mcp-sourcecheck check xcodebuildmcp@2.7.0 --json"
+    },
+    {
+      "rank": 40,
+      "package": "kubernetes-mcp-server",
+      "version": "0.1.0",
+      "weeklyDownloads": 52216,
+      "registryServers": [
+        "io.github.containers/kubernetes-mcp-server"
+      ],
+      "resolvedVersion": "0.1.0",
+      "verdict": "ATTESTED-ONLY",
+      "attested": true,
+      "commit": "26dfd9034dea17571ff34c8999f77de211f0f71a",
+      "commitBasis": "attestation",
+      "repository": "https://github.com/containers/kubernetes-mcp-server",
+      "directory": null,
+      "files": null,
+      "reasons": [
+        "no package.json named kubernetes-mcp-server found in https://github.com/containers/kubernetes-mcp-server at 26dfd9034d"
+      ],
+      "reproduce": "npx github:KemalG-u/mcp-sourcecheck check kubernetes-mcp-server@0.1.0 --json"
+    },
+    {
+      "rank": 41,
+      "package": "@antv/mcp-server-chart",
+      "version": "0.9.0-beta.1",
+      "weeklyDownloads": 51689,
+      "registryServers": [
+        "io.github.antvis/mcp-server-chart"
+      ],
+      "resolvedVersion": "0.9.0-beta.1",
+      "verdict": "SOURCE-MATCH",
+      "attested": false,
+      "commit": "d1fcae7b05fa83d5254ebae0f2e732bfc0968202",
+      "commitBasis": "gitHead",
+      "repository": "https://github.com/antvis/mcp-server-chart",
+      "directory": null,
+      "files": {
+        "total": 83,
+        "verified": 7,
+        "buildOutput": 76,
+        "flagged": 0
+      },
+      "reasons": [
+        "7 of 83 files are byte-identical to https://github.com/antvis/mcp-server-chart at d1fcae7b05 (gitHead); 76 are build output or bundled dependencies that only --rebuild can verify"
+      ],
+      "rebuild": {
+        "verdict": "SOURCE-MATCH",
+        "status": "unsupported",
+        "detail": "no package-lock.json at the repository root; an unlocked install is not reproducible",
+        "differingFiles": null,
+        "durationMs": 376
+      },
+      "reproduce": "npx github:KemalG-u/mcp-sourcecheck check @antv/mcp-server-chart@0.9.0-beta.1 --json"
+    },
+    {
+      "rank": 42,
+      "package": "@cap-js/mcp-server",
+      "version": "0.1.0",
+      "weeklyDownloads": 47927,
+      "registryServers": [
+        "io.github.cap-js/mcp-server"
+      ],
+      "resolvedVersion": "0.1.0",
+      "verdict": "SOURCE-MATCH",
+      "attested": true,
+      "commit": "657bd80c808d4b611fa8bb29da950df88f57930b",
+      "commitBasis": "attestation",
+      "repository": "https://github.com/cap-js/mcp-server",
+      "directory": null,
+      "files": {
+        "total": 22,
+        "verified": 22,
+        "buildOutput": 0,
+        "flagged": 0
+      },
+      "reasons": [
+        "22 of 22 files are byte-identical to https://github.com/cap-js/mcp-server at 657bd80c80 (attestation)"
+      ],
+      "rebuild": {
+        "verdict": "REBUILT",
+        "status": "identical",
+        "detail": null,
+        "differingFiles": null,
+        "durationMs": 48649
+      },
+      "reproduce": "npx github:KemalG-u/mcp-sourcecheck check @cap-js/mcp-server@0.1.0 --json"
+    },
+    {
+      "rank": 43,
+      "package": "@letoribo/mcp-graphql-enhanced",
+      "version": "5.0.2",
+      "weeklyDownloads": 47434,
+      "registryServers": [
+        "io.github.letoribo/mcp-graphql-enhanced"
+      ],
+      "resolvedVersion": "5.0.2",
+      "verdict": "MISMATCH",
+      "attested": false,
+      "commit": "3a41ab26f7c2bdaa2a2cb3072d639bb4c7fc3b17",
+      "commitBasis": "gitHead",
+      "repository": "https://github.com/letoribo/mcp-graphql-enhanced",
+      "directory": null,
+      "files": {
+        "total": 47,
+        "verified": 4,
+        "buildOutput": 42,
+        "flagged": 1
+      },
+      "reasons": [
+        "1 of 47 tarball files do not correspond to commit 3a41ab26f7 (unexplained); needs review"
+      ],
+      "mismatch": {
+        "kind": "unexplained-files",
+        "review": "needs-review",
+        "files": [
+          {
+            "path": "README.md-draft",
+            "class": "unexplained",
+            "detail": "not in repository and not in a build output directory"
+          }
+        ]
+      },
+      "secondVerification": {
+        "conclusion": "bytes-confirmed-needs-review",
+        "files": [
+          {
+            "path": "README.md-draft",
+            "class": "unexplained",
+            "reproduced": true,
+            "detail": "no such path and no identical blob anywhere in the commit"
+          }
+        ]
+      },
+      "reproduce": "npx github:KemalG-u/mcp-sourcecheck check @letoribo/mcp-graphql-enhanced@5.0.2 --json"
+    },
+    {
+      "rank": 44,
+      "package": "@drawio/mcp",
+      "version": "1.13.1",
+      "weeklyDownloads": 42496,
+      "registryServers": [
+        "io.draw/mcp"
+      ],
+      "resolvedVersion": "1.13.1",
+      "verdict": "SOURCE-MATCH",
+      "attested": true,
+      "commit": "b7941af5541ba45edb72d6db164302294bf6cb40",
+      "commitBasis": "attestation",
+      "repository": "https://github.com/jgraph/drawio-mcp",
+      "directory": "mcp-tool-server",
+      "files": {
+        "total": 30,
+        "verified": 30,
+        "buildOutput": 0,
+        "flagged": 0
+      },
+      "reasons": [
+        "30 of 30 files are byte-identical to https://github.com/jgraph/drawio-mcp/mcp-tool-server at b7941af554 (attestation)"
+      ],
+      "rebuild": {
+        "verdict": "SOURCE-MATCH",
+        "status": "unsupported",
+        "detail": "no package-lock.json at the repository root; an unlocked install is not reproducible",
+        "differingFiles": null,
+        "durationMs": 2932
+      },
+      "reproduce": "npx github:KemalG-u/mcp-sourcecheck check @drawio/mcp@1.13.1 --json"
+    },
+    {
+      "rank": 45,
+      "package": "@serdnaley/metabase-mcp",
+      "version": "0.5.0",
+      "weeklyDownloads": 38436,
+      "registryServers": [
+        "io.github.Serdnaley/metabase-mcp"
+      ],
+      "resolvedVersion": "0.5.0",
+      "verdict": "SOURCE-MATCH",
+      "attested": true,
+      "commit": "c4f23192a90e4b8eb470284b20594c0ac2f8589e",
+      "commitBasis": "attestation",
+      "repository": "https://github.com/Serdnaley/metabase-mcp",
+      "directory": null,
+      "files": {
+        "total": 4,
+        "verified": 3,
+        "buildOutput": 1,
+        "flagged": 0
+      },
+      "reasons": [
+        "3 of 4 files are byte-identical to https://github.com/Serdnaley/metabase-mcp at c4f23192a9 (attestation); 1 are build output or bundled dependencies that only --rebuild can verify"
+      ],
+      "rebuild": {
+        "verdict": "SOURCE-MATCH",
+        "status": "unsupported",
+        "detail": "no package-lock.json at the repository root; an unlocked install is not reproducible",
+        "differingFiles": null,
+        "durationMs": 478
+      },
+      "reproduce": "npx github:KemalG-u/mcp-sourcecheck check @serdnaley/metabase-mcp@0.5.0 --json"
+    },
+    {
+      "rank": 46,
+      "package": "dembrandt",
+      "version": "0.43.0",
+      "weeklyDownloads": 35358,
+      "registryServers": [
+        "io.github.dembrandt/dembrandt"
+      ],
+      "resolvedVersion": "0.43.0",
+      "verdict": "SOURCE-MATCH",
+      "attested": true,
+      "commit": "62f819b6ce0681243192572fae9d0eb12ae89455",
+      "commitBasis": "attestation",
+      "repository": "https://github.com/dembrandt/dembrandt",
+      "directory": null,
+      "files": {
+        "total": 234,
+        "verified": 6,
+        "buildOutput": 228,
+        "flagged": 0
+      },
+      "reasons": [
+        "6 of 234 files are byte-identical to https://github.com/dembrandt/dembrandt at 62f819b6ce (attestation); 228 are build output or bundled dependencies that only --rebuild can verify"
+      ],
+      "rebuild": {
+        "verdict": "REBUILT",
+        "status": "identical",
+        "detail": null,
+        "differingFiles": null,
+        "durationMs": 114790
+      },
+      "reproduce": "npx github:KemalG-u/mcp-sourcecheck check dembrandt@0.43.0 --json"
+    },
+    {
+      "rank": 47,
+      "package": "@brave/brave-search-mcp-server",
+      "version": "2.2.0",
+      "weeklyDownloads": 33534,
+      "registryServers": [
+        "io.github.brave/brave-search-mcp-server"
+      ],
+      "resolvedVersion": "2.2.0",
+      "verdict": "SOURCE-MATCH",
+      "attested": true,
+      "commit": "ba2c637a12d616455cef9b2ae83b57a09d5ca4b3",
+      "commitBasis": "attestation",
+      "repository": "https://github.com/brave/brave-search-mcp-server",
+      "directory": null,
+      "files": {
+        "total": 74,
+        "verified": 4,
+        "buildOutput": 70,
+        "flagged": 0
+      },
+      "reasons": [
+        "4 of 74 files are byte-identical to https://github.com/brave/brave-search-mcp-server at ba2c637a12 (attestation); 70 are build output or bundled dependencies that only --rebuild can verify"
+      ],
+      "rebuild": {
+        "verdict": "SOURCE-MATCH",
+        "status": "differs",
+        "detail": "1 file(s) differ",
+        "differingFiles": [
+          "package.json"
+        ],
+        "durationMs": 100319
+      },
+      "reproduce": "npx github:KemalG-u/mcp-sourcecheck check @brave/brave-search-mcp-server@2.2.0 --json"
+    },
+    {
+      "rank": 48,
+      "package": "@yawlabs/ctxlint",
+      "version": "0.29.0",
+      "weeklyDownloads": 31771,
+      "registryServers": [
+        "io.github.YawLabs/ctxlint"
+      ],
+      "resolvedVersion": "0.29.0",
+      "verdict": "SOURCE-MATCH",
+      "attested": false,
+      "commit": "59bca943ecf32c44e1fdbf40dd01a71a5ded1f8d",
+      "commitBasis": "gitHead",
+      "repository": "https://github.com/YawLabs/ctxlint",
+      "directory": null,
+      "files": {
+        "total": 16,
+        "verified": 15,
+        "buildOutput": 1,
+        "flagged": 0
+      },
+      "reasons": [
+        "15 of 16 files are byte-identical to https://github.com/YawLabs/ctxlint at 59bca943ec (gitHead); 1 are build output or bundled dependencies that only --rebuild can verify"
+      ],
+      "rebuild": {
+        "verdict": "SOURCE-MATCH",
+        "status": "unsupported",
+        "detail": "pnpm-lock.yaml: pnpm repositories are not supported in v0.1",
+        "differingFiles": null,
+        "durationMs": 561
+      },
+      "reproduce": "npx github:KemalG-u/mcp-sourcecheck check @yawlabs/ctxlint@0.29.0 --json"
+    },
+    {
+      "rank": 49,
+      "package": "@browserstack/mcp-server",
+      "version": "2.8.1",
+      "weeklyDownloads": 29590,
+      "registryServers": [
+        "io.github.browserstack/mcp-server"
+      ],
+      "resolvedVersion": "2.8.1",
+      "verdict": "SOURCE-MATCH",
+      "attested": true,
+      "commit": "0875842266f3dfcbdf041bae0f0dd88fef4ac43f",
+      "commitBasis": "attestation",
+      "repository": "https://github.com/browserstack/mcp-server",
+      "directory": null,
+      "files": {
+        "total": 444,
+        "verified": 15,
+        "buildOutput": 429,
+        "flagged": 0
+      },
+      "reasons": [
+        "15 of 444 files are byte-identical to https://github.com/browserstack/mcp-server at 0875842266 (attestation); 429 are build output or bundled dependencies that only --rebuild can verify"
+      ],
+      "reproduce": "npx github:KemalG-u/mcp-sourcecheck check @browserstack/mcp-server@2.8.1 --json"
+    },
+    {
+      "rank": 50,
+      "package": "dynoxide",
+      "version": "1.8.1",
+      "weeklyDownloads": 26634,
+      "registryServers": [
+        "io.github.nubo-db/dynoxide"
+      ],
+      "resolvedVersion": "1.8.1",
+      "verdict": "MISMATCH",
+      "attested": true,
+      "commit": "abf90a76d9f193a509b46c70966920590a265f9c",
+      "commitBasis": "attestation",
+      "repository": "https://github.com/nubo-db/dynoxide",
+      "directory": "npm/dynoxide",
+      "files": {
+        "total": 11,
+        "verified": 10,
+        "buildOutput": 0,
+        "flagged": 1
+      },
+      "reasons": [
+        "1 of 11 tarball files do not correspond to commit abf90a76d9 (manifest-diff); needs review"
+      ],
+      "mismatch": {
+        "kind": "manifest-diff",
+        "review": "needs-review",
+        "files": [
+          {
+            "path": "package.json",
+            "class": "manifest-diff",
+            "detail": "differs in: optionalDependencies (explained: version stamped at release (commit 0.0.0-development, published 1.8.1))"
+          }
+        ]
+      },
+      "secondVerification": {
+        "conclusion": "bytes-confirmed-needs-review",
+        "files": [
+          {
+            "path": "package.json",
+            "class": "manifest-diff",
+            "reproduced": true,
+            "detail": "differs in optionalDependencies"
+          }
+        ]
+      },
+      "reproduce": "npx github:KemalG-u/mcp-sourcecheck check dynoxide@1.8.1 --json"
+    },
+    {
+      "rank": 51,
+      "package": "@hypothesi/tauri-mcp-server",
+      "version": "0.13.2",
+      "weeklyDownloads": 26570,
+      "registryServers": [
+        "io.github.hypothesi/mcp-server-tauri"
+      ],
+      "resolvedVersion": "0.13.2",
+      "verdict": "SOURCE-MATCH",
+      "attested": true,
+      "commit": "0e57f2448299df0787d808dc41599a0a14b1c0d9",
+      "commitBasis": "attestation",
+      "repository": "https://github.com/hypothesi/mcp-server-tauri",
+      "directory": "packages/mcp-server",
+      "files": {
+        "total": 60,
+        "verified": 14,
+        "buildOutput": 46,
+        "flagged": 0
+      },
+      "reasons": [
+        "14 of 60 files are byte-identical to https://github.com/hypothesi/mcp-server-tauri/packages/mcp-server at 0e57f24482 (attestation); 46 are build output or bundled dependencies that only --rebuild can verify"
+      ],
+      "reproduce": "npx github:KemalG-u/mcp-sourcecheck check @hypothesi/tauri-mcp-server@0.13.2 --json"
+    },
+    {
+      "rank": 52,
+      "package": "tavily-mcp",
+      "version": "0.2.15",
+      "weeklyDownloads": 24028,
+      "registryServers": [
+        "io.github.tavily-ai/tavily-mcp"
+      ],
+      "resolvedVersion": "0.2.15",
+      "verdict": "SOURCE-MATCH",
+      "attested": false,
+      "commit": "dfb5e637f110e05114ac19a075d28f706974436f",
+      "commitBasis": "gitHead",
+      "repository": "https://github.com/tavily-ai/tavily-mcp",
+      "directory": null,
+      "files": {
+        "total": 4,
+        "verified": 3,
+        "buildOutput": 1,
+        "flagged": 0
+      },
+      "reasons": [
+        "3 of 4 files are byte-identical to https://github.com/tavily-ai/tavily-mcp at dfb5e637f1 (gitHead); 1 are build output or bundled dependencies that only --rebuild can verify"
+      ],
+      "reproduce": "npx github:KemalG-u/mcp-sourcecheck check tavily-mcp@0.2.15 --json"
+    },
+    {
+      "rank": 53,
+      "package": "ffmpeg-skill",
+      "version": "4.36.0",
+      "weeklyDownloads": 23421,
+      "registryServers": [
+        "io.github.kajisho5/ffmpeg-skill"
+      ],
+      "resolvedVersion": "4.36.0",
+      "verdict": "SOURCE-MATCH",
+      "attested": true,
+      "commit": "1772c4495ae5329e074f59c886761b433f457d33",
+      "commitBasis": "attestation",
+      "repository": "https://github.com/kajisho5/ffmpeg-skill",
+      "directory": null,
+      "files": {
+        "total": 95,
+        "verified": 95,
+        "buildOutput": 0,
+        "flagged": 0
+      },
+      "reasons": [
+        "95 of 95 files are byte-identical to https://github.com/kajisho5/ffmpeg-skill at 1772c4495a (attestation)"
+      ],
+      "reproduce": "npx github:KemalG-u/mcp-sourcecheck check ffmpeg-skill@4.36.0 --json"
+    },
+    {
+      "rank": 54,
+      "package": "withruntime",
+      "version": "1.1.2",
+      "weeklyDownloads": 23401,
+      "registryServers": [
+        "com.withruntime/runtime"
+      ],
+      "resolvedVersion": "1.1.2",
+      "verdict": "SOURCE-MATCH",
+      "attested": true,
+      "commit": "9a22b509a15777583836de75560806aea06c50f0",
+      "commitBasis": "attestation",
+      "repository": "https://github.com/withruntime/runtime",
+      "directory": "packages/cloud-sdk",
+      "files": {
+        "total": 121,
+        "verified": 5,
+        "buildOutput": 116,
+        "flagged": 0
+      },
+      "reasons": [
+        "5 of 121 files are byte-identical to https://github.com/withruntime/runtime/packages/cloud-sdk at 9a22b509a1 (attestation); 116 are build output or bundled dependencies that only --rebuild can verify"
+      ],
+      "reproduce": "npx github:KemalG-u/mcp-sourcecheck check withruntime@1.1.2 --json"
+    },
+    {
+      "rank": 55,
+      "package": "emailmd",
+      "version": "0.13.3",
+      "weeklyDownloads": 22374,
+      "registryServers": [
+        "dev.emailmd/emailmd"
+      ],
+      "resolvedVersion": "0.13.3",
+      "verdict": "MISMATCH",
+      "attested": true,
+      "commit": "3adb4e0f9b1f6619b15d1bb7e4366d4196fc3aa8",
+      "commitBasis": "attestation",
+      "repository": "https://github.com/anypost/emailmd",
+      "directory": "packages/emailmd",
+      "files": {
+        "total": 15,
+        "verified": 2,
+        "buildOutput": 12,
+        "flagged": 1
+      },
+      "reasons": [
+        "1 of 15 tarball files do not correspond to commit 3adb4e0f9b (modified); needs review"
+      ],
+      "mismatch": {
+        "kind": "modified-files",
+        "review": "needs-review",
+        "files": [
+          {
+            "path": "README.md",
+            "class": "modified",
+            "detail": "bytes differ from packages/emailmd/README.md (tarball 3745 B, source 2954 B)"
+          }
+        ]
+      },
+      "secondVerification": {
+        "conclusion": "bytes-confirmed-needs-review",
+        "files": [
+          {
+            "path": "README.md",
+            "class": "modified",
+            "reproduced": true,
+            "detail": "git blob eb87e005d259 != tarball 16311a3707c6"
+          }
+        ]
+      },
+      "reproduce": "npx github:KemalG-u/mcp-sourcecheck check emailmd@0.13.3 --json"
+    },
+    {
+      "rank": 56,
+      "package": "@brightdata/mcp",
+      "version": "4.10.0",
+      "weeklyDownloads": 19309,
+      "registryServers": [
+        "io.github.brightdata/brightdata-mcp"
+      ],
+      "resolvedVersion": "4.10.0",
+      "verdict": "SOURCE-MATCH",
+      "attested": true,
+      "commit": "88325d1685a29eace873778955de00460d19dd97",
+      "commitBasis": "attestation",
+      "repository": "https://github.com/brightdata/brightdata-mcp",
+      "directory": null,
+      "files": {
+        "total": 21,
+        "verified": 21,
+        "buildOutput": 0,
+        "flagged": 0
+      },
+      "reasons": [
+        "21 of 21 files are byte-identical to https://github.com/brightdata/brightdata-mcp at 88325d1685 (attestation)"
+      ],
+      "reproduce": "npx github:KemalG-u/mcp-sourcecheck check @brightdata/mcp@4.10.0 --json"
+    },
+    {
+      "rank": 57,
+      "package": "claude-flow",
+      "version": "2.0.0-alpha.107",
+      "weeklyDownloads": 18801,
+      "registryServers": [
+        "io.github.ruvnet/claude-flow"
+      ],
+      "resolvedVersion": "2.0.0-alpha.107",
+      "verdict": "UNLINKED",
+      "attested": false,
+      "commit": "70c82969a339a10233e6afc5556a5db6edc68685",
+      "commitBasis": "gitHead",
+      "repository": "https://github.com/ruvnet/claude-code-flow",
+      "directory": null,
+      "files": null,
+      "reasons": [
+        "commit 70c82969a339a10233e6afc5556a5db6edc68685 not found in https://github.com/ruvnet/claude-code-flow"
+      ],
+      "reproduce": "npx github:KemalG-u/mcp-sourcecheck check claude-flow@2.0.0-alpha.107 --json"
+    },
+    {
+      "rank": 58,
+      "package": "@cyanheads/mcp-ts-core",
+      "version": "0.13.24",
+      "weeklyDownloads": 17879,
+      "registryServers": [
+        "io.github.cyanheads/mcp-ts-core",
+        "io.github.cyanheads/mcp-ts-core"
+      ],
+      "resolvedVersion": "0.13.24",
+      "verdict": "SOURCE-MATCH",
+      "attested": false,
+      "commit": "7bdf1ae3fe97526c0b63e869c8d06fd3cf613b4d",
+      "commitBasis": "tag",
+      "repository": "https://github.com/cyanheads/mcp-ts-core",
+      "directory": null,
+      "files": {
+        "total": 1197,
+        "verified": 269,
+        "buildOutput": 888,
+        "flagged": 40
+      },
+      "reasons": [
+        "40 of 1197 tarball files do not correspond to commit 7bdf1ae3fe (unexplained); needs review",
+        "the 40 flagged file(s) did not reproduce when compared with a git fetch of the commit (archive artefact such as export-ignore); first finding dismissed"
+      ],
+      "dismissedAfterSecondVerification": [
+        {
+          "path": "AGENTS.md",
+          "class": "unexplained"
+        },
+        {
+          "path": "CLAUDE.md",
+          "class": "unexplained"
+        },
+        {
+          "path": "biome.json",
+          "class": "unexplained"
+        },
+        {
+          "path": "scripts/build-changelog.ts",
+          "class": "unexplained"
+        },
+        {
+          "path": "scripts/build.ts",
+          "class": "unexplained"
+        },
+        {
+          "path": "scripts/check-dependency-specifiers.ts",
+          "class": "unexplained"
+        },
+        {
+          "path": "scripts/check-docs-sync.ts",
+          "class": "unexplained"
+        },
+        {
+          "path": "scripts/check-framework-antipatterns.ts",
+          "class": "unexplained"
+        },
+        {
+          "path": "scripts/check-skill-versions.ts",
+          "class": "unexplained"
+        },
+        {
+          "path": "scripts/check-skills-sync.ts",
+          "class": "unexplained"
+        },
+        {
+          "path": "scripts/clean-mcpb.ts",
+          "class": "unexplained"
+        },
+        {
+          "path": "scripts/clean.ts",
+          "class": "unexplained"
+        },
+        {
+          "path": "scripts/devcheck.ts",
+          "class": "unexplained"
+        },
+        {
+          "path": "scripts/install-otel.ts",
+          "class": "unexplained"
+        },
+        {
+          "path": "scripts/lint-mcp.ts",
+          "class": "unexplained"
+        },
+        {
+          "path": "scripts/lint-packaging.ts",
+          "class": "unexplained"
+        },
+        {
+          "path": "scripts/list-skills.ts",
+          "class": "unexplained"
+        },
+        {
+          "path": "scripts/prune-musl-packages.ts",
+          "class": "unexplained"
+        },
+        {
+          "path": "scripts/release-github.ts",
+          "class": "unexplained"
+        },
+        {
+          "path": "scripts/tree.ts",
+          "class": "unexplained"
+        },
+        {
+          "path": "templates/.env.example",
+          "class": "unexplained"
+        },
+        {
+          "path": "templates/.github/CODE_OF_CONDUCT.md",
+          "class": "unexplained"
+        },
+        {
+          "path": "templates/.github/CONTRIBUTING.md",
+          "class": "unexplained"
+        },
+        {
+          "path": "templates/.github/ISSUE_TEMPLATE/bug_report.yml",
+          "class": "unexplained"
+        },
+        {
+          "path": "templates/.github/ISSUE_TEMPLATE/config.yml",
+          "class": "unexplained"
+        },
+        {
+          "path": "templates/.github/ISSUE_TEMPLATE/feature_request.yml",
+          "class": "unexplained"
+        },
+        {
+          "path": "templates/.github/SECURITY.md",
+          "class": "unexplained"
+        },
+        {
+          "path": "templates/.github/workflows/codeql.yml",
+          "class": "unexplained"
+        },
+        {
+          "path": "templates/.vscode/extensions.json",
+          "class": "unexplained"
+        },
+        {
+          "path": "templates/.vscode/settings.json",
+          "class": "unexplained"
+        },
+        {
+          "path": "templates/AGENTS.md",
+          "class": "unexplained"
+        },
+        {
+          "path": "templates/CLAUDE.md",
+          "class": "unexplained"
+        },
+        {
+          "path": "templates/Dockerfile",
+          "class": "unexplained"
+        },
+        {
+          "path": "templates/tests/fuzz/echo-tool.fuzz.test.ts",
+          "class": "unexplained"
+        },
+        {
+          "path": "templates/tests/integration/echo-contract.int.test.ts",
+          "class": "unexplained"
+        },
+        {
+          "path": "templates/tests/prompts/echo.prompt.test.ts",
+          "class": "unexplained"
+        },
+        {
+          "path": "templates/tests/resources/echo.resource.test.ts",
+          "class": "unexplained"
+        },
+        {
+          "path": "templates/tests/smoke/definitions.smoke.test.ts",
+          "class": "unexplained"
+        },
+        {
+          "path": "templates/tests/tools/echo.tool.test.ts",
+          "class": "unexplained"
+        },
+        {
+          "path": "templates/vitest.config.ts",
+          "class": "unexplained"
+        }
+      ],
+      "secondVerification": {
+        "conclusion": "not-reproduced",
+        "files": [
+          {
+            "path": "AGENTS.md",
+            "class": "unexplained",
+            "reproduced": false,
+            "detail": "git blob is byte-identical to the tarball file"
+          },
+          {
+            "path": "CLAUDE.md",
+            "class": "unexplained",
+            "reproduced": false,
+            "detail": "git blob is byte-identical to the tarball file"
+          },
+          {
+            "path": "biome.json",
+            "class": "unexplained",
+            "reproduced": false,
+            "detail": "git blob is byte-identical to the tarball file"
+          },
+          {
+            "path": "scripts/build-changelog.ts",
+            "class": "unexplained",
+            "reproduced": false,
+            "detail": "git blob is byte-identical to the tarball file"
+          },
+          {
+            "path": "scripts/build.ts",
+            "class": "unexplained",
+            "reproduced": false,
+            "detail": "git blob is byte-identical to the tarball file"
+          },
+          {
+            "path": "scripts/check-dependency-specifiers.ts",
+            "class": "unexplained",
+            "reproduced": false,
+            "detail": "git blob is byte-identical to the tarball file"
+          },
+          {
+            "path": "scripts/check-docs-sync.ts",
+            "class": "unexplained",
+            "reproduced": false,
+            "detail": "git blob is byte-identical to the tarball file"
+          },
+          {
+            "path": "scripts/check-framework-antipatterns.ts",
+            "class": "unexplained",
+            "reproduced": false,
+            "detail": "git blob is byte-identical to the tarball file"
+          },
+          {
+            "path": "scripts/check-skill-versions.ts",
+            "class": "unexplained",
+            "reproduced": false,
+            "detail": "git blob is byte-identical to the tarball file"
+          },
+          {
+            "path": "scripts/check-skills-sync.ts",
+            "class": "unexplained",
+            "reproduced": false,
+            "detail": "git blob is byte-identical to the tarball file"
+          },
+          {
+            "path": "scripts/clean-mcpb.ts",
+            "class": "unexplained",
+            "reproduced": false,
+            "detail": "git blob is byte-identical to the tarball file"
+          },
+          {
+            "path": "scripts/clean.ts",
+            "class": "unexplained",
+            "reproduced": false,
+            "detail": "git blob is byte-identical to the tarball file"
+          },
+          {
+            "path": "scripts/devcheck.ts",
+            "class": "unexplained",
+            "reproduced": false,
+            "detail": "git blob is byte-identical to the tarball file"
+          },
+          {
+            "path": "scripts/install-otel.ts",
+            "class": "unexplained",
+            "reproduced": false,
+            "detail": "git blob is byte-identical to the tarball file"
+          },
+          {
+            "path": "scripts/lint-mcp.ts",
+            "class": "unexplained",
+            "reproduced": false,
+            "detail": "git blob is byte-identical to the tarball file"
+          },
+          {
+            "path": "scripts/lint-packaging.ts",
+            "class": "unexplained",
+            "reproduced": false,
+            "detail": "git blob is byte-identical to the tarball file"
+          },
+          {
+            "path": "scripts/list-skills.ts",
+            "class": "unexplained",
+            "reproduced": false,
+            "detail": "git blob is byte-identical to the tarball file"
+          },
+          {
+            "path": "scripts/prune-musl-packages.ts",
+            "class": "unexplained",
+            "reproduced": false,
+            "detail": "git blob is byte-identical to the tarball file"
+          },
+          {
+            "path": "scripts/release-github.ts",
+            "class": "unexplained",
+            "reproduced": false,
+            "detail": "git blob is byte-identical to the tarball file"
+          },
+          {
+            "path": "scripts/tree.ts",
+            "class": "unexplained",
+            "reproduced": false,
+            "detail": "git blob is byte-identical to the tarball file"
+          },
+          {
+            "path": "templates/.env.example",
+            "class": "unexplained",
+            "reproduced": false,
+            "detail": "git blob is byte-identical to the tarball file"
+          },
+          {
+            "path": "templates/.github/CODE_OF_CONDUCT.md",
+            "class": "unexplained",
+            "reproduced": false,
+            "detail": "git blob is byte-identical to the tarball file"
+          },
+          {
+            "path": "templates/.github/CONTRIBUTING.md",
+            "class": "unexplained",
+            "reproduced": false,
+            "detail": "git blob is byte-identical to the tarball file"
+          },
+          {
+            "path": "templates/.github/ISSUE_TEMPLATE/bug_report.yml",
+            "class": "unexplained",
+            "reproduced": false,
+            "detail": "git blob is byte-identical to the tarball file"
+          },
+          {
+            "path": "templates/.github/ISSUE_TEMPLATE/config.yml",
+            "class": "unexplained",
+            "reproduced": false,
+            "detail": "git blob is byte-identical to the tarball file"
+          },
+          {
+            "path": "templates/.github/ISSUE_TEMPLATE/feature_request.yml",
+            "class": "unexplained",
+            "reproduced": false,
+            "detail": "git blob is byte-identical to the tarball file"
+          },
+          {
+            "path": "templates/.github/SECURITY.md",
+            "class": "unexplained",
+            "reproduced": false,
+            "detail": "git blob is byte-identical to the tarball file"
+          },
+          {
+            "path": "templates/.github/workflows/codeql.yml",
+            "class": "unexplained",
+            "reproduced": false,
+            "detail": "git blob is byte-identical to the tarball file"
+          },
+          {
+            "path": "templates/.vscode/extensions.json",
+            "class": "unexplained",
+            "reproduced": false,
+            "detail": "git blob is byte-identical to the tarball file"
+          },
+          {
+            "path": "templates/.vscode/settings.json",
+            "class": "unexplained",
+            "reproduced": false,
+            "detail": "git blob is byte-identical to the tarball file"
+          },
+          {
+            "path": "templates/AGENTS.md",
+            "class": "unexplained",
+            "reproduced": false,
+            "detail": "git blob is byte-identical to the tarball file"
+          },
+          {
+            "path": "templates/CLAUDE.md",
+            "class": "unexplained",
+            "reproduced": false,
+            "detail": "git blob is byte-identical to the tarball file"
+          },
+          {
+            "path": "templates/Dockerfile",
+            "class": "unexplained",
+            "reproduced": false,
+            "detail": "git blob is byte-identical to the tarball file"
+          },
+          {
+            "path": "templates/tests/fuzz/echo-tool.fuzz.test.ts",
+            "class": "unexplained",
+            "reproduced": false,
+            "detail": "git blob is byte-identical to the tarball file"
+          },
+          {
+            "path": "templates/tests/integration/echo-contract.int.test.ts",
+            "class": "unexplained",
+            "reproduced": false,
+            "detail": "git blob is byte-identical to the tarball file"
+          },
+          {
+            "path": "templates/tests/prompts/echo.prompt.test.ts",
+            "class": "unexplained",
+            "reproduced": false,
+            "detail": "git blob is byte-identical to the tarball file"
+          },
+          {
+            "path": "templates/tests/resources/echo.resource.test.ts",
+            "class": "unexplained",
+            "reproduced": false,
+            "detail": "git blob is byte-identical to the tarball file"
+          },
+          {
+            "path": "templates/tests/smoke/definitions.smoke.test.ts",
+            "class": "unexplained",
+            "reproduced": false,
+            "detail": "git blob is byte-identical to the tarball file"
+          },
+          {
+            "path": "templates/tests/tools/echo.tool.test.ts",
+            "class": "unexplained",
+            "reproduced": false,
+            "detail": "git blob is byte-identical to the tarball file"
+          },
+          {
+            "path": "templates/vitest.config.ts",
+            "class": "unexplained",
+            "reproduced": false,
+            "detail": "git blob is byte-identical to the tarball file"
+          }
+        ]
+      },
+      "reproduce": "npx github:KemalG-u/mcp-sourcecheck check @cyanheads/mcp-ts-core@0.13.24 --json"
+    },
+    {
+      "rank": 59,
+      "package": "@smartbear/mcp",
+      "version": "0.45.0",
+      "weeklyDownloads": 17374,
+      "registryServers": [
+        "com.smartbear/smartbear-mcp"
+      ],
+      "resolvedVersion": "0.45.0",
+      "verdict": "SOURCE-MATCH",
+      "attested": true,
+      "commit": "f23d883d55fe240d83d655f1024588c797e953e9",
+      "commitBasis": "attestation",
+      "repository": "https://github.com/SmartBear/smartbear-mcp",
+      "directory": null,
+      "files": {
+        "total": 279,
+        "verified": 6,
+        "buildOutput": 273,
+        "flagged": 0
+      },
+      "reasons": [
+        "6 of 279 files are byte-identical to https://github.com/SmartBear/smartbear-mcp at f23d883d55 (attestation); 273 are build output or bundled dependencies that only --rebuild can verify"
+      ],
+      "reproduce": "npx github:KemalG-u/mcp-sourcecheck check @smartbear/mcp@0.45.0 --json"
+    },
+    {
+      "rank": 60,
+      "package": "appium-mcp",
+      "version": "2.1.1",
+      "weeklyDownloads": 17237,
+      "registryServers": [
+        "io.github.appium/appium-mcp"
+      ],
+      "resolvedVersion": "2.1.1",
+      "verdict": "MISMATCH",
+      "attested": true,
+      "commit": "e0cee8065cdda4e45c0fc099c2e7698f9f7ec132",
+      "commitBasis": "attestation",
+      "repository": "https://github.com/appium/appium-mcp",
+      "directory": null,
+      "files": {
+        "total": 603,
+        "verified": 130,
+        "buildOutput": 472,
+        "flagged": 1
+      },
+      "reasons": [
+        "1 of 603 tarball files do not correspond to commit e0cee8065c (modified); needs review"
+      ],
+      "mismatch": {
+        "kind": "modified-files",
+        "review": "needs-review",
+        "files": [
+          {
+            "path": "CHANGELOG.md",
+            "class": "modified",
+            "detail": "bytes differ from CHANGELOG.md (tarball 99501 B, source 99119 B)"
+          }
+        ]
+      },
+      "secondVerification": {
+        "conclusion": "bytes-confirmed-needs-review",
+        "files": [
+          {
+            "path": "CHANGELOG.md",
+            "class": "modified",
+            "reproduced": true,
+            "detail": "git blob cdddbd2fbe5b != tarball 88e1e0251fcd"
+          }
+        ]
+      },
+      "reproduce": "npx github:KemalG-u/mcp-sourcecheck check appium-mcp@2.1.1 --json"
+    },
+    {
+      "rank": 61,
+      "package": "@sylphx/anymd",
+      "version": "8.5.19",
+      "weeklyDownloads": 17182,
+      "registryServers": [
+        "io.github.SylphxAI/anymd"
+      ],
+      "resolvedVersion": "8.5.19",
+      "verdict": "SOURCE-MATCH",
+      "attested": true,
+      "commit": "52992d63a2713d83bf4aa8814a0e21c194e96ab3",
+      "commitBasis": "attestation",
+      "repository": "https://github.com/SylphxAI/anymd",
+      "directory": "packages/anymd",
+      "files": {
+        "total": 4,
+        "verified": 4,
+        "buildOutput": 0,
+        "flagged": 0
+      },
+      "reasons": [
+        "4 of 4 files are byte-identical to https://github.com/SylphxAI/anymd/packages/anymd at 52992d63a2 (attestation)"
+      ],
+      "reproduce": "npx github:KemalG-u/mcp-sourcecheck check @sylphx/anymd@8.5.19 --json"
+    },
+    {
+      "rank": 62,
+      "package": "loki-mode",
+      "version": "10.9.1",
+      "weeklyDownloads": 17173,
+      "registryServers": [
+        "io.github.asklokesh/loki-mode"
+      ],
+      "resolvedVersion": "10.9.1",
+      "verdict": "MISMATCH",
+      "attested": false,
+      "commit": "dd957b069ca798d6d04877835333115142ed9b52",
+      "commitBasis": "gitHead",
+      "repository": "https://github.com/asklokesh/loki-mode",
+      "directory": null,
+      "files": {
+        "total": 953,
+        "verified": 892,
+        "buildOutput": 60,
+        "flagged": 1
+      },
+      "reasons": [
+        "1 of 953 tarball files do not correspond to commit dd957b069c (modified); needs review"
+      ],
+      "mismatch": {
+        "kind": "modified-files",
+        "review": "needs-review",
+        "files": [
+          {
+            "path": "web-app/dist/index.html",
+            "class": "modified",
+            "detail": "bytes differ from web-app/dist/index.html (tarball 800 B, source 800 B)"
+          }
+        ]
+      },
+      "secondVerification": {
+        "conclusion": "bytes-confirmed-needs-review",
+        "files": [
+          {
+            "path": "web-app/dist/index.html",
+            "class": "modified",
+            "reproduced": true,
+            "detail": "git blob 264b29ae8415 != tarball 278399b8746e"
+          }
+        ]
+      },
+      "reproduce": "npx github:KemalG-u/mcp-sourcecheck check loki-mode@10.9.1 --json"
+    },
+    {
+      "rank": 63,
+      "package": "eslint-plugin-ai-guard",
+      "version": "1.4.7",
+      "weeklyDownloads": 16684,
+      "registryServers": [
+        "io.github.ai-guard-dev/ai-guard"
+      ],
+      "resolvedVersion": "1.4.7",
+      "verdict": "SOURCE-MATCH",
+      "attested": false,
+      "commit": "dd6c2c352d4ed41189210aabe93d0048c27295d8",
+      "commitBasis": "gitHead",
+      "repository": "https://github.com/ai-guard-dev/eslint-plugin-ai-guard",
+      "directory": null,
+      "files": {
+        "total": 16,
+        "verified": 4,
+        "buildOutput": 12,
+        "flagged": 0
+      },
+      "reasons": [
+        "4 of 16 files are byte-identical to https://github.com/ai-guard-dev/eslint-plugin-ai-guard at dd6c2c352d (gitHead); 12 are build output or bundled dependencies that only --rebuild can verify"
+      ],
+      "reproduce": "npx github:KemalG-u/mcp-sourcecheck check eslint-plugin-ai-guard@1.4.7 --json"
+    },
+    {
+      "rank": 64,
+      "package": "@discourse/mcp",
+      "version": "0.3.1",
+      "weeklyDownloads": 16546,
+      "registryServers": [
+        "io.github.discourse/mcp"
+      ],
+      "resolvedVersion": "0.3.1",
+      "verdict": "SOURCE-MATCH",
+      "attested": true,
+      "commit": "bacb67c70aa24e347bd901e8e8972c1b3b6d7c48",
+      "commitBasis": "attestation",
+      "repository": "https://github.com/discourse/discourse-mcp",
+      "directory": null,
+      "files": {
+        "total": 570,
+        "verified": 3,
+        "buildOutput": 567,
+        "flagged": 0
+      },
+      "reasons": [
+        "3 of 570 files are byte-identical to https://github.com/discourse/discourse-mcp at bacb67c70a (attestation); 567 are build output or bundled dependencies that only --rebuild can verify"
+      ],
+      "reproduce": "npx github:KemalG-u/mcp-sourcecheck check @discourse/mcp@0.3.1 --json"
+    },
+    {
+      "rank": 65,
+      "package": "ssh-mcp",
+      "version": "2.29.0",
+      "weeklyDownloads": 16015,
+      "registryServers": [
+        "io.github.tufantunc/ssh-mcp"
+      ],
+      "resolvedVersion": "2.29.0",
+      "verdict": "SOURCE-MATCH",
+      "attested": true,
+      "commit": "94e88a48ecd8051c595e164033112995387f0772",
+      "commitBasis": "attestation",
+      "repository": "https://github.com/tufantunc/ssh-mcp",
+      "directory": null,
+      "files": {
+        "total": 59,
+        "verified": 3,
+        "buildOutput": 56,
+        "flagged": 0
+      },
+      "reasons": [
+        "3 of 59 files are byte-identical to https://github.com/tufantunc/ssh-mcp at 94e88a48ec (attestation); 56 are build output or bundled dependencies that only --rebuild can verify"
+      ],
+      "reproduce": "npx github:KemalG-u/mcp-sourcecheck check ssh-mcp@2.29.0 --json"
+    },
+    {
+      "rank": 66,
+      "package": "fettle-mcp",
+      "version": "2.0.0",
+      "weeklyDownloads": 15781,
+      "registryServers": [
+        "sh.fettle/mcp"
+      ],
+      "resolvedVersion": "2.0.0",
+      "verdict": "MISMATCH",
+      "attested": true,
+      "commit": "380f2eef23a16b02fa22146cb527e7c743377dde",
+      "commitBasis": "attestation",
+      "repository": "https://github.com/fettlesh/monitoring-mcp",
+      "directory": null,
+      "files": {
+        "total": 26,
+        "verified": 4,
+        "buildOutput": 21,
+        "flagged": 1
+      },
+      "reasons": [
+        "1 of 26 tarball files do not correspond to commit 380f2eef23 (unexplained); needs review"
+      ],
+      "mismatch": {
+        "kind": "unexplained-files",
+        "review": "needs-review",
+        "files": [
+          {
+            "path": "tools.json",
+            "class": "unexplained",
+            "detail": "not in repository and not in a build output directory"
+          }
+        ]
+      },
+      "secondVerification": {
+        "conclusion": "bytes-confirmed-needs-review",
+        "files": [
+          {
+            "path": "tools.json",
+            "class": "unexplained",
+            "reproduced": true,
+            "detail": "no such path and no identical blob anywhere in the commit"
+          }
+        ]
+      },
+      "reproduce": "npx github:KemalG-u/mcp-sourcecheck check fettle-mcp@2.0.0 --json"
+    },
+    {
+      "rank": 67,
+      "package": "@togglhq/mcp",
+      "version": "1.14.1",
+      "weeklyDownloads": 15204,
+      "registryServers": [
+        "io.github.toggl/toggl-mcp"
+      ],
+      "resolvedVersion": "1.14.1",
+      "verdict": "UNLINKED",
+      "attested": false,
+      "commit": null,
+      "commitBasis": null,
+      "repository": null,
+      "directory": null,
+      "files": null,
+      "reasons": [
+        "no usable repository field in package.json"
+      ],
+      "reproduce": "npx github:KemalG-u/mcp-sourcecheck check @togglhq/mcp@1.14.1 --json"
+    },
+    {
+      "rank": 68,
+      "package": "screenpipe-mcp",
+      "version": "0.22.0",
+      "weeklyDownloads": 14773,
+      "registryServers": [
+        "io.github.screenpipe/screenpipe-mcp"
+      ],
+      "resolvedVersion": "0.22.0",
+      "verdict": "UNLINKED",
+      "attested": false,
+      "commit": null,
+      "commitBasis": null,
+      "repository": null,
+      "directory": null,
+      "files": null,
+      "reasons": [
+        "no usable repository field in package.json"
+      ],
+      "reproduce": "npx github:KemalG-u/mcp-sourcecheck check screenpipe-mcp@0.22.0 --json"
+    },
+    {
+      "rank": 69,
+      "package": "mcp-searxng",
+      "version": "2.12.0",
+      "weeklyDownloads": 14494,
+      "registryServers": [
+        "io.github.ihor-sokoliuk/mcp-searxng"
+      ],
+      "resolvedVersion": "2.12.0",
+      "verdict": "SOURCE-MATCH",
+      "attested": true,
+      "commit": "4b3f5c48e16803509db87d5a62da4897c0990d59",
+      "commitBasis": "attestation",
+      "repository": "https://github.com/ihor-sokoliuk/mcp-searxng",
+      "directory": null,
+      "files": {
+        "total": 67,
+        "verified": 4,
+        "buildOutput": 63,
+        "flagged": 0
+      },
+      "reasons": [
+        "4 of 67 files are byte-identical to https://github.com/ihor-sokoliuk/mcp-searxng at 4b3f5c48e1 (attestation); 63 are build output or bundled dependencies that only --rebuild can verify"
+      ],
+      "reproduce": "npx github:KemalG-u/mcp-sourcecheck check mcp-searxng@2.12.0 --json"
+    },
+    {
+      "rank": 70,
+      "package": "igniteui-theming",
+      "version": "30.3.0",
+      "weeklyDownloads": 14461,
+      "registryServers": [
+        "io.github.IgniteUI/igniteui-theming"
+      ],
+      "resolvedVersion": "30.3.0",
+      "verdict": "SOURCE-MATCH",
+      "attested": true,
+      "commit": "93c97a1ef744d0ccb1a25e96812f78af260468e3",
+      "commitBasis": "attestation",
+      "repository": "https://github.com/IgniteUI/igniteui-theming",
+      "directory": "packages/theming",
+      "files": {
+        "total": 530,
+        "verified": 373,
+        "buildOutput": 157,
+        "flagged": 0
+      },
+      "reasons": [
+        "373 of 530 files are byte-identical to https://github.com/IgniteUI/igniteui-theming/packages/theming at 93c97a1ef7 (attestation); 157 are build output or bundled dependencies that only --rebuild can verify"
+      ],
+      "reproduce": "npx github:KemalG-u/mcp-sourcecheck check igniteui-theming@30.3.0 --json"
+    },
+    {
+      "rank": 71,
+      "package": "endform",
+      "version": "0.85.2",
+      "weeklyDownloads": 13556,
+      "registryServers": [
+        "dev.endform/mcp"
+      ],
+      "resolvedVersion": "0.85.2",
+      "verdict": "UNLINKED",
+      "attested": false,
+      "commit": "ea5e33987e6b559e70033a9b58cbb70661c8b424",
+      "commitBasis": "gitHead",
+      "repository": "https://github.com/endformdev/docs",
+      "directory": null,
+      "files": null,
+      "reasons": [
+        "commit ea5e33987e6b559e70033a9b58cbb70661c8b424 not found in https://github.com/endformdev/docs"
+      ],
+      "reproduce": "npx github:KemalG-u/mcp-sourcecheck check endform@0.85.2 --json"
+    },
+    {
+      "rank": 72,
+      "package": "@aventurevc/mcp-server",
+      "version": "0.8.526",
+      "weeklyDownloads": 13422,
+      "registryServers": [
+        "io.github.aventurevc/aventure-mcp"
+      ],
+      "resolvedVersion": "0.8.526",
+      "verdict": "SOURCE-MATCH",
+      "attested": true,
+      "commit": "00deedffc8c7b51a05223c98d79c137dcb073e97",
+      "commitBasis": "attestation",
+      "repository": "https://github.com/aventurevc/aventure-mcp",
+      "directory": null,
+      "files": {
+        "total": 52,
+        "verified": 52,
+        "buildOutput": 0,
+        "flagged": 0
+      },
+      "reasons": [
+        "52 of 52 files are byte-identical to https://github.com/aventurevc/aventure-mcp at 00deedffc8 (attestation)"
+      ],
+      "reproduce": "npx github:KemalG-u/mcp-sourcecheck check @aventurevc/mcp-server@0.8.526 --json"
+    },
+    {
+      "rank": 73,
+      "package": "comfyui-mcp",
+      "version": "0.52.206",
+      "weeklyDownloads": 13198,
+      "registryServers": [
+        "io.github.artokun/comfyui-mcp"
+      ],
+      "resolvedVersion": "0.52.206",
+      "verdict": "SOURCE-MATCH",
+      "attested": true,
+      "commit": "c64a8ec76f3345446f0f472152afcd95af846a37",
+      "commitBasis": "attestation",
+      "repository": "https://github.com/artokun/comfyui-mcp",
+      "directory": null,
+      "files": {
+        "total": 1168,
+        "verified": 450,
+        "buildOutput": 718,
+        "flagged": 0
+      },
+      "reasons": [
+        "450 of 1168 files are byte-identical to https://github.com/artokun/comfyui-mcp at c64a8ec76f (attestation); 718 are build output or bundled dependencies that only --rebuild can verify"
+      ],
+      "reproduce": "npx github:KemalG-u/mcp-sourcecheck check comfyui-mcp@0.52.206 --json"
+    },
+    {
+      "rank": 74,
+      "package": "@growthbook/mcp",
+      "version": "2.2.0",
+      "weeklyDownloads": 11594,
+      "registryServers": [
+        "io.github.growthbook/growthbook-mcp"
+      ],
+      "resolvedVersion": "2.2.0",
+      "verdict": "MISMATCH",
+      "attested": true,
+      "commit": "51eae8b01b697571e47083e6ebf3757d5ab604bf",
+      "commitBasis": "attestation",
+      "repository": "https://github.com/growthbook/growthbook-mcp",
+      "directory": null,
+      "files": {
+        "total": 45,
+        "verified": 3,
+        "buildOutput": 0,
+        "flagged": 42
+      },
+      "reasons": [
+        "42 of 45 tarball files do not correspond to commit 51eae8b01b (unexplained); needs review"
+      ],
+      "mismatch": {
+        "kind": "unexplained-files",
+        "review": "needs-review",
+        "files": [
+          {
+            "path": "server/api.js",
+            "class": "unexplained",
+            "detail": "not in repository and not in a build output directory"
+          },
+          {
+            "path": "server/http.js",
+            "class": "unexplained",
+            "detail": "not in repository and not in a build output directory"
+          },
+          {
+            "path": "server/index.js",
+            "class": "unexplained",
+            "detail": "not in repository and not in a build output directory"
+          },
+          {
+            "path": "server/skills.js",
+            "class": "unexplained",
+            "detail": "not in repository and not in a build output directory"
+          },
+          {
+            "path": "server/tools.js",
+            "class": "unexplained",
+            "detail": "not in repository and not in a build output directory"
+          },
+          {
+            "path": "server/skills/analytics/references/analytics-explore.md",
+            "class": "unexplained",
+            "detail": "not in repository and not in a build output directory"
+          },
+          {
+            "path": "server/skills/analytics/references/dashboard-create.md",
+            "class": "unexplained",
+            "detail": "not in repository and not in a build output directory"
+          },
+          {
+            "path": "server/skills/analytics/references/dashboard-edit.md",
+            "class": "unexplained",
+            "detail": "not in repository and not in a build output directory"
+          },
+          {
+            "path": "server/skills/experiments/references/experiment-analyze.md",
+            "class": "unexplained",
+            "detail": "not in repository and not in a build output directory"
+          },
+          {
+            "path": "server/skills/experiments/references/experiment-brainstorm.md",
+            "class": "unexplained",
+            "detail": "not in repository and not in a build output directory"
+          },
+          {
+            "path": "server/skills/experiments/references/experiment-design.md",
+            "class": "unexplained",
+            "detail": "not in repository and not in a build output directory"
+          },
+          {
+            "path": "server/skills/experiments/references/experiment-launch.md",
+            "class": "unexplained",
+            "detail": "not in repository and not in a build output directory"
+          },
+          {
+            "path": "server/skills/experiments/references/experiment-stop.md",
+            "class": "unexplained",
+            "detail": "not in repository and not in a build output directory"
+          },
+          {
+            "path": "server/skills/feature-flags/references/flag-cleanup.md",
+            "class": "unexplained",
+            "detail": "not in repository and not in a build output directory"
+          },
+          {
+            "path": "server/skills/feature-flags/references/flag-create.md",
+            "class": "unexplained",
+            "detail": "not in repository and not in a build output directory"
+          },
+          {
+            "path": "server/skills/feature-flags/references/flag-default-value.md",
+            "class": "unexplained",
+            "detail": "not in repository and not in a build output directory"
+          },
+          {
+            "path": "server/skills/feature-flags/references/flag-experiment.md",
+            "class": "unexplained",
+            "detail": "not in repository and not in a build output directory"
+          },
+          {
+            "path": "server/skills/feature-flags/references/flag-graph.md",
+            "class": "unexplained",
+            "detail": "not in repository and not in a build output directory"
+          },
+          {
+            "path": "server/skills/feature-flags/references/flag-metadata.md",
+            "class": "unexplained",
+            "detail": "not in repository and not in a build output directory"
+          },
+          {
+            "path": "server/skills/feature-flags/references/flag-monitoring.md",
+            "class": "unexplained",
+            "detail": "not in repository and not in a build output directory"
+          },
+          {
+            "path": "server/skills/feature-flags/references/flag-prerequisites.md",
+            "class": "unexplained",
+            "detail": "not in repository and not in a build output directory"
+          },
+          {
+            "path": "server/skills/feature-flags/references/flag-publish.md",
+            "class": "unexplained",
+            "detail": "not in repository and not in a build output directory"
+          },
+          {
+            "path": "server/skills/feature-flags/references/flag-ramp.md",
+            "class": "unexplained",
+            "detail": "not in repository and not in a build output directory"
+          },
+          {
+            "path": "server/skills/feature-flags/references/flag-review.md",
+            "class": "unexplained",
+            "detail": "not in repository and not in a build output directory"
+          },
+          {
+            "path": "server/skills/feature-flags/references/flag-revisions.md",
+            "class": "unexplained",
+            "detail": "not in repository and not in a build output directory"
+          },
+          {
+            "path": "server/skills/feature-flags/references/flag-rules.md",
+            "class": "unexplained",
+            "detail": "not in repository and not in a build output directory"
+          },
+          {
+            "path": "server/skills/feature-flags/references/flag-schedule.md",
+            "class": "unexplained",
+            "detail": "not in repository and not in a build output directory"
+          },
+          {
+            "path": "server/skills/feature-flags/references/flag-search.md",
+            "class": "unexplained",
+            "detail": "not in repository and not in a build output directory"
+          },
+          {
+            "path": "server/skills/feature-flags/references/flag-targeting.md",
+            "class": "unexplained",
+            "detail": "not in repository and not in a build output directory"
+          },
+          {
+            "path": "server/skills/feature-flags/references/flag-toggle.md",
+            "class": "unexplained",
+            "detail": "not in repository and not in a build output directory"
+          },
+          {
+            "path": "server/skills/experiments/references/learnings.md",
+            "class": "unexplained",
+            "detail": "not in repository and not in a build output directory"
+          },
+          {
+            "path": "server/skills/analytics/references/metric-create.md",
+            "class": "unexplained",
+            "detail": "not in repository and not in a build output directory"
+          },
+          {
+            "path": "server/skills/analytics/references/metric-search.md",
+            "class": "unexplained",
+            "detail": "not in repository and not in a build output directory"
+          },
+          {
+            "path": "server/skills/analytics/SKILL.md",
+            "class": "unexplained",
+            "detail": "not in repository and not in a build output directory"
+          },
+          {
+            "path": "server/skills/experiments/SKILL.md",
+            "class": "unexplained",
+            "detail": "not in repository and not in a build output directory"
+          },
+          {
+            "path": "server/skills/feature-flags/SKILL.md",
+            "class": "unexplained",
+            "detail": "not in repository and not in a build output directory"
+          },
+          {
+            "path": "server/skills/analytics/references/sql-query.md",
+            "class": "unexplained",
+            "detail": "not in repository and not in a build output directory"
+          },
+          {
+            "path": "server/api.d.ts",
+            "class": "unexplained",
+            "detail": "not in repository and not in a build output directory"
+          },
+          {
+            "path": "server/http.d.ts",
+            "class": "unexplained",
+            "detail": "not in repository and not in a build output directory"
+          },
+          {
+            "path": "server/index.d.ts",
+            "class": "unexplained",
+            "detail": "not in repository and not in a build output directory"
+          },
+          {
+            "path": "server/skills.d.ts",
+            "class": "unexplained",
+            "detail": "not in repository and not in a build output directory"
+          },
+          {
+            "path": "server/tools.d.ts",
+            "class": "unexplained",
+            "detail": "not in repository and not in a build output directory"
+          }
+        ]
+      },
+      "secondVerification": {
+        "conclusion": "bytes-confirmed-needs-review",
+        "files": [
+          {
+            "path": "server/api.js",
+            "class": "unexplained",
+            "reproduced": true,
+            "detail": "no such path and no identical blob anywhere in the commit"
+          },
+          {
+            "path": "server/http.js",
+            "class": "unexplained",
+            "reproduced": true,
+            "detail": "no such path and no identical blob anywhere in the commit"
+          },
+          {
+            "path": "server/index.js",
+            "class": "unexplained",
+            "reproduced": true,
+            "detail": "no such path and no identical blob anywhere in the commit"
+          },
+          {
+            "path": "server/skills.js",
+            "class": "unexplained",
+            "reproduced": true,
+            "detail": "no such path and no identical blob anywhere in the commit"
+          },
+          {
+            "path": "server/tools.js",
+            "class": "unexplained",
+            "reproduced": true,
+            "detail": "no such path and no identical blob anywhere in the commit"
+          },
+          {
+            "path": "server/skills/analytics/references/analytics-explore.md",
+            "class": "unexplained",
+            "reproduced": true,
+            "detail": "no such path and no identical blob anywhere in the commit"
+          },
+          {
+            "path": "server/skills/analytics/references/dashboard-create.md",
+            "class": "unexplained",
+            "reproduced": true,
+            "detail": "no such path and no identical blob anywhere in the commit"
+          },
+          {
+            "path": "server/skills/analytics/references/dashboard-edit.md",
+            "class": "unexplained",
+            "reproduced": true,
+            "detail": "no such path and no identical blob anywhere in the commit"
+          },
+          {
+            "path": "server/skills/experiments/references/experiment-analyze.md",
+            "class": "unexplained",
+            "reproduced": true,
+            "detail": "no such path and no identical blob anywhere in the commit"
+          },
+          {
+            "path": "server/skills/experiments/references/experiment-brainstorm.md",
+            "class": "unexplained",
+            "reproduced": true,
+            "detail": "no such path and no identical blob anywhere in the commit"
+          },
+          {
+            "path": "server/skills/experiments/references/experiment-design.md",
+            "class": "unexplained",
+            "reproduced": true,
+            "detail": "no such path and no identical blob anywhere in the commit"
+          },
+          {
+            "path": "server/skills/experiments/references/experiment-launch.md",
+            "class": "unexplained",
+            "reproduced": true,
+            "detail": "no such path and no identical blob anywhere in the commit"
+          },
+          {
+            "path": "server/skills/experiments/references/experiment-stop.md",
+            "class": "unexplained",
+            "reproduced": true,
+            "detail": "no such path and no identical blob anywhere in the commit"
+          },
+          {
+            "path": "server/skills/feature-flags/references/flag-cleanup.md",
+            "class": "unexplained",
+            "reproduced": true,
+            "detail": "no such path and no identical blob anywhere in the commit"
+          },
+          {
+            "path": "server/skills/feature-flags/references/flag-create.md",
+            "class": "unexplained",
+            "reproduced": true,
+            "detail": "no such path and no identical blob anywhere in the commit"
+          },
+          {
+            "path": "server/skills/feature-flags/references/flag-default-value.md",
+            "class": "unexplained",
+            "reproduced": true,
+            "detail": "no such path and no identical blob anywhere in the commit"
+          },
+          {
+            "path": "server/skills/feature-flags/references/flag-experiment.md",
+            "class": "unexplained",
+            "reproduced": true,
+            "detail": "no such path and no identical blob anywhere in the commit"
+          },
+          {
+            "path": "server/skills/feature-flags/references/flag-graph.md",
+            "class": "unexplained",
+            "reproduced": true,
+            "detail": "no such path and no identical blob anywhere in the commit"
+          },
+          {
+            "path": "server/skills/feature-flags/references/flag-metadata.md",
+            "class": "unexplained",
+            "reproduced": true,
+            "detail": "no such path and no identical blob anywhere in the commit"
+          },
+          {
+            "path": "server/skills/feature-flags/references/flag-monitoring.md",
+            "class": "unexplained",
+            "reproduced": true,
+            "detail": "no such path and no identical blob anywhere in the commit"
+          },
+          {
+            "path": "server/skills/feature-flags/references/flag-prerequisites.md",
+            "class": "unexplained",
+            "reproduced": true,
+            "detail": "no such path and no identical blob anywhere in the commit"
+          },
+          {
+            "path": "server/skills/feature-flags/references/flag-publish.md",
+            "class": "unexplained",
+            "reproduced": true,
+            "detail": "no such path and no identical blob anywhere in the commit"
+          },
+          {
+            "path": "server/skills/feature-flags/references/flag-ramp.md",
+            "class": "unexplained",
+            "reproduced": true,
+            "detail": "no such path and no identical blob anywhere in the commit"
+          },
+          {
+            "path": "server/skills/feature-flags/references/flag-review.md",
+            "class": "unexplained",
+            "reproduced": true,
+            "detail": "no such path and no identical blob anywhere in the commit"
+          },
+          {
+            "path": "server/skills/feature-flags/references/flag-revisions.md",
+            "class": "unexplained",
+            "reproduced": true,
+            "detail": "no such path and no identical blob anywhere in the commit"
+          },
+          {
+            "path": "server/skills/feature-flags/references/flag-rules.md",
+            "class": "unexplained",
+            "reproduced": true,
+            "detail": "no such path and no identical blob anywhere in the commit"
+          },
+          {
+            "path": "server/skills/feature-flags/references/flag-schedule.md",
+            "class": "unexplained",
+            "reproduced": true,
+            "detail": "no such path and no identical blob anywhere in the commit"
+          },
+          {
+            "path": "server/skills/feature-flags/references/flag-search.md",
+            "class": "unexplained",
+            "reproduced": true,
+            "detail": "no such path and no identical blob anywhere in the commit"
+          },
+          {
+            "path": "server/skills/feature-flags/references/flag-targeting.md",
+            "class": "unexplained",
+            "reproduced": true,
+            "detail": "no such path and no identical blob anywhere in the commit"
+          },
+          {
+            "path": "server/skills/feature-flags/references/flag-toggle.md",
+            "class": "unexplained",
+            "reproduced": true,
+            "detail": "no such path and no identical blob anywhere in the commit"
+          },
+          {
+            "path": "server/skills/experiments/references/learnings.md",
+            "class": "unexplained",
+            "reproduced": true,
+            "detail": "no such path and no identical blob anywhere in the commit"
+          },
+          {
+            "path": "server/skills/analytics/references/metric-create.md",
+            "class": "unexplained",
+            "reproduced": true,
+            "detail": "no such path and no identical blob anywhere in the commit"
+          },
+          {
+            "path": "server/skills/analytics/references/metric-search.md",
+            "class": "unexplained",
+            "reproduced": true,
+            "detail": "no such path and no identical blob anywhere in the commit"
+          },
+          {
+            "path": "server/skills/analytics/SKILL.md",
+            "class": "unexplained",
+            "reproduced": true,
+            "detail": "no such path and no identical blob anywhere in the commit"
+          },
+          {
+            "path": "server/skills/experiments/SKILL.md",
+            "class": "unexplained",
+            "reproduced": true,
+            "detail": "no such path and no identical blob anywhere in the commit"
+          },
+          {
+            "path": "server/skills/feature-flags/SKILL.md",
+            "class": "unexplained",
+            "reproduced": true,
+            "detail": "no such path and no identical blob anywhere in the commit"
+          },
+          {
+            "path": "server/skills/analytics/references/sql-query.md",
+            "class": "unexplained",
+            "reproduced": true,
+            "detail": "no such path and no identical blob anywhere in the commit"
+          },
+          {
+            "path": "server/api.d.ts",
+            "class": "unexplained",
+            "reproduced": true,
+            "detail": "no such path and no identical blob anywhere in the commit"
+          },
+          {
+            "path": "server/http.d.ts",
+            "class": "unexplained",
+            "reproduced": true,
+            "detail": "no such path and no identical blob anywhere in the commit"
+          },
+          {
+            "path": "server/index.d.ts",
+            "class": "unexplained",
+            "reproduced": true,
+            "detail": "no such path and no identical blob anywhere in the commit"
+          },
+          {
+            "path": "server/skills.d.ts",
+            "class": "unexplained",
+            "reproduced": true,
+            "detail": "no such path and no identical blob anywhere in the commit"
+          },
+          {
+            "path": "server/tools.d.ts",
+            "class": "unexplained",
+            "reproduced": true,
+            "detail": "no such path and no identical blob anywhere in the commit"
+          }
+        ]
+      },
+      "reproduce": "npx github:KemalG-u/mcp-sourcecheck check @growthbook/mcp@2.2.0 --json"
+    },
+    {
+      "rank": 75,
+      "package": "mcp-tenant-isolation",
+      "version": "2.0.0",
+      "weeklyDownloads": 11580,
+      "registryServers": [
+        "io.github.subodhkc/mcp-tenant-isolation"
+      ],
+      "resolvedVersion": "2.0.0",
+      "verdict": "SOURCE-MATCH",
+      "attested": true,
+      "commit": "69ced535d2c9c8662b73ae32ed77e64264ea503a",
+      "commitBasis": "attestation",
+      "repository": "https://github.com/subodhkc/mcp-tenant-isolation",
+      "directory": null,
+      "files": {
+        "total": 98,
+        "verified": 10,
+        "buildOutput": 88,
+        "flagged": 0
+      },
+      "reasons": [
+        "10 of 98 files are byte-identical to https://github.com/subodhkc/mcp-tenant-isolation at 69ced535d2 (attestation); 88 are build output or bundled dependencies that only --rebuild can verify"
+      ],
+      "reproduce": "npx github:KemalG-u/mcp-sourcecheck check mcp-tenant-isolation@2.0.0 --json"
+    },
+    {
+      "rank": 76,
+      "package": "@auth0/auth0-mcp-server",
+      "version": "0.1.0-beta.10",
+      "weeklyDownloads": 11558,
+      "registryServers": [
+        "com.auth0/mcp"
+      ],
+      "resolvedVersion": "0.1.0-beta.10",
+      "verdict": "SOURCE-MATCH",
+      "attested": true,
+      "commit": "81b894d9e545aef919598c2aed66f96e10bf5122",
+      "commitBasis": "attestation",
+      "repository": "https://github.com/auth0/auth0-mcp-server",
+      "directory": null,
+      "files": {
+        "total": 120,
+        "verified": 3,
+        "buildOutput": 117,
+        "flagged": 0
+      },
+      "reasons": [
+        "3 of 120 files are byte-identical to https://github.com/auth0/auth0-mcp-server at 81b894d9e5 (attestation); 117 are build output or bundled dependencies that only --rebuild can verify"
+      ],
+      "reproduce": "npx github:KemalG-u/mcp-sourcecheck check @auth0/auth0-mcp-server@0.1.0-beta.10 --json"
+    },
+    {
+      "rank": 77,
+      "package": "@cloudbase/cloudbase-mcp",
+      "version": "2.37.9",
+      "weeklyDownloads": 11511,
+      "registryServers": [
+        "io.github.TencentCloudBase/cloudbase-mcp"
+      ],
+      "resolvedVersion": "2.37.9",
+      "verdict": "MISMATCH",
+      "attested": true,
+      "commit": "a80d43ddf43d13a24b63f181577af6fb9cb4e892",
+      "commitBasis": "attestation",
+      "repository": "https://github.com/TencentCloudBase/CloudBase-AI-Toolkit",
+      "directory": "mcp",
+      "files": {
+        "total": 10,
+        "verified": 3,
+        "buildOutput": 6,
+        "flagged": 1
+      },
+      "reasons": [
+        "1 of 10 tarball files do not correspond to commit a80d43ddf4 (modified); needs review"
+      ],
+      "mismatch": {
+        "kind": "modified-files",
+        "review": "needs-review",
+        "files": [
+          {
+            "path": "server.json",
+            "class": "modified",
+            "detail": "bytes differ from mcp/server.json (tarball 2850 B, source 2850 B)"
+          }
+        ]
+      },
+      "secondVerification": {
+        "conclusion": "bytes-confirmed-needs-review",
+        "files": [
+          {
+            "path": "server.json",
+            "class": "modified",
+            "reproduced": true,
+            "detail": "git blob 079857270cd5 != tarball e93d4cbe4aa1"
+          }
+        ]
+      },
+      "reproduce": "npx github:KemalG-u/mcp-sourcecheck check @cloudbase/cloudbase-mcp@2.37.9 --json"
+    },
+    {
+      "rank": 78,
+      "package": "frontrun-mcp-server",
+      "version": "2.6.0",
+      "weeklyDownloads": 11215,
+      "registryServers": [
+        "io.github.jongall45/frontrun-mcp-server"
+      ],
+      "resolvedVersion": "2.6.0",
+      "verdict": "UNLINKED",
+      "attested": false,
+      "commit": "159cde5e1b3bfdc0918e42c4dc6b2046c5a4a2fa",
+      "commitBasis": "gitHead",
+      "repository": "https://github.com/jongall45/frontrun-mcp-server",
+      "directory": null,
+      "files": null,
+      "reasons": [
+        "commit 159cde5e1b3bfdc0918e42c4dc6b2046c5a4a2fa not found in https://github.com/jongall45/frontrun-mcp-server"
+      ],
+      "reproduce": "npx github:KemalG-u/mcp-sourcecheck check frontrun-mcp-server@2.6.0 --json"
+    },
+    {
+      "rank": 79,
+      "package": "tokensafe",
+      "version": "4.12.1",
+      "weeklyDownloads": 11193,
+      "registryServers": [
+        "dev.tokensafe/tokensafe"
+      ],
+      "resolvedVersion": "4.12.1",
+      "verdict": "SOURCE-MATCH",
+      "attested": false,
+      "commit": "596c0c15276d64ee38621f373ab1394542a0743b",
+      "commitBasis": "gitHead",
+      "repository": "https://github.com/tokensafe-dev/tokensafe",
+      "directory": null,
+      "files": {
+        "total": 131,
+        "verified": 131,
+        "buildOutput": 0,
+        "flagged": 0
+      },
+      "reasons": [
+        "131 of 131 files are byte-identical to https://github.com/tokensafe-dev/tokensafe at 596c0c1527 (gitHead)"
+      ],
+      "reproduce": "npx github:KemalG-u/mcp-sourcecheck check tokensafe@4.12.1 --json"
+    },
+    {
+      "rank": 80,
+      "package": "ai-appsec",
+      "version": "0.1.0",
+      "weeklyDownloads": 10977,
+      "registryServers": [
+        "io.github.subodhkc/ai-appsec"
+      ],
+      "resolvedVersion": "0.1.0",
+      "verdict": "SOURCE-MATCH",
+      "attested": true,
+      "commit": "83ea5f6490f55e13509cba3de4b40744719f5e0e",
+      "commitBasis": "attestation",
+      "repository": "https://github.com/subodhkc/ai-appsec",
+      "directory": null,
+      "files": {
+        "total": 147,
+        "verified": 7,
+        "buildOutput": 140,
+        "flagged": 0
+      },
+      "reasons": [
+        "7 of 147 files are byte-identical to https://github.com/subodhkc/ai-appsec at 83ea5f6490 (attestation); 140 are build output or bundled dependencies that only --rebuild can verify"
+      ],
+      "reproduce": "npx github:KemalG-u/mcp-sourcecheck check ai-appsec@0.1.0 --json"
+    },
+    {
+      "rank": 81,
+      "package": "codebase-memory-mcp",
+      "version": "0.12.1",
+      "weeklyDownloads": 10783,
+      "registryServers": [
+        "io.github.DeusData/codebase-memory-mcp"
+      ],
+      "resolvedVersion": "0.12.1",
+      "verdict": "SOURCE-MATCH",
+      "attested": true,
+      "commit": "a7158ac2f48ca646b4527341b76f930f2aeff87e",
+      "commitBasis": "attestation",
+      "repository": "https://github.com/DeusData/codebase-memory-mcp",
+      "directory": "pkg/npm",
+      "files": {
+        "total": 4,
+        "verified": 4,
+        "buildOutput": 0,
+        "flagged": 0
+      },
+      "reasons": [
+        "4 of 4 files are byte-identical to https://github.com/DeusData/codebase-memory-mcp/pkg/npm at a7158ac2f4 (attestation)"
+      ],
+      "reproduce": "npx github:KemalG-u/mcp-sourcecheck check codebase-memory-mcp@0.12.1 --json"
+    },
+    {
+      "rank": 82,
+      "package": "llmverify",
+      "version": "1.8.0",
+      "weeklyDownloads": 10770,
+      "registryServers": [
+        "io.github.subodhkc/llmverify"
+      ],
+      "resolvedVersion": "1.8.0",
+      "verdict": "SOURCE-MATCH",
+      "attested": true,
+      "commit": "f796fdeba548f069eb49671a82e5d828c363fc37",
+      "commitBasis": "attestation",
+      "repository": "https://github.com/subodhkc/llmverify-npm",
+      "directory": null,
+      "files": {
+        "total": 260,
+        "verified": 54,
+        "buildOutput": 206,
+        "flagged": 0
+      },
+      "reasons": [
+        "54 of 260 files are byte-identical to https://github.com/subodhkc/llmverify-npm at f796fdeba5 (attestation); 206 are build output or bundled dependencies that only --rebuild can verify"
+      ],
+      "reproduce": "npx github:KemalG-u/mcp-sourcecheck check llmverify@1.8.0 --json"
+    },
+    {
+      "rank": 83,
+      "package": "@scavio/mcp-server",
+      "version": "0.117.1",
+      "weeklyDownloads": 10711,
+      "registryServers": [
+        "io.github.scavio-ai/scavio-mcp"
+      ],
+      "resolvedVersion": "0.117.1",
+      "verdict": "SOURCE-MATCH",
+      "attested": false,
+      "commit": "e5bab9dc221a4021c93af18f19f4f22c1eadb91f",
+      "commitBasis": "gitHead",
+      "repository": "https://github.com/scavio-ai/scavio-mcp",
+      "directory": null,
+      "files": {
+        "total": 666,
+        "verified": 3,
+        "buildOutput": 663,
+        "flagged": 0
+      },
+      "reasons": [
+        "3 of 666 files are byte-identical to https://github.com/scavio-ai/scavio-mcp at e5bab9dc22 (gitHead); 663 are build output or bundled dependencies that only --rebuild can verify"
+      ],
+      "reproduce": "npx github:KemalG-u/mcp-sourcecheck check @scavio/mcp-server@0.117.1 --json"
+    },
+    {
+      "rank": 84,
+      "package": "hermoso",
+      "version": "0.1.697",
+      "weeklyDownloads": 10487,
+      "registryServers": [
+        "io.github.hermoso-ai/hermoso"
+      ],
+      "resolvedVersion": "0.1.697",
+      "verdict": "SOURCE-MATCH",
+      "attested": false,
+      "commit": "8b0d2de3ecde80614dc7b2687c03cb6497f6c168",
+      "commitBasis": "tag",
+      "repository": "https://github.com/hermoso-ai/hermoso",
+      "directory": null,
+      "files": {
+        "total": 59,
+        "verified": 59,
+        "buildOutput": 0,
+        "flagged": 0
+      },
+      "reasons": [
+        "59 of 59 files are byte-identical to https://github.com/hermoso-ai/hermoso at 8b0d2de3ec (tag v0.1.697)"
+      ],
+      "reproduce": "npx github:KemalG-u/mcp-sourcecheck check hermoso@0.1.697 --json"
+    },
+    {
+      "rank": 85,
+      "package": "semiotic",
+      "version": "3.15.0",
+      "weeklyDownloads": 10135,
+      "registryServers": [
+        "io.github.nteract/semiotic"
+      ],
+      "resolvedVersion": "3.15.0",
+      "verdict": "SOURCE-MATCH",
+      "attested": true,
+      "commit": "71fe19895621e33e8aaaca1aebeae42d9fe5d49a",
+      "commitBasis": "attestation",
+      "repository": "https://github.com/nteract/semiotic",
+      "directory": null,
+      "files": {
+        "total": 1983,
+        "verified": 46,
+        "buildOutput": 1937,
+        "flagged": 0
+      },
+      "reasons": [
+        "46 of 1983 files are byte-identical to https://github.com/nteract/semiotic at 71fe198956 (attestation); 1937 are build output or bundled dependencies that only --rebuild can verify"
+      ],
+      "reproduce": "npx github:KemalG-u/mcp-sourcecheck check semiotic@3.15.0 --json"
+    },
+    {
+      "rank": 86,
+      "package": "@dangahagan/weather-mcp",
+      "version": "1.40.0",
+      "weeklyDownloads": 9908,
+      "registryServers": [
+        "io.github.dgahagan/weather-mcp"
+      ],
+      "resolvedVersion": "1.40.0",
+      "verdict": "SOURCE-MATCH",
+      "attested": true,
+      "commit": "f3c4d2180ee4e172215bf9f02b302bcf47e332bb",
+      "commitBasis": "attestation",
+      "repository": "https://github.com/weather-mcp/weather-mcp",
+      "directory": null,
+      "files": {
+        "total": 623,
+        "verified": 3,
+        "buildOutput": 620,
+        "flagged": 0
+      },
+      "reasons": [
+        "3 of 623 files are byte-identical to https://github.com/weather-mcp/weather-mcp at f3c4d2180e (attestation); 620 are build output or bundled dependencies that only --rebuild can verify"
+      ],
+      "reproduce": "npx github:KemalG-u/mcp-sourcecheck check @dangahagan/weather-mcp@1.40.0 --json"
+    },
+    {
+      "rank": 87,
+      "package": "aiterm-mcp",
+      "version": "0.24.3",
+      "weeklyDownloads": 9647,
+      "registryServers": [
+        "io.github.kitepon-rgb/aiterm-mcp",
+        "io.github.kitepon/aiterm-mcp"
+      ],
+      "resolvedVersion": "0.24.3",
+      "verdict": "SOURCE-MATCH",
+      "attested": true,
+      "commit": "6ccb1a3add62e183d321e1ad97cd008da31026a2",
+      "commitBasis": "attestation",
+      "repository": "https://github.com/kitepon-rgb/aiterm-mcp",
+      "directory": null,
+      "files": {
+        "total": 13,
+        "verified": 4,
+        "buildOutput": 9,
+        "flagged": 0
+      },
+      "reasons": [
+        "4 of 13 files are byte-identical to https://github.com/kitepon-rgb/aiterm-mcp at 6ccb1a3add (attestation); 9 are build output or bundled dependencies that only --rebuild can verify"
+      ],
+      "reproduce": "npx github:KemalG-u/mcp-sourcecheck check aiterm-mcp@0.24.3 --json"
+    },
+    {
+      "rank": 88,
+      "package": "@microsoft/powerbi-modeling-mcp",
+      "version": "1.0.1",
+      "weeklyDownloads": 9619,
+      "registryServers": [
+        "com.microsoft/powerbi-modeling-mcp"
+      ],
+      "verdict": null,
+      "error": {
+        "code": "no-source-directory",
+        "message": "no package.json named @microsoft/powerbi-modeling-mcp found in https://github.com/microsoft/powerbi-modeling-mcp at 2b25defb97 (repository.directory = clients/node)"
+      }
+    },
+    {
+      "rank": 89,
+      "package": "codeburn",
+      "version": "0.9.28",
+      "weeklyDownloads": 9561,
+      "registryServers": [
+        "io.github.getagentseal/codeburn"
+      ],
+      "resolvedVersion": "0.9.28",
+      "verdict": "SOURCE-MATCH",
+      "attested": false,
+      "commit": "92d8d08149d0989fe566c2231ca340f8adc6ee4f",
+      "commitBasis": "tag",
+      "repository": "https://github.com/getagentseal/codeburn",
+      "directory": null,
+      "files": {
+        "total": 12,
+        "verified": 6,
+        "buildOutput": 6,
+        "flagged": 0
+      },
+      "reasons": [
+        "6 of 12 files are byte-identical to https://github.com/getagentseal/codeburn at 92d8d08149 (tag v0.9.28); 6 are build output or bundled dependencies that only --rebuild can verify"
+      ],
+      "reproduce": "npx github:KemalG-u/mcp-sourcecheck check codeburn@0.9.28 --json"
+    },
+    {
+      "rank": 90,
+      "package": "@next-ai-drawio/mcp-server",
+      "version": "0.4.15",
+      "weeklyDownloads": 9560,
+      "registryServers": [
+        "io.github.DayuanJiang/next-ai-drawio"
+      ],
+      "resolvedVersion": "0.4.15",
+      "verdict": "SOURCE-MATCH",
+      "attested": true,
+      "commit": "9534a668e3bd53f9c08aa5b8d2d77f409ccd09d4",
+      "commitBasis": "attestation",
+      "repository": "https://github.com/DayuanJiang/next-ai-draw-io",
+      "directory": "packages/mcp-server",
+      "files": {
+        "total": 2435,
+        "verified": 36,
+        "buildOutput": 2399,
+        "flagged": 0
+      },
+      "reasons": [
+        "36 of 2435 files are byte-identical to https://github.com/DayuanJiang/next-ai-draw-io/packages/mcp-server at 9534a668e3 (attestation); 2399 are build output or bundled dependencies that only --rebuild can verify"
+      ],
+      "reproduce": "npx github:KemalG-u/mcp-sourcecheck check @next-ai-drawio/mcp-server@0.4.15 --json"
+    },
+    {
+      "rank": 91,
+      "package": "run402-mcp",
+      "version": "4.104.2",
+      "weeklyDownloads": 9003,
+      "registryServers": [
+        "com.run402/mcp"
+      ],
+      "resolvedVersion": "4.104.2",
+      "verdict": "MISMATCH",
+      "attested": true,
+      "commit": "6a0ac7e7b6b1deba60ff9b61c98e297b8ef18034",
+      "commitBasis": "attestation",
+      "repository": "https://github.com/kychee-com/run402",
+      "directory": null,
+      "files": {
+        "total": 764,
+        "verified": 8,
+        "buildOutput": 736,
+        "flagged": 20
+      },
+      "reasons": [
+        "20 of 764 tarball files do not correspond to commit 6a0ac7e7b6 (unexplained); needs review"
+      ],
+      "mismatch": {
+        "kind": "unexplained-files",
+        "review": "needs-review",
+        "files": [
+          {
+            "path": "sdk/core-dist/binding-file.js",
+            "class": "unexplained",
+            "detail": "not in repository and not in a build output directory"
+          },
+          {
+            "path": "sdk/core-dist/config.js",
+            "class": "unexplained",
+            "detail": "not in repository and not in a build output directory"
+          },
+          {
+            "path": "sdk/core-dist/control-plane-session.js",
+            "class": "unexplained",
+            "detail": "not in repository and not in a build output directory"
+          },
+          {
+            "path": "sdk/core-dist/keystore.js",
+            "class": "unexplained",
+            "detail": "not in repository and not in a build output directory"
+          },
+          {
+            "path": "sdk/core-dist/profile-state.js",
+            "class": "unexplained",
+            "detail": "not in repository and not in a build output directory"
+          },
+          {
+            "path": "sdk/core-dist/profiles.js",
+            "class": "unexplained",
+            "detail": "not in repository and not in a build output directory"
+          },
+          {
+            "path": "sdk/core-dist/redact.js",
+            "class": "unexplained",
+            "detail": "not in repository and not in a build output directory"
+          },
+          {
+            "path": "sdk/core-dist/wallet-auth.js",
+            "class": "unexplained",
+            "detail": "not in repository and not in a build output directory"
+          },
+          {
+            "path": "sdk/core-dist/wallet.js",
+            "class": "unexplained",
+            "detail": "not in repository and not in a build output directory"
+          },
+          {
+            "path": "sdk/core-dist/write-approvals.js",
+            "class": "unexplained",
+            "detail": "not in repository and not in a build output directory"
+          },
+          {
+            "path": "sdk/core-dist/binding-file.d.ts",
+            "class": "unexplained",
+            "detail": "not in repository and not in a build output directory"
+          },
+          {
+            "path": "sdk/core-dist/config.d.ts",
+            "class": "unexplained",
+            "detail": "not in repository and not in a build output directory"
+          },
+          {
+            "path": "sdk/core-dist/control-plane-session.d.ts",
+            "class": "unexplained",
+            "detail": "not in repository and not in a build output directory"
+          },
+          {
+            "path": "sdk/core-dist/keystore.d.ts",
+            "class": "unexplained",
+            "detail": "not in repository and not in a build output directory"
+          },
+          {
+            "path": "sdk/core-dist/profile-state.d.ts",
+            "class": "unexplained",
+            "detail": "not in repository and not in a build output directory"
+          },
+          {
+            "path": "sdk/core-dist/profiles.d.ts",
+            "class": "unexplained",
+            "detail": "not in repository and not in a build output directory"
+          },
+          {
+            "path": "sdk/core-dist/redact.d.ts",
+            "class": "unexplained",
+            "detail": "not in repository and not in a build output directory"
+          },
+          {
+            "path": "sdk/core-dist/wallet-auth.d.ts",
+            "class": "unexplained",
+            "detail": "not in repository and not in a build output directory"
+          },
+          {
+            "path": "sdk/core-dist/wallet.d.ts",
+            "class": "unexplained",
+            "detail": "not in repository and not in a build output directory"
+          },
+          {
+            "path": "sdk/core-dist/write-approvals.d.ts",
+            "class": "unexplained",
+            "detail": "not in repository and not in a build output directory"
+          }
+        ]
+      },
+      "secondVerification": {
+        "conclusion": "bytes-confirmed-needs-review",
+        "files": [
+          {
+            "path": "sdk/core-dist/binding-file.js",
+            "class": "unexplained",
+            "reproduced": true,
+            "detail": "no such path and no identical blob anywhere in the commit"
+          },
+          {
+            "path": "sdk/core-dist/config.js",
+            "class": "unexplained",
+            "reproduced": true,
+            "detail": "no such path and no identical blob anywhere in the commit"
+          },
+          {
+            "path": "sdk/core-dist/control-plane-session.js",
+            "class": "unexplained",
+            "reproduced": true,
+            "detail": "no such path and no identical blob anywhere in the commit"
+          },
+          {
+            "path": "sdk/core-dist/keystore.js",
+            "class": "unexplained",
+            "reproduced": true,
+            "detail": "no such path and no identical blob anywhere in the commit"
+          },
+          {
+            "path": "sdk/core-dist/profile-state.js",
+            "class": "unexplained",
+            "reproduced": true,
+            "detail": "no such path and no identical blob anywhere in the commit"
+          },
+          {
+            "path": "sdk/core-dist/profiles.js",
+            "class": "unexplained",
+            "reproduced": true,
+            "detail": "no such path and no identical blob anywhere in the commit"
+          },
+          {
+            "path": "sdk/core-dist/redact.js",
+            "class": "unexplained",
+            "reproduced": true,
+            "detail": "no such path and no identical blob anywhere in the commit"
+          },
+          {
+            "path": "sdk/core-dist/wallet-auth.js",
+            "class": "unexplained",
+            "reproduced": true,
+            "detail": "no such path and no identical blob anywhere in the commit"
+          },
+          {
+            "path": "sdk/core-dist/wallet.js",
+            "class": "unexplained",
+            "reproduced": true,
+            "detail": "no such path and no identical blob anywhere in the commit"
+          },
+          {
+            "path": "sdk/core-dist/write-approvals.js",
+            "class": "unexplained",
+            "reproduced": true,
+            "detail": "no such path and no identical blob anywhere in the commit"
+          },
+          {
+            "path": "sdk/core-dist/binding-file.d.ts",
+            "class": "unexplained",
+            "reproduced": true,
+            "detail": "no such path and no identical blob anywhere in the commit"
+          },
+          {
+            "path": "sdk/core-dist/config.d.ts",
+            "class": "unexplained",
+            "reproduced": true,
+            "detail": "no such path and no identical blob anywhere in the commit"
+          },
+          {
+            "path": "sdk/core-dist/control-plane-session.d.ts",
+            "class": "unexplained",
+            "reproduced": true,
+            "detail": "no such path and no identical blob anywhere in the commit"
+          },
+          {
+            "path": "sdk/core-dist/keystore.d.ts",
+            "class": "unexplained",
+            "reproduced": true,
+            "detail": "no such path and no identical blob anywhere in the commit"
+          },
+          {
+            "path": "sdk/core-dist/profile-state.d.ts",
+            "class": "unexplained",
+            "reproduced": true,
+            "detail": "no such path and no identical blob anywhere in the commit"
+          },
+          {
+            "path": "sdk/core-dist/profiles.d.ts",
+            "class": "unexplained",
+            "reproduced": true,
+            "detail": "no such path and no identical blob anywhere in the commit"
+          },
+          {
+            "path": "sdk/core-dist/redact.d.ts",
+            "class": "unexplained",
+            "reproduced": true,
+            "detail": "no such path and no identical blob anywhere in the commit"
+          },
+          {
+            "path": "sdk/core-dist/wallet-auth.d.ts",
+            "class": "unexplained",
+            "reproduced": true,
+            "detail": "no such path and no identical blob anywhere in the commit"
+          },
+          {
+            "path": "sdk/core-dist/wallet.d.ts",
+            "class": "unexplained",
+            "reproduced": true,
+            "detail": "no such path and no identical blob anywhere in the commit"
+          },
+          {
+            "path": "sdk/core-dist/write-approvals.d.ts",
+            "class": "unexplained",
+            "reproduced": true,
+            "detail": "no such path and no identical blob anywhere in the commit"
+          }
+        ]
+      },
+      "reproduce": "npx github:KemalG-u/mcp-sourcecheck check run402-mcp@4.104.2 --json"
+    },
+    {
+      "rank": 92,
+      "package": "@qase/mcp-server",
+      "version": "3.2.1",
+      "weeklyDownloads": 8987,
+      "registryServers": [
+        "io.qase/mcp-server"
+      ],
+      "resolvedVersion": "3.2.1",
+      "verdict": "MISMATCH",
+      "attested": true,
+      "commit": "b7c49e77e821bb2cc4a6cde4c7b875247967740e",
+      "commitBasis": "attestation",
+      "repository": "https://github.com/qase-tms/qase-mcp-server",
+      "directory": null,
+      "files": {
+        "total": 327,
+        "verified": 14,
+        "buildOutput": 312,
+        "flagged": 1
+      },
+      "reasons": [
+        "1 of 327 tarball files do not correspond to commit b7c49e77e8 (manifest-diff); needs review"
+      ],
+      "mismatch": {
+        "kind": "manifest-diff",
+        "review": "needs-review",
+        "files": [
+          {
+            "path": "package.json",
+            "class": "manifest-diff",
+            "detail": "differs in: dependencies"
+          }
+        ]
+      },
+      "secondVerification": {
+        "conclusion": "bytes-confirmed-needs-review",
+        "files": [
+          {
+            "path": "package.json",
+            "class": "manifest-diff",
+            "reproduced": true,
+            "detail": "differs in dependencies"
+          }
+        ]
+      },
+      "reproduce": "npx github:KemalG-u/mcp-sourcecheck check @qase/mcp-server@3.2.1 --json"
+    },
+    {
+      "rank": 93,
+      "package": "@cachly-dev/mcp-server",
+      "version": "0.10.292",
+      "weeklyDownloads": 8884,
+      "registryServers": [
+        "io.github.cachly-dev/mcp-server"
+      ],
+      "resolvedVersion": "0.10.292",
+      "verdict": "UNLINKED",
+      "attested": false,
+      "commit": "4d0f481a79ca7097b0a0a549eecadaf5cc7bb6c5",
+      "commitBasis": "gitHead",
+      "repository": "https://github.com/cachly-dev/cachly-mcp",
+      "directory": null,
+      "files": null,
+      "reasons": [
+        "commit 4d0f481a79ca7097b0a0a549eecadaf5cc7bb6c5 not found in https://github.com/cachly-dev/cachly-mcp"
+      ],
+      "reproduce": "npx github:KemalG-u/mcp-sourcecheck check @cachly-dev/mcp-server@0.10.292 --json"
+    },
+    {
+      "rank": 94,
+      "package": "atris",
+      "version": "3.95.0",
+      "weeklyDownloads": 8877,
+      "registryServers": [
+        "io.github.atrislabs/atris"
+      ],
+      "resolvedVersion": "3.95.0",
+      "verdict": "SOURCE-MATCH",
+      "attested": true,
+      "commit": "7be0a3b91c1f824cdfb4976d67260bd057dca9a7",
+      "commitBasis": "attestation",
+      "repository": "https://github.com/atrislabs/atris",
+      "directory": null,
+      "files": {
+        "total": 930,
+        "verified": 930,
+        "buildOutput": 0,
+        "flagged": 0
+      },
+      "reasons": [
+        "930 of 930 files are byte-identical to https://github.com/atrislabs/atris at 7be0a3b91c (attestation)"
+      ],
+      "reproduce": "npx github:KemalG-u/mcp-sourcecheck check atris@3.95.0 --json"
+    },
+    {
+      "rank": 95,
+      "package": "@microsoft/dataverse",
+      "version": "1.0.95",
+      "weeklyDownloads": 8802,
+      "registryServers": [
+        "com.microsoft/dataverse"
+      ],
+      "resolvedVersion": "1.0.95",
+      "verdict": "UNLINKED",
+      "attested": false,
+      "commit": null,
+      "commitBasis": null,
+      "repository": "https://dev.azure.com/dynamicscrm/OneCRM",
+      "directory": null,
+      "files": null,
+      "reasons": [
+        "repository host dev.azure.com is not supported in v0.1 (GitHub only)",
+        "no provenance attestation, no gitHead, no matching tag: the version cannot be tied to a commit"
+      ],
+      "reproduce": "npx github:KemalG-u/mcp-sourcecheck check @microsoft/dataverse@1.0.95 --json"
+    },
+    {
+      "rank": 96,
+      "package": "@sap/mdk-mcp-server",
+      "version": "0.3.7",
+      "weeklyDownloads": 8729,
+      "registryServers": [
+        "io.github.SAP/mdk-mcp-server"
+      ],
+      "resolvedVersion": "0.3.7",
+      "verdict": "MISMATCH",
+      "attested": true,
+      "commit": "1261bfbde0f07b97805fc47c32c91b9b76df1be3",
+      "commitBasis": "attestation",
+      "repository": "https://github.com/SAP/mdk-mcp-server",
+      "directory": null,
+      "files": {
+        "total": 3007,
+        "verified": 3006,
+        "buildOutput": 0,
+        "flagged": 1
+      },
+      "reasons": [
+        "1 of 3007 tarball files do not correspond to commit 1261bfbde0 (modified); needs review"
+      ],
+      "mismatch": {
+        "kind": "modified-files",
+        "review": "needs-review",
+        "files": [
+          {
+            "path": "build/telemetry/index.js",
+            "class": "modified",
+            "detail": "bytes differ from build/telemetry/index.js (tarball 5968 B, source 5980 B)"
+          }
+        ]
+      },
+      "secondVerification": {
+        "conclusion": "bytes-confirmed-needs-review",
+        "files": [
+          {
+            "path": "build/telemetry/index.js",
+            "class": "modified",
+            "reproduced": true,
+            "detail": "git blob d46238dc92bd != tarball 3a8004ce7a52"
+          }
+        ]
+      },
+      "reproduce": "npx github:KemalG-u/mcp-sourcecheck check @sap/mdk-mcp-server@0.3.7 --json"
+    },
+    {
+      "rank": 97,
+      "package": "post-engineer-mcp",
+      "version": "1.54.271",
+      "weeklyDownloads": 8613,
+      "registryServers": [
+        "io.github.Ryan-Carloso/post-engineer"
+      ],
+      "resolvedVersion": "1.54.271",
+      "verdict": "SOURCE-MATCH",
+      "attested": true,
+      "commit": "a177cb4ac5e6fbdcffc09bf2f25616d43f36f9d2",
+      "commitBasis": "attestation",
+      "repository": "https://github.com/Ryan-Carloso/post-engineer",
+      "directory": "apps/mcp",
+      "files": {
+        "total": 299,
+        "verified": 2,
+        "buildOutput": 297,
+        "flagged": 0
+      },
+      "reasons": [
+        "2 of 299 files are byte-identical to https://github.com/Ryan-Carloso/post-engineer/apps/mcp at a177cb4ac5 (attestation); 297 are build output or bundled dependencies that only --rebuild can verify"
+      ],
+      "reproduce": "npx github:KemalG-u/mcp-sourcecheck check post-engineer-mcp@1.54.271 --json"
+    },
+    {
+      "rank": 98,
+      "package": "@wdio/mcp",
+      "version": "4.2.0",
+      "weeklyDownloads": 8598,
+      "registryServers": [
+        "io.github.webdriverio/mcp"
+      ],
+      "resolvedVersion": "4.2.0",
+      "verdict": "SOURCE-MATCH",
+      "attested": true,
+      "commit": "a96db20bc27419ebbc2a8b9959863b67202830f8",
+      "commitBasis": "attestation",
+      "repository": "https://github.com/webdriverio/mcp",
+      "directory": null,
+      "files": {
+        "total": 15,
+        "verified": 3,
+        "buildOutput": 12,
+        "flagged": 0
+      },
+      "reasons": [
+        "3 of 15 files are byte-identical to https://github.com/webdriverio/mcp at a96db20bc2 (attestation); 12 are build output or bundled dependencies that only --rebuild can verify"
+      ],
+      "reproduce": "npx github:KemalG-u/mcp-sourcecheck check @wdio/mcp@4.2.0 --json"
+    },
+    {
+      "rank": 99,
+      "package": "shinjuku-shield",
+      "version": "0.3.281",
+      "weeklyDownloads": 8540,
+      "registryServers": [
+        "io.github.ShinjukuStaition/shinjuku-shield"
+      ],
+      "resolvedVersion": "0.3.281",
+      "verdict": "MISMATCH",
+      "attested": true,
+      "commit": "ffd8887f6caf5e142df6596a65a5b6a68f7cb303",
+      "commitBasis": "attestation",
+      "repository": "https://github.com/ShinjukuStaition/shinjuku-shield",
+      "directory": "npm",
+      "files": {
+        "total": 22,
+        "verified": 1,
+        "buildOutput": 0,
+        "flagged": 21
+      },
+      "reasons": [
+        "21 of 22 tarball files do not correspond to commit ffd8887f6c (unexplained, manifest-diff, modified); needs review"
+      ],
+      "mismatch": {
+        "kind": "modified-files",
+        "review": "needs-review",
+        "files": [
+          {
+            "path": "tor/darwin-arm64/tor/tor",
+            "class": "unexplained",
+            "detail": "not in repository and package has no build script"
+          },
+          {
+            "path": "tor/darwin-x64/tor/tor",
+            "class": "unexplained",
+            "detail": "not in repository and package has no build script"
+          },
+          {
+            "path": "tor/linux-x64/tor/tor",
+            "class": "unexplained",
+            "detail": "not in repository and package has no build script"
+          },
+          {
+            "path": "tor/linux-x64/tor/libcrypto.so.3",
+            "class": "unexplained",
+            "detail": "not in repository and package has no build script"
+          },
+          {
+            "path": "tor/linux-x64/tor/libssl.so.3",
+            "class": "unexplained",
+            "detail": "not in repository and package has no build script"
+          },
+          {
+            "path": "tor/linux-x64/tor/libevent-2.1.so.7",
+            "class": "unexplained",
+            "detail": "not in repository and package has no build script"
+          },
+          {
+            "path": "tor/darwin-arm64/tor/libevent-2.1.7.dylib",
+            "class": "unexplained",
+            "detail": "not in repository and package has no build script"
+          },
+          {
+            "path": "tor/darwin-x64/tor/libevent-2.1.7.dylib",
+            "class": "unexplained",
+            "detail": "not in repository and package has no build script"
+          },
+          {
+            "path": "tor/win32-x64/tor/tor.exe",
+            "class": "unexplained",
+            "detail": "not in repository and package has no build script"
+          },
+          {
+            "path": "manifest.json",
+            "class": "unexplained",
+            "detail": "not in repository and package has no build script"
+          },
+          {
+            "path": "package.json",
+            "class": "manifest-diff",
+            "detail": "differs in: shinjukuRelease, shinjukuSha256 (explained: version stamped at release (commit 0.0.0, published 0.3.281))"
+          },
+          {
+            "path": "README.md",
+            "class": "modified",
+            "detail": "bytes differ from npm/README.md (tarball 5830 B, source 5842 B)"
+          },
+          {
+            "path": "shinjuku-seller.mjs",
+            "class": "unexplained",
+            "detail": "not in repository and package has no build script"
+          },
+          {
+            "path": "shinjuku-wallet.mjs",
+            "class": "unexplained",
+            "detail": "not in repository and package has no build script"
+          },
+          {
+            "path": "tor/docs/libevent.txt",
+            "class": "unexplained",
+            "detail": "not in repository and package has no build script"
+          },
+          {
+            "path": "LICENSE.txt",
+            "class": "unexplained",
+            "detail": "not in repository and package has no build script"
+          },
+          {
+            "path": "tor/docs/openssl.txt",
+            "class": "unexplained",
+            "detail": "not in repository and package has no build script"
+          },
+          {
+            "path": "SELLER_THIRD_PARTY_NOTICES.txt",
+            "class": "unexplained",
+            "detail": "not in repository and package has no build script"
+          },
+          {
+            "path": "THIRD_PARTY_NOTICES.txt",
+            "class": "unexplained",
+            "detail": "not in repository and package has no build script"
+          },
+          {
+            "path": "tor/docs/tor.txt",
+            "class": "unexplained",
+            "detail": "not in repository and package has no build script"
+          },
+          {
+            "path": "tor/docs/zlib.txt",
+            "class": "unexplained",
+            "detail": "not in repository and package has no build script"
+          }
+        ]
+      },
+      "secondVerification": {
+        "conclusion": "bytes-confirmed-needs-review",
+        "files": [
+          {
+            "path": "tor/darwin-arm64/tor/tor",
+            "class": "unexplained",
+            "reproduced": true,
+            "detail": "no such path and no identical blob anywhere in the commit"
+          },
+          {
+            "path": "tor/darwin-x64/tor/tor",
+            "class": "unexplained",
+            "reproduced": true,
+            "detail": "no such path and no identical blob anywhere in the commit"
+          },
+          {
+            "path": "tor/linux-x64/tor/tor",
+            "class": "unexplained",
+            "reproduced": true,
+            "detail": "no such path and no identical blob anywhere in the commit"
+          },
+          {
+            "path": "tor/linux-x64/tor/libcrypto.so.3",
+            "class": "unexplained",
+            "reproduced": true,
+            "detail": "no such path and no identical blob anywhere in the commit"
+          },
+          {
+            "path": "tor/linux-x64/tor/libssl.so.3",
+            "class": "unexplained",
+            "reproduced": true,
+            "detail": "no such path and no identical blob anywhere in the commit"
+          },
+          {
+            "path": "tor/linux-x64/tor/libevent-2.1.so.7",
+            "class": "unexplained",
+            "reproduced": true,
+            "detail": "no such path and no identical blob anywhere in the commit"
+          },
+          {
+            "path": "tor/darwin-arm64/tor/libevent-2.1.7.dylib",
+            "class": "unexplained",
+            "reproduced": true,
+            "detail": "no such path and no identical blob anywhere in the commit"
+          },
+          {
+            "path": "tor/darwin-x64/tor/libevent-2.1.7.dylib",
+            "class": "unexplained",
+            "reproduced": true,
+            "detail": "no such path and no identical blob anywhere in the commit"
+          },
+          {
+            "path": "tor/win32-x64/tor/tor.exe",
+            "class": "unexplained",
+            "reproduced": true,
+            "detail": "no such path and no identical blob anywhere in the commit"
+          },
+          {
+            "path": "manifest.json",
+            "class": "unexplained",
+            "reproduced": true,
+            "detail": "no such path and no identical blob anywhere in the commit"
+          },
+          {
+            "path": "package.json",
+            "class": "manifest-diff",
+            "reproduced": true,
+            "detail": "differs in shinjukuRelease, shinjukuSha256"
+          },
+          {
+            "path": "README.md",
+            "class": "modified",
+            "reproduced": true,
+            "detail": "git blob e78cc86381d9 != tarball f69cd6668a3d"
+          },
+          {
+            "path": "shinjuku-seller.mjs",
+            "class": "unexplained",
+            "reproduced": true,
+            "detail": "no such path and no identical blob anywhere in the commit"
+          },
+          {
+            "path": "shinjuku-wallet.mjs",
+            "class": "unexplained",
+            "reproduced": true,
+            "detail": "no such path and no identical blob anywhere in the commit"
+          },
+          {
+            "path": "tor/docs/libevent.txt",
+            "class": "unexplained",
+            "reproduced": true,
+            "detail": "no such path and no identical blob anywhere in the commit"
+          },
+          {
+            "path": "LICENSE.txt",
+            "class": "unexplained",
+            "reproduced": true,
+            "detail": "no such path and no identical blob anywhere in the commit"
+          },
+          {
+            "path": "tor/docs/openssl.txt",
+            "class": "unexplained",
+            "reproduced": true,
+            "detail": "no such path and no identical blob anywhere in the commit"
+          },
+          {
+            "path": "SELLER_THIRD_PARTY_NOTICES.txt",
+            "class": "unexplained",
+            "reproduced": true,
+            "detail": "no such path and no identical blob anywhere in the commit"
+          },
+          {
+            "path": "THIRD_PARTY_NOTICES.txt",
+            "class": "unexplained",
+            "reproduced": true,
+            "detail": "no such path and no identical blob anywhere in the commit"
+          },
+          {
+            "path": "tor/docs/tor.txt",
+            "class": "unexplained",
+            "reproduced": true,
+            "detail": "no such path and no identical blob anywhere in the commit"
+          },
+          {
+            "path": "tor/docs/zlib.txt",
+            "class": "unexplained",
+            "reproduced": true,
+            "detail": "no such path and no identical blob anywhere in the commit"
+          }
+        ]
+      },
+      "reproduce": "npx github:KemalG-u/mcp-sourcecheck check shinjuku-shield@0.3.281 --json"
+    },
+    {
+      "rank": 100,
+      "package": "@mozilla/firefox-devtools-mcp",
+      "version": "0.10.7",
+      "weeklyDownloads": 8381,
+      "registryServers": [
+        "io.github.mozilla/firefox-devtools-mcp"
+      ],
+      "resolvedVersion": "0.10.7",
+      "verdict": "SOURCE-MATCH",
+      "attested": true,
+      "commit": "a1b4ef0606f7a71a2f5e734707ed0c93a7bc10c7",
+      "commitBasis": "attestation",
+      "repository": "https://github.com/mozilla/firefox-devtools-mcp",
+      "directory": null,
+      "files": {
+        "total": 13,
+        "verified": 11,
+        "buildOutput": 2,
+        "flagged": 0
+      },
+      "reasons": [
+        "11 of 13 files are byte-identical to https://github.com/mozilla/firefox-devtools-mcp at a1b4ef0606 (attestation); 2 are build output or bundled dependencies that only --rebuild can verify"
+      ],
+      "reproduce": "npx github:KemalG-u/mcp-sourcecheck check @mozilla/firefox-devtools-mcp@0.10.7 --json"
+    }
+  ]
+}

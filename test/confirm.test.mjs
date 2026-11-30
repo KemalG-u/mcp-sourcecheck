@@ -6,7 +6,7 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { check } from "../dist/check.js";
-import { confirmMismatch } from "../dist/confirm.js";
+import { applyConfirmation, confirmMismatch } from "../dist/confirm.js";
 import { pj, scenario } from "./helpers.mjs";
 
 const gitOk = spawnSync("git", ["--version"]).status === 0;
@@ -39,6 +39,10 @@ test("confirm: a flagged README difference reproduces through git; an archive-on
     assert.equal(r2.verdict, "MISMATCH");
     const c2 = await confirmMismatch(r2, { fetch: sc2.fetch, gitRemote: d });
     assert.equal(c2.conclusion, "not-reproduced");
+    const dismissed = applyConfirmation(r2, c2);
+    assert.equal(dismissed.verdict, "SOURCE-MATCH");
+    assert.ok(dismissed.dismissedMismatch);
+    assert.equal(applyConfirmation(r, c).verdict, "MISMATCH");
   } finally {
     fs.rmSync(d, { recursive: true, force: true });
   }

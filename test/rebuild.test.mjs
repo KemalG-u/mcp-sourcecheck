@@ -16,10 +16,11 @@ const PKG = { name: "tiny-mcp", version: "1.0.0", repository: { type: "git", url
 const LOCK = { name: "tiny-mcp", version: "1.0.0", lockfileVersion: 3, requires: true, packages: { "": { name: "tiny-mcp", version: "1.0.0" } } };
 const SRC = { "package.json": JSON.stringify(PKG, null, 2) + "\n", "package-lock.json": JSON.stringify(LOCK, null, 2) + "\n", "build.js": "const fs = require('fs');\nfs.mkdirSync('dist', { recursive: true });\nfs.writeFileSync('dist/index.js', 'console.log(\"hi\")' + String.fromCharCode(10));\n" };
 
-function packLocally(extra) {
+function packLocally(extra, version) {
   const d = fs.mkdtempSync(path.join(os.tmpdir(), "msc-test-"));
   try {
     for (const [p, c] of Object.entries(SRC)) fs.writeFileSync(path.join(d, p), c);
+    if (version) fs.writeFileSync(path.join(d, "package.json"), JSON.stringify({ ...PKG, version }, null, 2) + String.fromCharCode(10));
     spawnSync("node", ["build.js"], { cwd: d });
     if (extra) fs.appendFileSync(path.join(d, "dist/index.js"), extra);
     const r = spawnSync("npm", ["pack", "--ignore-scripts", "--silent", "--pack-destination", d], { cwd: d, encoding: "utf8" });
@@ -29,12 +30,12 @@ function packLocally(extra) {
   }
 }
 
-function fx(publishedTgz) {
+function fx(publishedTgz, version = "1.0.0") {
   const commit = "9".repeat(40);
   const m = new Map();
   const integrity = "sha512-" + (sha(publishedTgz, "sha512") && Buffer.from(sha(publishedTgz, "sha512"), "hex").toString("base64"));
-  const manifest = { ...PKG, gitHead: commit, dist: { tarball: "https://registry.npmjs.org/tiny-mcp/-/tiny-mcp-1.0.0.tgz", integrity } };
-  m.set("https://registry.npmjs.org/tiny-mcp/1.0.0", { body: manifest });
+  const manifest = { ...PKG, version, gitHead: commit, dist: { tarball: "https://registry.npmjs.org/tiny-mcp/-/tiny-mcp-1.0.0.tgz", integrity } };
+  m.set(`https://registry.npmjs.org/tiny-mcp/${version}`, { body: manifest });
   m.set(manifest.dist.tarball, { body: publishedTgz });
   m.set(`https://codeload.github.com/acme/tiny/tar.gz/${commit}`, { body: makeTgz(Object.entries(SRC).map(([p, d]) => ({ path: `tiny-${commit}/${p}`, data: d })), { global: { comment: commit } }) });
   return fixtureFetcher(m);
@@ -63,4 +64,10 @@ test("rebuild refuses without a sandbox (never runs build scripts unsandboxed)",
   } finally {
     process.env.PATH = saved;
   }
+});
+
+test("REBUILT tolerates the release-time version stamp in package.json", { skip: !ok && "needs Linux + bwrap + npm" }, async () => {
+  const r = await check("tiny-mcp@1.0.1", { fetch: fx(packLocally(undefined, "1.0.1"), "1.0.1"), rebuild: true });
+  assert.equal(r.p5?.status, "identical", JSON.stringify(r.p5));
+  assert.equal(r.verdict, "REBUILT");
 });

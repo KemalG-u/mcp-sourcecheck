@@ -6,7 +6,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { check, isExactVersion, realFetcher, getJson, fetchAllRegistry, census, npmTargets, confirmMismatch, VERSION } from "../dist/index.js";
+import { check, isExactVersion, realFetcher, getJson, fetchAllRegistry, census, npmTargets, confirmMismatch, applyConfirmation, VERSION } from "../dist/index.js";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const args = process.argv.slice(2);
@@ -19,6 +19,7 @@ const REBUILD_SAMPLE = Number(opt("rebuild-sample", 0));
 const CONC = Number(opt("concurrency", 3));
 const DATE = opt("date", new Date().toISOString().slice(0, 10));
 const REFRESH = args.includes("--refresh");
+const RECHECK = args.includes("--recheck"); // recompute the per-package checks, keep registry/downloads/rebuild caches
 const CACHE = path.join(here, "cache");
 fs.mkdirSync(path.join(CACHE, "checks"), { recursive: true });
 fs.mkdirSync(path.join(CACHE, "rebuild"), { recursive: true });
@@ -146,16 +147,17 @@ const top = ranked.slice(0, LIMIT);
 const repoCache = new Map();
 async function checkOne(t, opts = {}) {
   const file = path.join(CACHE, opts.rebuild ? "rebuild" : "checks", safe(`${t.package}@${t.version ?? "latest"}`) + ".json");
-  const c = readJson(file);
+  const c = opts.rebuild || !RECHECK ? readJson(file) : null;
   if (c) return c;
   const spec = isExactVersion(t.version) ? `${t.package}@${t.version}` : `${t.package}@latest`;
   let out;
   try {
-    const r = await check(spec, { fetch: f, repoCache, repoCacheMax: 4, rebuild: !!opts.rebuild, rebuildTimeoutMs: 20 * 60_000 });
+    let r = await check(spec, { fetch: f, repoCache, repoCacheMax: 4, rebuild: !!opts.rebuild, rebuildTimeoutMs: 20 * 60_000 });
     let second;
     if (r.verdict === "MISMATCH" && !opts.rebuild) {
       try {
         second = await confirmMismatch(r, { fetch: f });
+        r = applyConfirmation(r, second);
       } catch (e) {
         second = { conclusion: "unconfirmed", note: String(e.message).slice(0, 200), files: [] };
       }
@@ -206,8 +208,10 @@ const rows = top.map((t, i) => {
     files: r.p4?.status === "compared" ? { total: r.p4.total, verified: r.p4.verifiedFiles, buildOutput: r.p4.buildOutputFiles, flagged: c.modified + c.unexplained + c["manifest-diff"] } : null,
     reasons: r.reasons,
     mismatch: r.mismatch ? { kind: r.mismatch.kind, review: "needs-review", files: r.mismatch.files.map((x) => ({ path: x.path, class: x.class, detail: x.detail })) } : undefined,
+    dismissedAfterSecondVerification: r.dismissedMismatch ? r.dismissedMismatch.files.map((x) => ({ path: x.path, class: x.class })) : undefined,
     secondVerification: o.secondVerification ? { conclusion: o.secondVerification.conclusion, files: o.secondVerification.files, note: o.secondVerification.note } : undefined,
     rebuild: rebuildRows[t.package],
+    verdictAfterRebuild: rebuildRows[t.package]?.status === "identical" ? "REBUILT" : r.verdict,
     reproduce: r.reproduce,
   };
 });
@@ -221,7 +225,7 @@ const summary = {
   errors: rows.length - ok.length,
   attested: ok.filter((r) => r.attested).length,
   sourceMatch: count("SOURCE-MATCH") + count("REBUILT"),
-  rebuiltCandidatesMatch: count("REBUILT"),
+  rebuiltCandidatesMatch: Object.values(rebuildRows).filter((r) => r.status === "identical").length,
   attestedOnly: count("ATTESTED-ONLY"),
   unlinked: count("UNLINKED"),
   mismatchNeedsReview: flaggedPkgs.length,

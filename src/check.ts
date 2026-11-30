@@ -69,6 +69,8 @@ export interface CheckResult {
     archiveCommit?: string | null;
   };
   p5: RebuildResult | null;
+  /** set by applyConfirmation when a MISMATCH did not reproduce through git */
+  dismissedMismatch?: Mismatch;
   reproduce: string;
 }
 

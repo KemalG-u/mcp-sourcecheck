@@ -85,3 +85,19 @@ export async function confirmMismatch(r, opts) {
         fs.rmSync(work, { recursive: true, force: true });
     }
 }
+/**
+ * If the second look could not reproduce any flagged difference (the archive differed from git, for example
+ * through export-ignore or export-subst), the first finding was an archive artefact: the verdict becomes
+ * SOURCE-MATCH and the dismissed finding is kept for the record. Otherwise the result is returned unchanged.
+ */
+export function applyConfirmation(r, c) {
+    if (r.verdict !== "MISMATCH" || c.conclusion !== "not-reproduced" || !r.mismatch || r.mismatch.files.length === 0)
+        return r;
+    const { mismatch, ...rest } = r;
+    return {
+        ...rest,
+        verdict: "SOURCE-MATCH",
+        reasons: [...r.reasons, `the ${mismatch.files.length} flagged file(s) did not reproduce when compared with a git fetch of the commit (archive artefact such as export-ignore); first finding dismissed`],
+        dismissedMismatch: mismatch,
+    };
+}

@@ -6,6 +6,7 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { gunzipStream, readPackedFiles, stripFirst, tarEntries } from "./tar.js";
+import { manifestCompare } from "./classify.js";
 function which(bin) {
     for (const d of (process.env.PATH ?? "").split(path.delimiter)) {
         const p = path.join(d, bin);
@@ -169,18 +170,29 @@ export async function rebuild(inp) {
         const rebuilt = await readPackedFiles(fs.readFileSync(path.join(outDir, tgz)));
         const rb = new Map(rebuilt.map((f) => [f.path, f.sha256]));
         const diff = [];
+        const notes = [];
+        const rebuiltByPath = new Map(rebuilt.map((x) => [x.path, x]));
         for (const p of inp.published) {
             const h = rb.get(p.path);
             if (h === undefined)
                 diff.push(`${p.path} (missing in rebuild)`);
-            else if (h !== p.sha256)
+            else if (h !== p.sha256) {
+                if (p.path === "package.json" && p.data && rebuiltByPath.get(p.path)?.data) {
+                    // the release job stamps the version / strips dev fields: same rule as in the source comparison
+                    const d = manifestCompare(p.data, rebuiltByPath.get(p.path).data);
+                    if (d.keys.length === 0) {
+                        notes.push(`package.json: ${d.notes.join("; ") || "npm-normalised"}`);
+                        continue;
+                    }
+                }
                 diff.push(p.path);
+            }
         }
         const pub = new Set(inp.published.map((p) => p.path));
         for (const p of rb.keys())
             if (!pub.has(p))
                 diff.push(`${p} (only in rebuild)`);
-        return done(diff.length === 0 ? { status: "identical", packageManager: "npm" } : { status: "differs", differingFiles: diff.slice(0, 50), detail: `${diff.length} file(s) differ`, packageManager: "npm" });
+        return done(diff.length === 0 ? { status: "identical", packageManager: "npm", detail: notes.length ? notes.join(" | ") : undefined } : { status: "differs", differingFiles: diff.slice(0, 50), detail: `${diff.length} file(s) differ`, packageManager: "npm" });
     }
     catch (e) {
         return done({ status: "error", detail: e.message });
