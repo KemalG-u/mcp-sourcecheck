@@ -1,0 +1,76 @@
+name: Action self-test
+
+# Runs the composite action in this repository (`uses: ./`) against examples/mcp-sourcecheck.lock.
+# The registry, attestation and source archive come from the recorded real responses in
+# test/fixtures/real-filesystem (MCP_SOURCECHECK_FIXTURES), so the test needs no network.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: action-selftest-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  MCP_SOURCECHECK_FIXTURES: ${{ github.workspace }}/test/fixtures/real-filesystem
+
+jobs:
+  passes-on-unchanged-lock:
+    name: unchanged lock passes (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    steps:
+      - name: Check out
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Verify the example lock (shallow)
+        uses: ./
+        with:
+          lock: examples/mcp-sourcecheck.lock
+          config: examples/mcp.json
+
+      - name: Verify the example lock (deep)
+        uses: ./
+        with:
+          lock: examples/mcp-sourcecheck.lock
+          deep: "true"
+
+  fails-on-drift:
+    name: drift fails the job
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Tamper with the integrity hash in a copy of the lock
+        run: |
+          sed 's/sha512-77Az42zb/sha512-AAAAAAAA/' examples/mcp-sourcecheck.lock > "$RUNNER_TEMP/tampered.lock"
+          if cmp -s examples/mcp-sourcecheck.lock "$RUNNER_TEMP/tampered.lock"; then echo "tamper had no effect"; exit 1; fi
+
+      - name: Verify the tampered lock (must fail)
+        id: tampered
+        uses: ./
+        continue-on-error: true
+        with:
+          lock: ${{ runner.temp }}/tampered.lock
+
+      - name: The action failed on drift
+        env:
+          OUTCOME: ${{ steps.tampered.outcome }}
+        run: |
+          echo "outcome of the tampered run: $OUTCOME"
+          [ "$OUTCOME" = "failure" ]

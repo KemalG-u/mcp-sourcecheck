@@ -1,0 +1,16 @@
+{
+  "lockfileVersion": 1,
+  "generatedBy": "mcp-sourcecheck@0.1.0",
+  "entries": [
+    {
+      "package": "@modelcontextprotocol/server-filesystem",
+      "version": "2.4.1",
+      "integrity": "sha512-77Az42zbdj97BPS+3d0gGc74BoYxhR/tY1SodV7VjhZRbJt8PTeQtZfPOZncXXOVuUc8rY+BdFgIeaFwo8IzZg==",
+      "repo": "https://github.com/modelcontextprotocol/servers",
+      "commit": "b502fd9fc711de7285977396db3b8a732d1c9f64",
+      "commitBasis": "attestation",
+      "attested": true,
+      "verdict": "SOURCE-MATCH"
+    }
+  ]
+}

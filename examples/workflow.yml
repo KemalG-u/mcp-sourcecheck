@@ -1,0 +1,34 @@
+# Copy to .github/workflows/mcp-sourcecheck.yml in your repository.
+#
+# One-time setup, on your machine:
+#   npx github:KemalG-u/mcp-sourcecheck lock --from-scan --config .mcp.json    # writes mcp-sourcecheck.lock
+#   git add mcp-sourcecheck.lock && git commit
+# The job then fails when a locked package changed on the registry (integrity), or, with `deep`, when its source
+# commit, attestation or verdict drifted.
+name: MCP servers match their source
+
+on:
+  pull_request:
+  schedule:
+    - cron: "17 6 * * 1" # weekly: catches a package that changed without any commit in your repo
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  sourcecheck:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      # Pin the action to a full commit SHA of a release you reviewed (replace <full-commit-sha>).
+      - uses: KemalG-u/mcp-sourcecheck@<full-commit-sha> # vX.Y.Z
+        with:
+          lock: mcp-sourcecheck.lock
+          config: .mcp.json # optional: also require every npm server in it to be pinned and in the lock
+          deep: "false" # "true" re-runs the full source comparison per entry
+          node-version: lts/*

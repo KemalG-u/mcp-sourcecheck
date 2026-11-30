@@ -1,0 +1,64 @@
+name: mcp-sourcecheck verify
+description: Fail the job when a pinned MCP server package (npm integrity, source commit, attestation) has drifted from its mcp-sourcecheck lock file.
+author: KemalG-u
+branding:
+  icon: shield
+  color: blue
+
+inputs:
+  lock:
+    description: Path to the lock file written by `mcp-sourcecheck lock`.
+    required: false
+    default: mcp-sourcecheck.lock
+  config:
+    description: >-
+      Optional MCP config file(s), one per line (for example `.mcp.json`). When set, every npm server in them must also
+      be pinned to an exact version and be listed in the lock file.
+    required: false
+    default: ""
+  deep:
+    description: >-
+      `true` re-runs the full source comparison for every locked entry (commit, attestation, verdict). `false` compares
+      the registry integrity only, which is one request per entry.
+    required: false
+    default: "false"
+  node-version:
+    description: Node.js version used to run the tool (the tool needs 20 or newer). Passed to actions/setup-node.
+    required: false
+    default: lts/*
+
+runs:
+  using: composite
+  steps:
+    - name: Set up Node.js
+      uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      with:
+        node-version: ${{ inputs.node-version }}
+
+    # The tool is the committed dist/ of this action's own ref: no npm install, no registry, no dependencies.
+    - name: Check that the config is pinned and covered by the lock file
+      if: inputs.config != ''
+      shell: bash
+      env:
+        ACTION_PATH: ${{ github.action_path }}
+        LOCK: ${{ inputs.lock }}
+        CONFIG: ${{ inputs.config }}
+      run: |
+        configs=()
+        while IFS= read -r line; do
+          line="${line%$'\r'}"
+          [ -n "${line//[[:space:]]/}" ] && configs+=("$line")
+        done <<< "$CONFIG"
+        node "$ACTION_PATH/action/config-coverage.mjs" "$LOCK" "${configs[@]}"
+
+    - name: Verify the lock file
+      shell: bash
+      env:
+        ACTION_PATH: ${{ github.action_path }}
+        LOCK: ${{ inputs.lock }}
+        DEEP: ${{ inputs.deep }}
+      run: |
+        args=(verify --lock "$LOCK")
+        if [ "$DEEP" = "true" ]; then args+=(--deep); fi
+        # exit 1 on drift, 2 on an unreadable or missing lock file: both fail the job
+        node "$ACTION_PATH/dist/cli.js" "${args[@]}"

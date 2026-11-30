@@ -1,0 +1,48 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: test (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    steps:
+      - name: Check out
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up Node.js (LTS)
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: lts/*
+
+      - name: Install
+        run: npm ci
+
+      - name: Build
+        run: npm run build
+
+      # npm test builds again and then runs node --test; it is offline (recorded registry responses).
+      - name: Test
+        run: npm test
+
+      # dist/ is committed (DECISIONS D2); a stale build breaks `npx github:...` and the Action.
+      - name: Committed dist/ is current
+        if: runner.os == 'Linux'
+        run: git diff --exit-code -- dist
