@@ -56,7 +56,7 @@ async function pool(items, n, fn) {
 // ------------------------------------------------------------------ 2. downloads
 const targets = npmTargets(reg.servers);
 let dl = readJson(path.join(CACHE, "downloads.json")) ?? {};
-const need = targets.map((t) => t.package).filter((n) => !(n in dl));
+const need = dl.__done ? [] : targets.map((t) => t.package).filter((n) => !(n in dl));
 log(`downloads: ${targets.length} npm packages, ${need.length} to fetch`);
 const API = "https://api.npmjs.org/downloads/point/last-week/";
 const unscoped = need.filter((n) => !n.startsWith("@"));
@@ -95,7 +95,7 @@ async function searchPage(q, from) {
   }
   return null;
 }
-const SEARCH_BUDGET_PAGES = Number(opt("search-pages", 450));
+const SEARCH_BUDGET_PAGES = Number(opt("search-pages", 100));
 let searchHits = 0;
 for (const q of ["keywords:mcp", "mcp-server", "modelcontextprotocol"]) {
   let pages = 0;
@@ -121,7 +121,7 @@ writeJson(path.join(CACHE, "downloads.json"), dl);
 const remaining = need.filter((n) => !(n in dl));
 log(`downloads: search covered ${searchHits}; ${remaining.length} packages still without a count`);
 let k = 0;
-const SINGLE_BUDGET_MS = Number(opt("single-minutes", 20)) * 60_000;
+const SINGLE_BUDGET_MS = Number(opt("single-minutes", 10)) * 60_000;
 const tSingle = Date.now();
 await pool(remaining, 2, async (n) => {
   if (Date.now() - tSingle > SINGLE_BUDGET_MS) return;
@@ -136,6 +136,7 @@ await pool(remaining, 2, async (n) => {
     log(`  single lookups ${k}/${remaining.length}`);
   }
 });
+dl.__done = true; // the download stage is frozen for this snapshot; --refresh redoes it
 writeJson(path.join(CACHE, "downloads.json"), dl);
 const ranked = targets.map((t) => ({ ...t, weekly: dl[t.package] ?? null })).sort((a, b) => (b.weekly ?? -1) - (a.weekly ?? -1) || a.package.localeCompare(b.package));
 const withDl = ranked.filter((r) => r.weekly !== null).length;
