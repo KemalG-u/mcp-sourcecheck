@@ -105,8 +105,8 @@ export async function main(argv, io) {
         return 2;
     }
 }
-async function runCheck(spec, p, io, repoCache) {
-    return check(spec, { fetch: io.fetch, rebuild: has(p, "rebuild"), repoCache });
+async function runCheck(spec, p, io, repoCache, secondLook) {
+    return check(spec, { fetch: io.fetch, rebuild: has(p, "rebuild"), repoCache, secondLook });
 }
 async function cmdCheck(p, io, json) {
     if (p.pos.length === 0) {
@@ -119,12 +119,15 @@ async function cmdCheck(p, io, json) {
     let code = 0;
     for (const spec of p.pos) {
         try {
-            let r = await runCheck(spec, p, io, cache);
             let conf;
-            if (has(p, "confirm") && r.verdict === "MISMATCH") {
-                conf = await confirmMismatch(r, { fetch: io.fetch });
-                r = applyConfirmation(r, conf);
-            }
+            // with --confirm the second look runs inside check(), so a dismissed finding still gets its --rebuild
+            const second = has(p, "confirm")
+                ? async (m) => {
+                    conf = await confirmMismatch(m, { fetch: io.fetch });
+                    return applyConfirmation(m, conf);
+                }
+                : undefined;
+            const r = await runCheck(spec, p, io, cache, second);
             out.push({ result: r, confirm: conf });
             if (failOn.has(r.verdict))
                 code = 1;
@@ -245,8 +248,12 @@ async function cmdVerify(p, io, json) {
 // run when invoked as a script
 const isMain = process.argv[1] && import.meta.url === pathToFileURL(fs.realpathSync(process.argv[1])).href;
 if (isMain) {
-    main(process.argv.slice(2), { out: (s) => console.log(s), err: (s) => console.error(s), fetch: defaultFetcher(), cwd: process.cwd() }).then((c) => process.exit(c), (e) => {
+    main(process.argv.slice(2), { out: (s) => console.log(s), err: (s) => console.error(s), fetch: defaultFetcher(), cwd: process.cwd() }).then(
+    // exitCode, not exit(): process.exit() truncates a large --json result when stdout is a pipe
+    (c) => {
+        process.exitCode = c;
+    }, (e) => {
         console.error(e);
-        process.exit(2);
+        process.exitCode = 2;
     });
 }

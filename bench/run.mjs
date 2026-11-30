@@ -153,16 +153,18 @@ async function checkOne(t, opts = {}) {
   const spec = isExactVersion(t.version) ? `${t.package}@${t.version}` : `${t.package}@latest`;
   let out;
   try {
-    let r = await check(spec, { fetch: f, repoCache, repoCacheMax: 4, rebuild: !!opts.rebuild, rebuildTimeoutMs: 20 * 60_000 });
     let second;
-    if (r.verdict === "MISMATCH" && !opts.rebuild) {
+    // the second look runs inside check(): a dismissed finding then goes on to the rebuild like any SOURCE-MATCH
+    const secondLook = async (m) => {
       try {
-        second = await confirmMismatch(r, { fetch: f });
-        r = applyConfirmation(r, second);
+        second = await confirmMismatch(m, { fetch: f });
+        return applyConfirmation(m, second);
       } catch (e) {
         second = { conclusion: "unconfirmed", note: String(e.message).slice(0, 200), files: [] };
+        return m;
       }
-    }
+    };
+    const r = await check(spec, { fetch: f, repoCache, repoCacheMax: 4, rebuild: !!opts.rebuild, rebuildTimeoutMs: 20 * 60_000, secondLook });
     out = { ok: true, result: r, secondVerification: second };
   } catch (e) {
     out = { ok: false, error: { code: e.code ?? "error", message: String(e.message).slice(0, 300) }, spec };
@@ -206,7 +208,7 @@ const rows = top.map((t, i) => {
     commitBasis: r.p3.basis,
     repository: r.p1.repo,
     directory: r.p1.directory,
-    files: r.p4?.status === "compared" ? { total: r.p4.total, verified: r.p4.verifiedFiles, buildOutput: r.p4.buildOutputFiles, flagged: c.modified + c["not-in-source"] + c["manifest-diff"] } : null,
+    files: r.p4?.status === "compared" ? { total: r.p4.total, verified: r.p4.verifiedFiles, buildOutput: r.p4.buildOutputFiles, flagged: r.mismatch ? r.mismatch.files.length : 0 } : null,
     reasons: r.reasons,
     mismatch: r.mismatch ? { kind: r.mismatch.kind, review: "needs-review", files: r.mismatch.files.map((x) => ({ path: x.path, class: x.class, detail: x.detail })) } : undefined,
     dismissedAfterSecondVerification: r.dismissedMismatch ? r.dismissedMismatch.files.map((x) => ({ path: x.path, class: x.class })) : undefined,

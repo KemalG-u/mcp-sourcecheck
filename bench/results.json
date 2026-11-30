@@ -15,12 +15,12 @@
     "checked": 99,
     "errors": 1,
     "attested": 71,
-    "sourceMatch": 63,
+    "sourceMatch": 68,
     "rebuiltCandidatesMatch": 12,
     "attestedOnly": 2,
     "unlinked": 13,
-    "mismatchNeedsReview": 21,
-    "flaggedFiles": 155,
+    "mismatchNeedsReview": 16,
+    "flaggedFiles": 104,
     "rebuild": {
       "tried": 30,
       "identical": 12,
@@ -29,7 +29,7 @@
     },
     "remoteServers": 47307
   },
-  "tableLine": "99 checked | 71 attested | 63 source-match | 13 unlinked | 155 flagged files in 21 packages (needs review) | rebuilt 12/30",
+  "tableLine": "99 checked | 71 attested | 68 source-match | 13 unlinked | 104 flagged files in 16 packages (needs review) | rebuilt 12/30",
   "rows": [
     {
       "rank": 1,
@@ -399,7 +399,7 @@
           {
             "path": "dist/npm-scripts/verify-ripgrep.js",
             "class": "not-in-source",
-            "detail": "not in repository and run by an install script"
+            "detail": "build output of src/npm-scripts/verify-ripgrep.ts, run by an install script (only --rebuild can verify it)"
           }
         ]
       },
@@ -431,94 +431,24 @@
       "commit": "3a70970868b8dd40f3a01c0267da85043c6a947b",
       "commitBasis": "tag",
       "repository": "https://github.com/snyk/snyk",
-      "directory": null,
+      "directory": "ts-binary-wrapper",
       "files": {
         "total": 501,
-        "verified": 52,
-        "buildOutput": 434,
-        "flagged": 15
+        "verified": 57,
+        "buildOutput": 443,
+        "flagged": 1
       },
       "reasons": [
-        "15 of 501 tarball files do not correspond to commit 3a70970868 (modified, not-in-source, manifest-diff); needs review"
+        "1 of 501 tarball files do not correspond to commit 3a70970868 (not-in-source); needs review"
       ],
       "mismatch": {
-        "kind": "modified-files",
+        "kind": "files-not-in-source",
         "review": "needs-review",
         "files": [
           {
-            "path": ".snyk",
-            "class": "modified",
-            "detail": "bytes differ from .snyk (tarball 871 B, source 1041 B)"
-          },
-          {
-            "path": "bin/snyk",
-            "class": "modified",
-            "detail": "bytes differ from bin/snyk (tarball 57 B, source 53 B)"
-          },
-          {
             "path": "wrapper_dist/bootstrap.js",
             "class": "not-in-source",
-            "detail": "not in repository and run by an install script"
-          },
-          {
-            "path": "wrapper_dist/common.js",
-            "class": "not-in-source",
-            "detail": "not in repository and not in a build output directory"
-          },
-          {
-            "path": "wrapper_dist/index.js",
-            "class": "not-in-source",
-            "detail": "not in repository and not in a build output directory"
-          },
-          {
-            "path": "jest.config.js",
-            "class": "modified",
-            "detail": "bytes differ from jest.config.js (tarball 140 B, source 287 B)"
-          },
-          {
-            "path": "package.json",
-            "class": "manifest-diff",
-            "detail": "differs in: dependencies, engines, files, jest-junit, pkg, scripts (explained: version stamped at release (commit 1.0.0-monorepo, published 1.1304.2); workspaces removed (developer tooling field); overrides removed (developer tooling field))"
-          },
-          {
-            "path": "tsconfig.json",
-            "class": "modified",
-            "detail": "bytes differ from tsconfig.json (tarball 186 B, source 248 B)"
-          },
-          {
-            "path": "wrapper_dist/bootstrap.js.map",
-            "class": "not-in-source",
-            "detail": "not in repository and not in a build output directory"
-          },
-          {
-            "path": "wrapper_dist/common.js.map",
-            "class": "not-in-source",
-            "detail": "not in repository and not in a build output directory"
-          },
-          {
-            "path": "wrapper_dist/index.js.map",
-            "class": "not-in-source",
-            "detail": "not in repository and not in a build output directory"
-          },
-          {
-            "path": "wrapper_dist/bootstrap.d.ts",
-            "class": "not-in-source",
-            "detail": "not in repository and not in a build output directory"
-          },
-          {
-            "path": "wrapper_dist/common.d.ts",
-            "class": "not-in-source",
-            "detail": "not in repository and not in a build output directory"
-          },
-          {
-            "path": "wrapper_dist/index.d.ts",
-            "class": "not-in-source",
-            "detail": "not in repository and not in a build output directory"
-          },
-          {
-            "path": "tsconfig.tsbuildinfo",
-            "class": "not-in-source",
-            "detail": "not in repository and not in a build output directory"
+            "detail": "build output of ts-binary-wrapper/src/bootstrap.ts, run by an install script (only --rebuild can verify it)"
           }
         ]
       },
@@ -526,91 +456,7 @@
         "conclusion": "bytes-confirmed-needs-review",
         "files": [
           {
-            "path": ".snyk",
-            "class": "modified",
-            "reproduced": true,
-            "detail": "git blob 6064e0b503bb != tarball e2e8aa94c3d1"
-          },
-          {
-            "path": "bin/snyk",
-            "class": "modified",
-            "reproduced": true,
-            "detail": "git blob 6aa0ecc52123 != tarball 341cedb5aceb"
-          },
-          {
             "path": "wrapper_dist/bootstrap.js",
-            "class": "not-in-source",
-            "reproduced": true,
-            "detail": "no such path and no identical blob anywhere in the commit"
-          },
-          {
-            "path": "wrapper_dist/common.js",
-            "class": "not-in-source",
-            "reproduced": true,
-            "detail": "no such path and no identical blob anywhere in the commit"
-          },
-          {
-            "path": "wrapper_dist/index.js",
-            "class": "not-in-source",
-            "reproduced": true,
-            "detail": "no such path and no identical blob anywhere in the commit"
-          },
-          {
-            "path": "jest.config.js",
-            "class": "modified",
-            "reproduced": true,
-            "detail": "git blob fd2d00dabf1e != tarball 5a0afbbebe63"
-          },
-          {
-            "path": "package.json",
-            "class": "manifest-diff",
-            "reproduced": true,
-            "detail": "differs in dependencies, engines, files, jest-junit, pkg, scripts"
-          },
-          {
-            "path": "tsconfig.json",
-            "class": "modified",
-            "reproduced": true,
-            "detail": "git blob 24897fffad7a != tarball 5af36777f430"
-          },
-          {
-            "path": "wrapper_dist/bootstrap.js.map",
-            "class": "not-in-source",
-            "reproduced": true,
-            "detail": "no such path and no identical blob anywhere in the commit"
-          },
-          {
-            "path": "wrapper_dist/common.js.map",
-            "class": "not-in-source",
-            "reproduced": true,
-            "detail": "no such path and no identical blob anywhere in the commit"
-          },
-          {
-            "path": "wrapper_dist/index.js.map",
-            "class": "not-in-source",
-            "reproduced": true,
-            "detail": "no such path and no identical blob anywhere in the commit"
-          },
-          {
-            "path": "wrapper_dist/bootstrap.d.ts",
-            "class": "not-in-source",
-            "reproduced": true,
-            "detail": "no such path and no identical blob anywhere in the commit"
-          },
-          {
-            "path": "wrapper_dist/common.d.ts",
-            "class": "not-in-source",
-            "reproduced": true,
-            "detail": "no such path and no identical blob anywhere in the commit"
-          },
-          {
-            "path": "wrapper_dist/index.d.ts",
-            "class": "not-in-source",
-            "reproduced": true,
-            "detail": "no such path and no identical blob anywhere in the commit"
-          },
-          {
-            "path": "tsconfig.tsbuildinfo",
             "class": "not-in-source",
             "reproduced": true,
             "detail": "no such path and no identical blob anywhere in the commit"
@@ -629,7 +475,7 @@
         "io.github.team-telnyx/telnyx"
       ],
       "resolvedVersion": "6.29.3",
-      "verdict": "MISMATCH",
+      "verdict": "SOURCE-MATCH",
       "attested": true,
       "commit": "7c101bdb0e75513f640e8bf55199e056b55e7276",
       "commitBasis": "attestation",
@@ -637,58 +483,21 @@
       "directory": null,
       "files": {
         "total": 4746,
-        "verified": 535,
-        "buildOutput": 4208,
-        "flagged": 3
+        "verified": 536,
+        "buildOutput": 4210,
+        "flagged": 0
       },
       "reasons": [
-        "3 of 4746 tarball files do not correspond to commit 7c101bdb0e (not-in-source, manifest-diff); needs review"
+        "536 of 4746 files are byte-identical to https://github.com/team-telnyx/telnyx-node at 7c101bdb0e (attestation); 4210 are build output or bundled dependencies that only --rebuild can verify"
       ],
-      "mismatch": {
-        "kind": "files-not-in-source",
-        "review": "needs-review",
-        "files": [
-          {
-            "path": "internal/tslib.js",
-            "class": "not-in-source",
-            "detail": "not in repository and not in a build output directory"
-          },
-          {
-            "path": "package.json",
-            "class": "manifest-diff",
-            "detail": "differs in: exports, main, types (explained: 2 script(s) removed; packageManager removed (developer tooling field); pnpm removed (developer tooling field))"
-          },
-          {
-            "path": "internal/tslib.mjs",
-            "class": "not-in-source",
-            "detail": "not in repository and not in a build output directory"
-          }
-        ]
+      "rebuild": {
+        "verdict": "SOURCE-MATCH",
+        "status": "unsupported",
+        "detail": "pnpm-lock.yaml: pnpm repositories are not supported in v0.1",
+        "differingFiles": null,
+        "durationMs": 658
       },
-      "secondVerification": {
-        "conclusion": "bytes-confirmed-needs-review",
-        "files": [
-          {
-            "path": "internal/tslib.js",
-            "class": "not-in-source",
-            "reproduced": true,
-            "detail": "no such path and no identical blob anywhere in the commit"
-          },
-          {
-            "path": "package.json",
-            "class": "manifest-diff",
-            "reproduced": true,
-            "detail": "differs in exports, main, types"
-          },
-          {
-            "path": "internal/tslib.mjs",
-            "class": "not-in-source",
-            "reproduced": true,
-            "detail": "no such path and no identical blob anywhere in the commit"
-          }
-        ]
-      },
-      "verdictAfterRebuild": "MISMATCH",
+      "verdictAfterRebuild": "SOURCE-MATCH",
       "reproduce": "npx github:KemalG-u/mcp-sourcecheck check telnyx@6.29.3 --json"
     },
     {
@@ -766,7 +575,7 @@
           {
             "path": "skills/reverse-engineer-anything/SKILL.md",
             "class": "not-in-source",
-            "detail": "not in repository and not in a build output directory"
+            "detail": "in a generated directory, but not a compiler artefact and not in the repository"
           }
         ]
       },
@@ -1797,7 +1606,7 @@
           "dist/rewrite-fallback-YXATZ6LW.js (missing in rebuild)",
           "dist/seal-UBKB6FVK.js (missing in rebuild)"
         ],
-        "durationMs": 43893
+        "durationMs": 38075
       },
       "verdictAfterRebuild": "SOURCE-MATCH",
       "reproduce": "npx github:KemalG-u/mcp-sourcecheck check kordoc@4.25.33 --json"
@@ -1883,7 +1692,7 @@
           "dist/generated/client-beta.js (missing in rebuild)",
           "dist/generated/client.js (missing in rebuild)"
         ],
-        "durationMs": 38240
+        "durationMs": 36233
       },
       "verdictAfterRebuild": "SOURCE-MATCH",
       "reproduce": "npx github:KemalG-u/mcp-sourcecheck check @softeria/ms-365-mcp-server@0.193.3 --json"
@@ -1908,11 +1717,12 @@
         "total": 4,
         "verified": 3,
         "buildOutput": 0,
-        "flagged": 1
+        "flagged": 0
       },
       "reasons": [
         "1 of 4 tarball files do not correspond to commit 3c62d69383 (not-in-source); needs review",
-        "the 1 flagged file(s) did not reproduce when compared with a git fetch of the commit (archive artefact such as export-ignore); first finding dismissed"
+        "the 1 flagged file(s) did not reproduce when compared with a git fetch of the commit (archive artefact such as export-ignore); first finding dismissed",
+        "3 of 4 files are byte-identical to https://github.com/nrwl/nx-console/apps/nx-mcp at 3c62d69383 (attestation)"
       ],
       "dismissedAfterSecondVerification": [
         {
@@ -1932,11 +1742,11 @@
         ]
       },
       "rebuild": {
-        "verdict": "MISMATCH",
-        "status": "not-run (verdict MISMATCH on re-check)",
-        "detail": null,
+        "verdict": "SOURCE-MATCH",
+        "status": "unsupported",
+        "detail": "yarn.lock: yarn repositories are not supported in v0.1",
         "differingFiles": null,
-        "durationMs": null
+        "durationMs": 2582
       },
       "verdictAfterRebuild": "SOURCE-MATCH",
       "reproduce": "npx github:KemalG-u/mcp-sourcecheck check nx-mcp@0.6.12 --json"
@@ -2380,13 +2190,6 @@
       "reasons": [
         "15 of 16 files are byte-identical to https://github.com/YawLabs/ctxlint at 59bca943ec (gitHead); 1 are build output or bundled dependencies that only --rebuild can verify"
       ],
-      "rebuild": {
-        "verdict": "SOURCE-MATCH",
-        "status": "unsupported",
-        "detail": "pnpm-lock.yaml: pnpm repositories are not supported in v0.1",
-        "differingFiles": null,
-        "durationMs": 561
-      },
       "verdictAfterRebuild": "SOURCE-MATCH",
       "reproduce": "npx github:KemalG-u/mcp-sourcecheck check @yawlabs/ctxlint@0.29.0 --json"
     },
@@ -2426,7 +2229,7 @@
         "io.github.nubo-db/dynoxide"
       ],
       "resolvedVersion": "1.8.1",
-      "verdict": "MISMATCH",
+      "verdict": "SOURCE-MATCH",
       "attested": true,
       "commit": "abf90a76d9f193a509b46c70966920590a265f9c",
       "commitBasis": "attestation",
@@ -2434,36 +2237,14 @@
       "directory": "npm/dynoxide",
       "files": {
         "total": 11,
-        "verified": 10,
+        "verified": 11,
         "buildOutput": 0,
-        "flagged": 1
+        "flagged": 0
       },
       "reasons": [
-        "1 of 11 tarball files do not correspond to commit abf90a76d9 (manifest-diff); needs review"
+        "11 of 11 files are byte-identical to https://github.com/nubo-db/dynoxide/npm/dynoxide at abf90a76d9 (attestation)"
       ],
-      "mismatch": {
-        "kind": "manifest-diff",
-        "review": "needs-review",
-        "files": [
-          {
-            "path": "package.json",
-            "class": "manifest-diff",
-            "detail": "differs in: optionalDependencies (explained: version stamped at release (commit 0.0.0-development, published 1.8.1))"
-          }
-        ]
-      },
-      "secondVerification": {
-        "conclusion": "bytes-confirmed-needs-review",
-        "files": [
-          {
-            "path": "package.json",
-            "class": "manifest-diff",
-            "reproduced": true,
-            "detail": "differs in optionalDependencies"
-          }
-        ]
-      },
-      "verdictAfterRebuild": "MISMATCH",
+      "verdictAfterRebuild": "SOURCE-MATCH",
       "reproduce": "npx github:KemalG-u/mcp-sourcecheck check dynoxide@1.8.1 --json"
     },
     {
@@ -2583,7 +2364,7 @@
         "dev.emailmd/emailmd"
       ],
       "resolvedVersion": "0.13.3",
-      "verdict": "MISMATCH",
+      "verdict": "SOURCE-MATCH",
       "attested": true,
       "commit": "3adb4e0f9b1f6619b15d1bb7e4366d4196fc3aa8",
       "commitBasis": "attestation",
@@ -2591,36 +2372,14 @@
       "directory": "packages/emailmd",
       "files": {
         "total": 15,
-        "verified": 2,
+        "verified": 3,
         "buildOutput": 12,
-        "flagged": 1
+        "flagged": 0
       },
       "reasons": [
-        "1 of 15 tarball files do not correspond to commit 3adb4e0f9b (modified); needs review"
+        "3 of 15 files are byte-identical to https://github.com/anypost/emailmd/packages/emailmd at 3adb4e0f9b (attestation); 12 are build output or bundled dependencies that only --rebuild can verify"
       ],
-      "mismatch": {
-        "kind": "modified-files",
-        "review": "needs-review",
-        "files": [
-          {
-            "path": "README.md",
-            "class": "modified",
-            "detail": "bytes differ from packages/emailmd/README.md (tarball 3745 B, source 2954 B)"
-          }
-        ]
-      },
-      "secondVerification": {
-        "conclusion": "bytes-confirmed-needs-review",
-        "files": [
-          {
-            "path": "README.md",
-            "class": "modified",
-            "reproduced": true,
-            "detail": "git blob eb87e005d259 != tarball 16311a3707c6"
-          }
-        ]
-      },
-      "verdictAfterRebuild": "MISMATCH",
+      "verdictAfterRebuild": "SOURCE-MATCH",
       "reproduce": "npx github:KemalG-u/mcp-sourcecheck check emailmd@0.13.3 --json"
     },
     {
@@ -2692,11 +2451,12 @@
         "total": 1197,
         "verified": 269,
         "buildOutput": 888,
-        "flagged": 40
+        "flagged": 0
       },
       "reasons": [
         "40 of 1197 tarball files do not correspond to commit 7bdf1ae3fe (not-in-source); needs review",
-        "the 40 flagged file(s) did not reproduce when compared with a git fetch of the commit (archive artefact such as export-ignore); first finding dismissed"
+        "the 40 flagged file(s) did not reproduce when compared with a git fetch of the commit (archive artefact such as export-ignore); first finding dismissed",
+        "269 of 1197 files are byte-identical to https://github.com/cyanheads/mcp-ts-core at 7bdf1ae3fe (tag v0.13.24); 888 are build output or bundled dependencies that only --rebuild can verify"
       ],
       "dismissedAfterSecondVerification": [
         {
@@ -2867,241 +2627,241 @@
             "path": "AGENTS.md",
             "class": "not-in-source",
             "reproduced": false,
-            "detail": "git blob is byte-identical to the tarball file"
+            "detail": "identical to CLAUDE.md in git"
           },
           {
             "path": "CLAUDE.md",
             "class": "not-in-source",
             "reproduced": false,
-            "detail": "git blob is byte-identical to the tarball file"
+            "detail": "identical to CLAUDE.md in git"
           },
           {
             "path": "biome.json",
             "class": "not-in-source",
             "reproduced": false,
-            "detail": "git blob is byte-identical to the tarball file"
+            "detail": "identical to biome.json in git"
           },
           {
             "path": "scripts/build-changelog.ts",
             "class": "not-in-source",
             "reproduced": false,
-            "detail": "git blob is byte-identical to the tarball file"
+            "detail": "identical to scripts/build-changelog.ts in git"
           },
           {
             "path": "scripts/build.ts",
             "class": "not-in-source",
             "reproduced": false,
-            "detail": "git blob is byte-identical to the tarball file"
+            "detail": "identical to scripts/build.ts in git"
           },
           {
             "path": "scripts/check-dependency-specifiers.ts",
             "class": "not-in-source",
             "reproduced": false,
-            "detail": "git blob is byte-identical to the tarball file"
+            "detail": "identical to scripts/check-dependency-specifiers.ts in git"
           },
           {
             "path": "scripts/check-docs-sync.ts",
             "class": "not-in-source",
             "reproduced": false,
-            "detail": "git blob is byte-identical to the tarball file"
+            "detail": "identical to scripts/check-docs-sync.ts in git"
           },
           {
             "path": "scripts/check-framework-antipatterns.ts",
             "class": "not-in-source",
             "reproduced": false,
-            "detail": "git blob is byte-identical to the tarball file"
+            "detail": "identical to scripts/check-framework-antipatterns.ts in git"
           },
           {
             "path": "scripts/check-skill-versions.ts",
             "class": "not-in-source",
             "reproduced": false,
-            "detail": "git blob is byte-identical to the tarball file"
+            "detail": "identical to scripts/check-skill-versions.ts in git"
           },
           {
             "path": "scripts/check-skills-sync.ts",
             "class": "not-in-source",
             "reproduced": false,
-            "detail": "git blob is byte-identical to the tarball file"
+            "detail": "identical to scripts/check-skills-sync.ts in git"
           },
           {
             "path": "scripts/clean-mcpb.ts",
             "class": "not-in-source",
             "reproduced": false,
-            "detail": "git blob is byte-identical to the tarball file"
+            "detail": "identical to scripts/clean-mcpb.ts in git"
           },
           {
             "path": "scripts/clean.ts",
             "class": "not-in-source",
             "reproduced": false,
-            "detail": "git blob is byte-identical to the tarball file"
+            "detail": "identical to scripts/clean.ts in git"
           },
           {
             "path": "scripts/devcheck.ts",
             "class": "not-in-source",
             "reproduced": false,
-            "detail": "git blob is byte-identical to the tarball file"
+            "detail": "identical to scripts/devcheck.ts in git"
           },
           {
             "path": "scripts/install-otel.ts",
             "class": "not-in-source",
             "reproduced": false,
-            "detail": "git blob is byte-identical to the tarball file"
+            "detail": "identical to scripts/install-otel.ts in git"
           },
           {
             "path": "scripts/lint-mcp.ts",
             "class": "not-in-source",
             "reproduced": false,
-            "detail": "git blob is byte-identical to the tarball file"
+            "detail": "identical to scripts/lint-mcp.ts in git"
           },
           {
             "path": "scripts/lint-packaging.ts",
             "class": "not-in-source",
             "reproduced": false,
-            "detail": "git blob is byte-identical to the tarball file"
+            "detail": "identical to scripts/lint-packaging.ts in git"
           },
           {
             "path": "scripts/list-skills.ts",
             "class": "not-in-source",
             "reproduced": false,
-            "detail": "git blob is byte-identical to the tarball file"
+            "detail": "identical to scripts/list-skills.ts in git"
           },
           {
             "path": "scripts/prune-musl-packages.ts",
             "class": "not-in-source",
             "reproduced": false,
-            "detail": "git blob is byte-identical to the tarball file"
+            "detail": "identical to scripts/prune-musl-packages.ts in git"
           },
           {
             "path": "scripts/release-github.ts",
             "class": "not-in-source",
             "reproduced": false,
-            "detail": "git blob is byte-identical to the tarball file"
+            "detail": "identical to scripts/release-github.ts in git"
           },
           {
             "path": "scripts/tree.ts",
             "class": "not-in-source",
             "reproduced": false,
-            "detail": "git blob is byte-identical to the tarball file"
+            "detail": "identical to scripts/tree.ts in git"
           },
           {
             "path": "templates/.env.example",
             "class": "not-in-source",
             "reproduced": false,
-            "detail": "git blob is byte-identical to the tarball file"
+            "detail": "identical to templates/.env.example in git"
           },
           {
             "path": "templates/.github/CODE_OF_CONDUCT.md",
             "class": "not-in-source",
             "reproduced": false,
-            "detail": "git blob is byte-identical to the tarball file"
+            "detail": "identical to templates/.github/CODE_OF_CONDUCT.md in git"
           },
           {
             "path": "templates/.github/CONTRIBUTING.md",
             "class": "not-in-source",
             "reproduced": false,
-            "detail": "git blob is byte-identical to the tarball file"
+            "detail": "identical to templates/.github/CONTRIBUTING.md in git"
           },
           {
             "path": "templates/.github/ISSUE_TEMPLATE/bug_report.yml",
             "class": "not-in-source",
             "reproduced": false,
-            "detail": "git blob is byte-identical to the tarball file"
+            "detail": "identical to templates/.github/ISSUE_TEMPLATE/bug_report.yml in git"
           },
           {
             "path": "templates/.github/ISSUE_TEMPLATE/config.yml",
             "class": "not-in-source",
             "reproduced": false,
-            "detail": "git blob is byte-identical to the tarball file"
+            "detail": "identical to templates/.github/ISSUE_TEMPLATE/config.yml in git"
           },
           {
             "path": "templates/.github/ISSUE_TEMPLATE/feature_request.yml",
             "class": "not-in-source",
             "reproduced": false,
-            "detail": "git blob is byte-identical to the tarball file"
+            "detail": "identical to templates/.github/ISSUE_TEMPLATE/feature_request.yml in git"
           },
           {
             "path": "templates/.github/SECURITY.md",
             "class": "not-in-source",
             "reproduced": false,
-            "detail": "git blob is byte-identical to the tarball file"
+            "detail": "identical to templates/.github/SECURITY.md in git"
           },
           {
             "path": "templates/.github/workflows/codeql.yml",
             "class": "not-in-source",
             "reproduced": false,
-            "detail": "git blob is byte-identical to the tarball file"
+            "detail": "identical to templates/.github/workflows/codeql.yml in git"
           },
           {
             "path": "templates/.vscode/extensions.json",
             "class": "not-in-source",
             "reproduced": false,
-            "detail": "git blob is byte-identical to the tarball file"
+            "detail": "identical to templates/.vscode/extensions.json in git"
           },
           {
             "path": "templates/.vscode/settings.json",
             "class": "not-in-source",
             "reproduced": false,
-            "detail": "git blob is byte-identical to the tarball file"
+            "detail": "identical to templates/.vscode/settings.json in git"
           },
           {
             "path": "templates/AGENTS.md",
             "class": "not-in-source",
             "reproduced": false,
-            "detail": "git blob is byte-identical to the tarball file"
+            "detail": "identical to templates/CLAUDE.md in git"
           },
           {
             "path": "templates/CLAUDE.md",
             "class": "not-in-source",
             "reproduced": false,
-            "detail": "git blob is byte-identical to the tarball file"
+            "detail": "identical to templates/CLAUDE.md in git"
           },
           {
             "path": "templates/Dockerfile",
             "class": "not-in-source",
             "reproduced": false,
-            "detail": "git blob is byte-identical to the tarball file"
+            "detail": "identical to templates/Dockerfile in git"
           },
           {
             "path": "templates/tests/fuzz/echo-tool.fuzz.test.ts",
             "class": "not-in-source",
             "reproduced": false,
-            "detail": "git blob is byte-identical to the tarball file"
+            "detail": "identical to templates/tests/fuzz/echo-tool.fuzz.test.ts in git"
           },
           {
             "path": "templates/tests/integration/echo-contract.int.test.ts",
             "class": "not-in-source",
             "reproduced": false,
-            "detail": "git blob is byte-identical to the tarball file"
+            "detail": "identical to templates/tests/integration/echo-contract.int.test.ts in git"
           },
           {
             "path": "templates/tests/prompts/echo.prompt.test.ts",
             "class": "not-in-source",
             "reproduced": false,
-            "detail": "git blob is byte-identical to the tarball file"
+            "detail": "identical to templates/tests/prompts/echo.prompt.test.ts in git"
           },
           {
             "path": "templates/tests/resources/echo.resource.test.ts",
             "class": "not-in-source",
             "reproduced": false,
-            "detail": "git blob is byte-identical to the tarball file"
+            "detail": "identical to templates/tests/resources/echo.resource.test.ts in git"
           },
           {
             "path": "templates/tests/smoke/definitions.smoke.test.ts",
             "class": "not-in-source",
             "reproduced": false,
-            "detail": "git blob is byte-identical to the tarball file"
+            "detail": "identical to templates/tests/smoke/definitions.smoke.test.ts in git"
           },
           {
             "path": "templates/tests/tools/echo.tool.test.ts",
             "class": "not-in-source",
             "reproduced": false,
-            "detail": "git blob is byte-identical to the tarball file"
+            "detail": "identical to templates/tests/tools/echo.tool.test.ts in git"
           },
           {
             "path": "templates/vitest.config.ts",
             "class": "not-in-source",
             "reproduced": false,
-            "detail": "git blob is byte-identical to the tarball file"
+            "detail": "identical to templates/vitest.config.ts in git"
           }
         ]
       },
@@ -3582,225 +3342,175 @@
       "files": {
         "total": 45,
         "verified": 3,
-        "buildOutput": 0,
-        "flagged": 42
+        "buildOutput": 10,
+        "flagged": 32
       },
       "reasons": [
-        "42 of 45 tarball files do not correspond to commit 51eae8b01b (not-in-source); needs review"
+        "32 of 45 tarball files do not correspond to commit 51eae8b01b (not-in-source); needs review"
       ],
       "mismatch": {
         "kind": "files-not-in-source",
         "review": "needs-review",
         "files": [
           {
-            "path": "server/api.js",
-            "class": "not-in-source",
-            "detail": "not in repository and not in a build output directory"
-          },
-          {
-            "path": "server/http.js",
-            "class": "not-in-source",
-            "detail": "not in repository and not in a build output directory"
-          },
-          {
-            "path": "server/index.js",
-            "class": "not-in-source",
-            "detail": "not in repository and not in a build output directory"
-          },
-          {
-            "path": "server/skills.js",
-            "class": "not-in-source",
-            "detail": "not in repository and not in a build output directory"
-          },
-          {
-            "path": "server/tools.js",
-            "class": "not-in-source",
-            "detail": "not in repository and not in a build output directory"
-          },
-          {
             "path": "server/skills/analytics/references/analytics-explore.md",
             "class": "not-in-source",
-            "detail": "not in repository and not in a build output directory"
+            "detail": "in a generated directory, but not a compiler artefact and not in the repository"
           },
           {
             "path": "server/skills/analytics/references/dashboard-create.md",
             "class": "not-in-source",
-            "detail": "not in repository and not in a build output directory"
+            "detail": "in a generated directory, but not a compiler artefact and not in the repository"
           },
           {
             "path": "server/skills/analytics/references/dashboard-edit.md",
             "class": "not-in-source",
-            "detail": "not in repository and not in a build output directory"
+            "detail": "in a generated directory, but not a compiler artefact and not in the repository"
           },
           {
             "path": "server/skills/experiments/references/experiment-analyze.md",
             "class": "not-in-source",
-            "detail": "not in repository and not in a build output directory"
+            "detail": "in a generated directory, but not a compiler artefact and not in the repository"
           },
           {
             "path": "server/skills/experiments/references/experiment-brainstorm.md",
             "class": "not-in-source",
-            "detail": "not in repository and not in a build output directory"
+            "detail": "in a generated directory, but not a compiler artefact and not in the repository"
           },
           {
             "path": "server/skills/experiments/references/experiment-design.md",
             "class": "not-in-source",
-            "detail": "not in repository and not in a build output directory"
+            "detail": "in a generated directory, but not a compiler artefact and not in the repository"
           },
           {
             "path": "server/skills/experiments/references/experiment-launch.md",
             "class": "not-in-source",
-            "detail": "not in repository and not in a build output directory"
+            "detail": "in a generated directory, but not a compiler artefact and not in the repository"
           },
           {
             "path": "server/skills/experiments/references/experiment-stop.md",
             "class": "not-in-source",
-            "detail": "not in repository and not in a build output directory"
+            "detail": "in a generated directory, but not a compiler artefact and not in the repository"
           },
           {
             "path": "server/skills/feature-flags/references/flag-cleanup.md",
             "class": "not-in-source",
-            "detail": "not in repository and not in a build output directory"
+            "detail": "in a generated directory, but not a compiler artefact and not in the repository"
           },
           {
             "path": "server/skills/feature-flags/references/flag-create.md",
             "class": "not-in-source",
-            "detail": "not in repository and not in a build output directory"
+            "detail": "in a generated directory, but not a compiler artefact and not in the repository"
           },
           {
             "path": "server/skills/feature-flags/references/flag-default-value.md",
             "class": "not-in-source",
-            "detail": "not in repository and not in a build output directory"
+            "detail": "in a generated directory, but not a compiler artefact and not in the repository"
           },
           {
             "path": "server/skills/feature-flags/references/flag-experiment.md",
             "class": "not-in-source",
-            "detail": "not in repository and not in a build output directory"
+            "detail": "in a generated directory, but not a compiler artefact and not in the repository"
           },
           {
             "path": "server/skills/feature-flags/references/flag-graph.md",
             "class": "not-in-source",
-            "detail": "not in repository and not in a build output directory"
+            "detail": "in a generated directory, but not a compiler artefact and not in the repository"
           },
           {
             "path": "server/skills/feature-flags/references/flag-metadata.md",
             "class": "not-in-source",
-            "detail": "not in repository and not in a build output directory"
+            "detail": "in a generated directory, but not a compiler artefact and not in the repository"
           },
           {
             "path": "server/skills/feature-flags/references/flag-monitoring.md",
             "class": "not-in-source",
-            "detail": "not in repository and not in a build output directory"
+            "detail": "in a generated directory, but not a compiler artefact and not in the repository"
           },
           {
             "path": "server/skills/feature-flags/references/flag-prerequisites.md",
             "class": "not-in-source",
-            "detail": "not in repository and not in a build output directory"
+            "detail": "in a generated directory, but not a compiler artefact and not in the repository"
           },
           {
             "path": "server/skills/feature-flags/references/flag-publish.md",
             "class": "not-in-source",
-            "detail": "not in repository and not in a build output directory"
+            "detail": "in a generated directory, but not a compiler artefact and not in the repository"
           },
           {
             "path": "server/skills/feature-flags/references/flag-ramp.md",
             "class": "not-in-source",
-            "detail": "not in repository and not in a build output directory"
+            "detail": "in a generated directory, but not a compiler artefact and not in the repository"
           },
           {
             "path": "server/skills/feature-flags/references/flag-review.md",
             "class": "not-in-source",
-            "detail": "not in repository and not in a build output directory"
+            "detail": "in a generated directory, but not a compiler artefact and not in the repository"
           },
           {
             "path": "server/skills/feature-flags/references/flag-revisions.md",
             "class": "not-in-source",
-            "detail": "not in repository and not in a build output directory"
+            "detail": "in a generated directory, but not a compiler artefact and not in the repository"
           },
           {
             "path": "server/skills/feature-flags/references/flag-rules.md",
             "class": "not-in-source",
-            "detail": "not in repository and not in a build output directory"
+            "detail": "in a generated directory, but not a compiler artefact and not in the repository"
           },
           {
             "path": "server/skills/feature-flags/references/flag-schedule.md",
             "class": "not-in-source",
-            "detail": "not in repository and not in a build output directory"
+            "detail": "in a generated directory, but not a compiler artefact and not in the repository"
           },
           {
             "path": "server/skills/feature-flags/references/flag-search.md",
             "class": "not-in-source",
-            "detail": "not in repository and not in a build output directory"
+            "detail": "in a generated directory, but not a compiler artefact and not in the repository"
           },
           {
             "path": "server/skills/feature-flags/references/flag-targeting.md",
             "class": "not-in-source",
-            "detail": "not in repository and not in a build output directory"
+            "detail": "in a generated directory, but not a compiler artefact and not in the repository"
           },
           {
             "path": "server/skills/feature-flags/references/flag-toggle.md",
             "class": "not-in-source",
-            "detail": "not in repository and not in a build output directory"
+            "detail": "in a generated directory, but not a compiler artefact and not in the repository"
           },
           {
             "path": "server/skills/experiments/references/learnings.md",
             "class": "not-in-source",
-            "detail": "not in repository and not in a build output directory"
+            "detail": "in a generated directory, but not a compiler artefact and not in the repository"
           },
           {
             "path": "server/skills/analytics/references/metric-create.md",
             "class": "not-in-source",
-            "detail": "not in repository and not in a build output directory"
+            "detail": "in a generated directory, but not a compiler artefact and not in the repository"
           },
           {
             "path": "server/skills/analytics/references/metric-search.md",
             "class": "not-in-source",
-            "detail": "not in repository and not in a build output directory"
+            "detail": "in a generated directory, but not a compiler artefact and not in the repository"
           },
           {
             "path": "server/skills/analytics/SKILL.md",
             "class": "not-in-source",
-            "detail": "not in repository and not in a build output directory"
+            "detail": "in a generated directory, but not a compiler artefact and not in the repository"
           },
           {
             "path": "server/skills/experiments/SKILL.md",
             "class": "not-in-source",
-            "detail": "not in repository and not in a build output directory"
+            "detail": "in a generated directory, but not a compiler artefact and not in the repository"
           },
           {
             "path": "server/skills/feature-flags/SKILL.md",
             "class": "not-in-source",
-            "detail": "not in repository and not in a build output directory"
+            "detail": "in a generated directory, but not a compiler artefact and not in the repository"
           },
           {
             "path": "server/skills/analytics/references/sql-query.md",
             "class": "not-in-source",
-            "detail": "not in repository and not in a build output directory"
-          },
-          {
-            "path": "server/api.d.ts",
-            "class": "not-in-source",
-            "detail": "not in repository and not in a build output directory"
-          },
-          {
-            "path": "server/http.d.ts",
-            "class": "not-in-source",
-            "detail": "not in repository and not in a build output directory"
-          },
-          {
-            "path": "server/index.d.ts",
-            "class": "not-in-source",
-            "detail": "not in repository and not in a build output directory"
-          },
-          {
-            "path": "server/skills.d.ts",
-            "class": "not-in-source",
-            "detail": "not in repository and not in a build output directory"
-          },
-          {
-            "path": "server/tools.d.ts",
-            "class": "not-in-source",
-            "detail": "not in repository and not in a build output directory"
+            "detail": "in a generated directory, but not a compiler artefact and not in the repository"
           }
         ]
       },
@@ -3808,36 +3518,6 @@
         "conclusion": "bytes-confirmed-needs-review",
         "files": [
           {
-            "path": "server/api.js",
-            "class": "not-in-source",
-            "reproduced": true,
-            "detail": "no such path and no identical blob anywhere in the commit"
-          },
-          {
-            "path": "server/http.js",
-            "class": "not-in-source",
-            "reproduced": true,
-            "detail": "no such path and no identical blob anywhere in the commit"
-          },
-          {
-            "path": "server/index.js",
-            "class": "not-in-source",
-            "reproduced": true,
-            "detail": "no such path and no identical blob anywhere in the commit"
-          },
-          {
-            "path": "server/skills.js",
-            "class": "not-in-source",
-            "reproduced": true,
-            "detail": "no such path and no identical blob anywhere in the commit"
-          },
-          {
-            "path": "server/tools.js",
-            "class": "not-in-source",
-            "reproduced": true,
-            "detail": "no such path and no identical blob anywhere in the commit"
-          },
-          {
             "path": "server/skills/analytics/references/analytics-explore.md",
             "class": "not-in-source",
             "reproduced": true,
@@ -4025,36 +3705,6 @@
           },
           {
             "path": "server/skills/analytics/references/sql-query.md",
-            "class": "not-in-source",
-            "reproduced": true,
-            "detail": "no such path and no identical blob anywhere in the commit"
-          },
-          {
-            "path": "server/api.d.ts",
-            "class": "not-in-source",
-            "reproduced": true,
-            "detail": "no such path and no identical blob anywhere in the commit"
-          },
-          {
-            "path": "server/http.d.ts",
-            "class": "not-in-source",
-            "reproduced": true,
-            "detail": "no such path and no identical blob anywhere in the commit"
-          },
-          {
-            "path": "server/index.d.ts",
-            "class": "not-in-source",
-            "reproduced": true,
-            "detail": "no such path and no identical blob anywhere in the commit"
-          },
-          {
-            "path": "server/skills.d.ts",
-            "class": "not-in-source",
-            "reproduced": true,
-            "detail": "no such path and no identical blob anywhere in the commit"
-          },
-          {
-            "path": "server/tools.d.ts",
             "class": "not-in-source",
             "reproduced": true,
             "detail": "no such path and no identical blob anywhere in the commit"
@@ -4127,7 +3777,7 @@
         "io.github.TencentCloudBase/cloudbase-mcp"
       ],
       "resolvedVersion": "2.37.9",
-      "verdict": "MISMATCH",
+      "verdict": "SOURCE-MATCH",
       "attested": true,
       "commit": "a80d43ddf43d13a24b63f181577af6fb9cb4e892",
       "commitBasis": "attestation",
@@ -4135,36 +3785,14 @@
       "directory": "mcp",
       "files": {
         "total": 10,
-        "verified": 3,
+        "verified": 4,
         "buildOutput": 6,
-        "flagged": 1
+        "flagged": 0
       },
       "reasons": [
-        "1 of 10 tarball files do not correspond to commit a80d43ddf4 (modified); needs review"
+        "4 of 10 files are byte-identical to https://github.com/TencentCloudBase/CloudBase-AI-Toolkit/mcp at a80d43ddf4 (attestation); 6 are build output or bundled dependencies that only --rebuild can verify"
       ],
-      "mismatch": {
-        "kind": "modified-files",
-        "review": "needs-review",
-        "files": [
-          {
-            "path": "server.json",
-            "class": "modified",
-            "detail": "bytes differ from mcp/server.json (tarball 2850 B, source 2850 B)"
-          }
-        ]
-      },
-      "secondVerification": {
-        "conclusion": "bytes-confirmed-needs-review",
-        "files": [
-          {
-            "path": "server.json",
-            "class": "modified",
-            "reproduced": true,
-            "detail": "git blob 079857270cd5 != tarball e93d4cbe4aa1"
-          }
-        ]
-      },
-      "verdictAfterRebuild": "MISMATCH",
+      "verdictAfterRebuild": "SOURCE-MATCH",
       "reproduce": "npx github:KemalG-u/mcp-sourcecheck check @cloudbase/cloudbase-mcp@2.37.9 --json"
     },
     {
@@ -4510,7 +4138,7 @@
         "com.run402/mcp"
       ],
       "resolvedVersion": "4.104.2",
-      "verdict": "MISMATCH",
+      "verdict": "SOURCE-MATCH",
       "attested": true,
       "commit": "6a0ac7e7b6b1deba60ff9b61c98e297b8ef18034",
       "commitBasis": "attestation",
@@ -4519,244 +4147,13 @@
       "files": {
         "total": 764,
         "verified": 8,
-        "buildOutput": 736,
-        "flagged": 20
+        "buildOutput": 756,
+        "flagged": 0
       },
       "reasons": [
-        "20 of 764 tarball files do not correspond to commit 6a0ac7e7b6 (not-in-source); needs review"
+        "8 of 764 files are byte-identical to https://github.com/kychee-com/run402 at 6a0ac7e7b6 (attestation); 756 are build output or bundled dependencies that only --rebuild can verify"
       ],
-      "mismatch": {
-        "kind": "files-not-in-source",
-        "review": "needs-review",
-        "files": [
-          {
-            "path": "sdk/core-dist/binding-file.js",
-            "class": "not-in-source",
-            "detail": "not in repository and not in a build output directory"
-          },
-          {
-            "path": "sdk/core-dist/config.js",
-            "class": "not-in-source",
-            "detail": "not in repository and not in a build output directory"
-          },
-          {
-            "path": "sdk/core-dist/control-plane-session.js",
-            "class": "not-in-source",
-            "detail": "not in repository and not in a build output directory"
-          },
-          {
-            "path": "sdk/core-dist/keystore.js",
-            "class": "not-in-source",
-            "detail": "not in repository and not in a build output directory"
-          },
-          {
-            "path": "sdk/core-dist/profile-state.js",
-            "class": "not-in-source",
-            "detail": "not in repository and not in a build output directory"
-          },
-          {
-            "path": "sdk/core-dist/profiles.js",
-            "class": "not-in-source",
-            "detail": "not in repository and not in a build output directory"
-          },
-          {
-            "path": "sdk/core-dist/redact.js",
-            "class": "not-in-source",
-            "detail": "not in repository and not in a build output directory"
-          },
-          {
-            "path": "sdk/core-dist/wallet-auth.js",
-            "class": "not-in-source",
-            "detail": "not in repository and not in a build output directory"
-          },
-          {
-            "path": "sdk/core-dist/wallet.js",
-            "class": "not-in-source",
-            "detail": "not in repository and not in a build output directory"
-          },
-          {
-            "path": "sdk/core-dist/write-approvals.js",
-            "class": "not-in-source",
-            "detail": "not in repository and not in a build output directory"
-          },
-          {
-            "path": "sdk/core-dist/binding-file.d.ts",
-            "class": "not-in-source",
-            "detail": "not in repository and not in a build output directory"
-          },
-          {
-            "path": "sdk/core-dist/config.d.ts",
-            "class": "not-in-source",
-            "detail": "not in repository and not in a build output directory"
-          },
-          {
-            "path": "sdk/core-dist/control-plane-session.d.ts",
-            "class": "not-in-source",
-            "detail": "not in repository and not in a build output directory"
-          },
-          {
-            "path": "sdk/core-dist/keystore.d.ts",
-            "class": "not-in-source",
-            "detail": "not in repository and not in a build output directory"
-          },
-          {
-            "path": "sdk/core-dist/profile-state.d.ts",
-            "class": "not-in-source",
-            "detail": "not in repository and not in a build output directory"
-          },
-          {
-            "path": "sdk/core-dist/profiles.d.ts",
-            "class": "not-in-source",
-            "detail": "not in repository and not in a build output directory"
-          },
-          {
-            "path": "sdk/core-dist/redact.d.ts",
-            "class": "not-in-source",
-            "detail": "not in repository and not in a build output directory"
-          },
-          {
-            "path": "sdk/core-dist/wallet-auth.d.ts",
-            "class": "not-in-source",
-            "detail": "not in repository and not in a build output directory"
-          },
-          {
-            "path": "sdk/core-dist/wallet.d.ts",
-            "class": "not-in-source",
-            "detail": "not in repository and not in a build output directory"
-          },
-          {
-            "path": "sdk/core-dist/write-approvals.d.ts",
-            "class": "not-in-source",
-            "detail": "not in repository and not in a build output directory"
-          }
-        ]
-      },
-      "secondVerification": {
-        "conclusion": "bytes-confirmed-needs-review",
-        "files": [
-          {
-            "path": "sdk/core-dist/binding-file.js",
-            "class": "not-in-source",
-            "reproduced": true,
-            "detail": "no such path and no identical blob anywhere in the commit"
-          },
-          {
-            "path": "sdk/core-dist/config.js",
-            "class": "not-in-source",
-            "reproduced": true,
-            "detail": "no such path and no identical blob anywhere in the commit"
-          },
-          {
-            "path": "sdk/core-dist/control-plane-session.js",
-            "class": "not-in-source",
-            "reproduced": true,
-            "detail": "no such path and no identical blob anywhere in the commit"
-          },
-          {
-            "path": "sdk/core-dist/keystore.js",
-            "class": "not-in-source",
-            "reproduced": true,
-            "detail": "no such path and no identical blob anywhere in the commit"
-          },
-          {
-            "path": "sdk/core-dist/profile-state.js",
-            "class": "not-in-source",
-            "reproduced": true,
-            "detail": "no such path and no identical blob anywhere in the commit"
-          },
-          {
-            "path": "sdk/core-dist/profiles.js",
-            "class": "not-in-source",
-            "reproduced": true,
-            "detail": "no such path and no identical blob anywhere in the commit"
-          },
-          {
-            "path": "sdk/core-dist/redact.js",
-            "class": "not-in-source",
-            "reproduced": true,
-            "detail": "no such path and no identical blob anywhere in the commit"
-          },
-          {
-            "path": "sdk/core-dist/wallet-auth.js",
-            "class": "not-in-source",
-            "reproduced": true,
-            "detail": "no such path and no identical blob anywhere in the commit"
-          },
-          {
-            "path": "sdk/core-dist/wallet.js",
-            "class": "not-in-source",
-            "reproduced": true,
-            "detail": "no such path and no identical blob anywhere in the commit"
-          },
-          {
-            "path": "sdk/core-dist/write-approvals.js",
-            "class": "not-in-source",
-            "reproduced": true,
-            "detail": "no such path and no identical blob anywhere in the commit"
-          },
-          {
-            "path": "sdk/core-dist/binding-file.d.ts",
-            "class": "not-in-source",
-            "reproduced": true,
-            "detail": "no such path and no identical blob anywhere in the commit"
-          },
-          {
-            "path": "sdk/core-dist/config.d.ts",
-            "class": "not-in-source",
-            "reproduced": true,
-            "detail": "no such path and no identical blob anywhere in the commit"
-          },
-          {
-            "path": "sdk/core-dist/control-plane-session.d.ts",
-            "class": "not-in-source",
-            "reproduced": true,
-            "detail": "no such path and no identical blob anywhere in the commit"
-          },
-          {
-            "path": "sdk/core-dist/keystore.d.ts",
-            "class": "not-in-source",
-            "reproduced": true,
-            "detail": "no such path and no identical blob anywhere in the commit"
-          },
-          {
-            "path": "sdk/core-dist/profile-state.d.ts",
-            "class": "not-in-source",
-            "reproduced": true,
-            "detail": "no such path and no identical blob anywhere in the commit"
-          },
-          {
-            "path": "sdk/core-dist/profiles.d.ts",
-            "class": "not-in-source",
-            "reproduced": true,
-            "detail": "no such path and no identical blob anywhere in the commit"
-          },
-          {
-            "path": "sdk/core-dist/redact.d.ts",
-            "class": "not-in-source",
-            "reproduced": true,
-            "detail": "no such path and no identical blob anywhere in the commit"
-          },
-          {
-            "path": "sdk/core-dist/wallet-auth.d.ts",
-            "class": "not-in-source",
-            "reproduced": true,
-            "detail": "no such path and no identical blob anywhere in the commit"
-          },
-          {
-            "path": "sdk/core-dist/wallet.d.ts",
-            "class": "not-in-source",
-            "reproduced": true,
-            "detail": "no such path and no identical blob anywhere in the commit"
-          },
-          {
-            "path": "sdk/core-dist/write-approvals.d.ts",
-            "class": "not-in-source",
-            "reproduced": true,
-            "detail": "no such path and no identical blob anywhere in the commit"
-          }
-        ]
-      },
-      "verdictAfterRebuild": "MISMATCH",
+      "verdictAfterRebuild": "SOURCE-MATCH",
       "reproduce": "npx github:KemalG-u/mcp-sourcecheck check run402-mcp@4.104.2 --json"
     },
     {
@@ -5000,15 +4397,15 @@
       "directory": "npm",
       "files": {
         "total": 22,
-        "verified": 1,
+        "verified": 2,
         "buildOutput": 0,
-        "flagged": 21
+        "flagged": 20
       },
       "reasons": [
-        "21 of 22 tarball files do not correspond to commit ffd8887f6c (not-in-source, manifest-diff, modified); needs review"
+        "20 of 22 tarball files do not correspond to commit ffd8887f6c (not-in-source, manifest-diff); needs review"
       ],
       "mismatch": {
-        "kind": "modified-files",
+        "kind": "files-not-in-source",
         "review": "needs-review",
         "files": [
           {
@@ -5065,11 +4462,6 @@
             "path": "package.json",
             "class": "manifest-diff",
             "detail": "differs in: shinjukuRelease, shinjukuSha256 (explained: version stamped at release (commit 0.0.0, published 0.3.281))"
-          },
-          {
-            "path": "README.md",
-            "class": "modified",
-            "detail": "bytes differ from npm/README.md (tarball 5830 B, source 5842 B)"
           },
           {
             "path": "shinjuku-seller.mjs",
@@ -5186,12 +4578,6 @@
             "class": "manifest-diff",
             "reproduced": true,
             "detail": "differs in shinjukuRelease, shinjukuSha256"
-          },
-          {
-            "path": "README.md",
-            "class": "modified",
-            "reproduced": true,
-            "detail": "git blob e78cc86381d9 != tarball f69cd6668a3d"
           },
           {
             "path": "shinjuku-seller.mjs",

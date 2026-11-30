@@ -31,14 +31,16 @@ Snapshot of 2026-11-30 (tool v0.1.0). Every number below is produced by `bench/r
 **The 100 most-downloaded npm packages** (weekly downloads, 7 days; the 100th has 8,381):
 
 ```
-99 checked | 71 attested | 63 source-match | 13 unlinked | 21 need review | rebuilt 12/30
+99 checked | 71 attested | 68 source-match | 13 unlinked | 16 to review (104 files) | rebuilt 12/30
 ```
 
+(`bench/table.txt` has the same line from the script; "to review" means verdict `MISMATCH` with `review: "needs-review"`.)
+
 - **71 of 99** have npm build provenance whose subject digest equals the tarball (the signature itself is not verified here).
-- **63 of 99** match their linked commit file for file, apart from build output. For **12** of these, every file in the tarball is byte-identical to the source; for the rest the share of verified files is in `results.json` (`files.verified` / `files.total`), because `SOURCE-MATCH` does not claim the build output.
+- **68 of 99** match their linked commit file for file, apart from build output. For **14** of these, every file in the tarball is byte-identical to the source; for the rest the share of verified files is in `results.json` (`files.verified` / `files.total`), because `SOURCE-MATCH` does not claim the build output.
 - **2** have provenance but the source could not be compared (`ATTESTED-ONLY`), **13** cannot be tied to any commit (`UNLINKED`), **1** could not be checked at all (no matching source directory).
-- **21** have files the tool cannot explain from the source (`needs-review`, 155 files in total). Each one was checked a second time with a fresh download and a `git fetch` of the commit; two findings disappeared that way (archive artefacts) and are not counted. The remaining differences reproduce byte for byte; they are things like a placeholder replaced by a key at build time, a hashed asset file name, a README written by the release job, or generated data files. Needs review means "a human should look", not "something is wrong". Named results are in `bench/results.json`, as byte-level facts with the command that reproduces them; this README names only good news.
-- **Rebuilt, 12 of 30** (the 30 highest-ranked `SOURCE-MATCH` packages): the sandboxed rebuild reproduced the published files byte for byte for 12, differs for 2 (files missing from the rebuild output), could not run for 13 (pnpm or no lockfile: unsupported), failed to build for 2 (1 not run). The ones that did: `@modelcontextprotocol/server-filesystem`, `server-everything`, `server-memory`, `server-sequential-thinking`, `@hostinger/mcp`, `@perplexity-ai/mcp-server`, `@ui5/mcp-server`, `@cap-js/mcp-server`, `@zereight/mcp-gitlab`, `@brave/brave-search-mcp-server`, `repomix`, `dembrandt`.
+- **16** have files the tool cannot explain from the source (`needs-review`, 104 files in total). Each one was checked a second time with a fresh download and a `git fetch` of the commit; two findings disappeared that way (archive artefacts) and are not counted. The remaining differences reproduce byte for byte; they are things like a placeholder replaced by a key at build time, a README written by the release job, or generated data files. Needs review means "a human should look", not "something is wrong". Named results are in `bench/results.json`, as byte-level facts with the command that reproduces them; this README names only good news. An independent review of the first run found 51 of 155 flagged files that were the tool's own mistakes (wrong directory in a monorepo, copied files, unusual output directories, packages published from `dist/`, version stamps); they are fixed, each with a regression test, and the numbers above are from the rerun ([DECISIONS.md](DECISIONS.md) D10).
+- **Rebuilt, 12 of 30** (the 30 highest-ranked `SOURCE-MATCH` packages): the sandboxed rebuild reproduced the published files byte for byte for 12, differs for 2 (files that differ or are missing in the rebuild output), could not run for 14 (pnpm, yarn or no lockfile: unsupported), failed to build for 2. The ones that did: `@modelcontextprotocol/server-filesystem`, `server-everything`, `server-memory`, `server-sequential-thinking`, `@hostinger/mcp`, `@perplexity-ai/mcp-server`, `@ui5/mcp-server`, `@cap-js/mcp-server`, `@zereight/mcp-gitlab`, `@brave/brave-search-mcp-server`, `repomix`, `dembrandt`.
 
 Limits of this table: download counts exist for 9,574 of the 19,751 npm packages (all unscoped ones, and the scoped ones the npm search endpoint or a time-boxed direct lookup returned). The other 10,177 are mostly scoped long-tail packages; a random sample of 106 of them had at most 427 downloads a week (the 100th ranked package has 8,381), so we do not expect them to change the top 100, but they were not exhaustively counted. Versions checked are the ones the registry entries declare.
 
@@ -133,7 +135,7 @@ throw away. See [DECISIONS.md](DECISIONS.md) D7.
 
 ## Related work
 
-- [snyk/agent-scan](https://github.com/snyk/agent-scan) scans MCP servers and agent skills for malicious content and tool poisoning. It does not tie a package to its source commit or pin versions.
+- `agent-scan`, a scanner from the security company Snyk ([github.com/snyk/agent-scan](https://github.com/snyk/agent-scan); it has nothing to do with any package measured above), scans MCP servers and agent skills for malicious content and tool poisoning. It does not tie a package to its source commit or pin versions.
 - [mcp-drift](https://github.com/search?q=mcp-drift&type=repositories), mcp-lock and similar small tools pin or hash MCP tool definitions to detect change after you approved a server. They do not ask whether the code you approved matches the repository.
 - `npm audit signatures` and `gh attestation verify` verify signatures and provenance. This tool starts where they stop: it compares the files.
 - [reproducible-builds style tools](https://reproducible-builds.org/) rebuild everything; `--rebuild` does the same for npm, narrowly.

@@ -1,6 +1,6 @@
 // check: P1 repository link, P2 attestation, P3 commit link, P4 byte comparison, P5 rebuild (opt-in).
-import { classifyTarball, Classification, FileFinding, VERIFIED_CLASSES } from "./classify.js";
-import { fetchRepoFiles, fetchTags, indexRepoAtCommit, matchTag, parseRepository, RepoIndex, RepoRef, RepoUnavailable, sameRepo, tagCandidates } from "./git.js";
+import { classifyTarball, Classification, FileFinding, manifestCompare, TarballFile, VERIFIED_CLASSES } from "./classify.js";
+import { fetchRepoFiles, fetchTags, lfNormalize, sha, indexRepoAtCommit, matchTag, parseRepository, RepoIndex, RepoRef, RepoUnavailable, sameRepo, tagCandidates } from "./git.js";
 import { Fetcher } from "./net.js";
 import { downloadTarball, fetchAttestations, fetchVersion, isExactVersion, parseProvenance, parseSpec, ProvenanceFacts, VersionManifest } from "./npm.js";
 import { readPackedFiles } from "./tar.js";
@@ -22,6 +22,11 @@ export interface CheckOptions {
   /** keep at most this many repo indexes in the cache (bench memory guard) */
   repoCacheMax?: number;
   rebuildTimeoutMs?: number;
+  /**
+   * Called once when P4 flags a MISMATCH (before any rebuild). It may return the result with the finding
+   * dismissed (see applyConfirmation); a dismissed result goes on to P5 like any SOURCE-MATCH.
+   */
+  secondLook?: (r: CheckResult) => Promise<CheckResult>;
 }
 
 export interface Mismatch {
@@ -78,7 +83,20 @@ export const reproduceCommand = (pkg: string, version: string) => `npx github:Ke
 
 const HEX40 = /^[0-9a-f]{40}$/;
 
-export function resolveDir(idx: RepoIndex, pkgName: string, fieldDir: string | undefined): { dir: string; source: "field" | "detected" | "root" } | null {
+export interface ResolvedDir {
+  dir: string;
+  source: "field" | "detected" | "root";
+  /** several package.json files carry the package name: they were scored against the tarball */
+  scored?: { candidates: number; identical: number; manifestDiffKeys: number };
+}
+
+/**
+ * Find the package directory in the source tree. A matching `repository.directory` wins. Otherwise every
+ * package.json that carries the package name is a candidate; with several (a monorepo root that shares the
+ * name with the real package, as snyk does) each is scored against the tarball: most byte-identical files,
+ * then fewest unexplained package.json differences, then the shortest path.
+ */
+export function resolveDir(idx: RepoIndex, pkgName: string, fieldDir: string | undefined, files?: TarballFile[]): ResolvedDir | null {
   const nameAt = (p: string): string | undefined => {
     const b = idx.manifests.get(p);
     if (!b) return undefined;
@@ -89,17 +107,34 @@ export function resolveDir(idx: RepoIndex, pkgName: string, fieldDir: string | u
     }
   };
   if (fieldDir && nameAt(`${fieldDir}/package.json`) === pkgName) return { dir: fieldDir, source: "field" };
-  if (!fieldDir && nameAt("package.json") === pkgName) return { dir: "", source: "root" };
   const hits: string[] = [];
   for (const p of idx.manifests.keys()) {
     if (p.includes("node_modules/")) continue;
     if (nameAt(p) === pkgName) hits.push(p === "package.json" ? "" : p.slice(0, -"/package.json".length));
   }
-  if (hits.length === 1) return { dir: hits[0], source: hits[0] === "" ? "root" : "detected" };
-  if (hits.length > 1) {
-    hits.sort((a, b) => a.length - b.length);
-    if (hits[0].length < hits[1].length) return { dir: hits[0], source: hits[0] === "" ? "root" : "detected" };
-  }
+  const pick = (dir: string, scored?: ResolvedDir["scored"]): ResolvedDir => ({ dir, source: dir === "" ? "root" : "detected", scored });
+  if (hits.length === 0) return null;
+  if (hits.length === 1) return pick(hits[0]);
+  const pj = files?.find((x) => x.path === "package.json");
+  const scores = hits.map((dir) => {
+    const prefix = dir ? `${dir}/` : "";
+    let identical = 0;
+    for (const f of files ?? []) {
+      if (f.path === "package.json") continue;
+      const rf = idx.files.get(prefix + f.path);
+      if (rf && (rf.sha256 === f.sha256 || (f.data && rf.sha256Lf === sha(lfNormalize(f.data))))) identical++;
+      else if (prefix && idx.byHash.get(f.sha256)?.startsWith(prefix)) identical++; // copied from inside this directory
+    }
+    const keys = pj ? manifestCompare(pj.data ?? Buffer.alloc(0), idx.manifests.get(prefix + "package.json")).keys.length : 0;
+    return { dir, identical, keys };
+  });
+  // the manifest is the package's identity: fewest unexplained package.json fields first, then file evidence, then depth
+  scores.sort((a, b) => a.keys - b.keys || b.identical - a.identical || a.dir.length - b.dir.length);
+  const [best, second] = scores;
+  if (files && files.length > 0 && (best.identical !== second.identical || best.keys !== second.keys)) return pick(best.dir, { candidates: hits.length, identical: best.identical, manifestDiffKeys: best.keys });
+  // no evidence either way: the shallowest directory, if it is unique
+  const byLen = [...hits].sort((a, b) => a.length - b.length);
+  if (byLen[0].length < byLen[1].length) return pick(byLen[0], { candidates: hits.length, identical: best.identical, manifestDiffKeys: best.keys });
   return null;
 }
 
@@ -275,7 +310,7 @@ export async function check(input: string, opts: CheckOptions): Promise<CheckRes
     }
     throw e;
   }
-  const dirR = resolveDir(idx, name, repo.directory);
+  const dirR = resolveDir(idx, name, repo.directory, files);
   if (!dirR) {
     res.p4 = { status: "unavailable", reason: "no-source-directory", archiveCommit: idx.archiveCommit ?? null };
     reasons.push(`no package.json named ${name} found in ${repo.url} at ${commit.slice(0, 10)}${repo.directory ? ` (repository.directory = ${repo.directory})` : ""}`);
@@ -287,6 +322,7 @@ export async function check(input: string, opts: CheckOptions): Promise<CheckRes
   }
   res.p1.directory = dirR.dir || null;
   res.p1.directorySource = dirR.source;
+  if (dirR.scored) warnings.push(`${dirR.scored.candidates} package.json files in the repository are named ${name}; chose ${dirR.dir || "(root)"} (${dirR.scored.identical} byte-identical files, ${dirR.scored.manifestDiffKeys} unexplained package.json fields)`);
   if (idx.archiveCommit && idx.archiveCommit !== commit) warnings.push(`archive reports commit ${idx.archiveCommit} for requested ${commit}`);
 
   const repoManifest = idx.manifests.get(dirR.dir ? `${dirR.dir}/package.json` : "package.json");
@@ -339,7 +375,12 @@ export async function check(input: string, opts: CheckOptions): Promise<CheckRes
     const kind: Mismatch["kind"] = bad.some((f) => f.class === "modified") ? "modified-files" : bad.some((f) => f.class === "not-in-source") ? "files-not-in-source" : "manifest-diff";
     res.mismatch = { kind, review: "needs-review", files: bad };
     reasons.push(`${bad.length} of ${cls.total} tarball files do not correspond to commit ${commit.slice(0, 10)} (${bad.map((b) => b.class).filter((v, i, a) => a.indexOf(v) === i).join(", ")}); needs review`);
-    return res;
+    const second = opts.secondLook ? await opts.secondLook(res) : res;
+    if (second.verdict === "MISMATCH") return second;
+    // the second look dismissed the finding: carry on as a SOURCE-MATCH (and into P5)
+    reasons.push(...second.reasons.slice(reasons.length));
+    res.dismissedMismatch = second.dismissedMismatch;
+    delete res.mismatch;
   }
   res.verdict = "SOURCE-MATCH";
   reasons.push(

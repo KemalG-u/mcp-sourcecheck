@@ -73,7 +73,9 @@ export async function confirmMismatch(r: CheckResult, opts: { fetch: Fetcher; gi
       const full = dir + f.path;
       const data = pub.data ?? Buffer.alloc(0);
       const blob = gitBlobSha1(data);
-      if (paths.has(full)) {
+      if (f.path !== "package.json" && blobs.has(blob)) {
+        files.push({ path: f.path, class: f.class, reproduced: false, detail: `identical to ${blobs.get(blob)} in git` });
+      } else if (paths.has(full)) {
         const src = (await g("show", `FETCH_HEAD:${full}`)).stdout;
         if (f.path === "package.json") {
           const d = manifestDiff(data, src);

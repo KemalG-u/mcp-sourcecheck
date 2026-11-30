@@ -136,7 +136,7 @@ export async function indexRepoAtCommit(f, repo, commit) {
     const cl = Number(r.headers["content-length"]);
     if (Number.isFinite(cl) && cl > MAX_REPO_BYTES)
         throw new RepoUnavailable("too-large", `repository archive is ${cl} bytes`);
-    const idx = { commit, files: new Map(), byHash: new Map(), manifests: new Map(), fileCount: 0, skippedSymlinks: 0, archiveBytes: 0 };
+    const idx = { commit, files: new Map(), byHash: new Map(), manifests: new Map(), configs: new Map(), fileCount: 0, skippedSymlinks: 0, archiveBytes: 0 };
     let counted = 0;
     const src = (async function* () {
         for await (const c of r.body) {
@@ -173,6 +173,8 @@ export async function indexRepoAtCommit(f, repo, commit) {
             idx.byHash.set(e.sha256, rel);
         if (e.data && e.size <= 256 * 1024 && /(^|\/)package\.json$/.test(rel))
             idx.manifests.set(rel, e.data);
+        if (e.data && e.size <= 64 * 1024 && /(^|\/)tsconfig[^/]*\.json$/.test(rel) && !rel.includes("node_modules/"))
+            idx.configs.set(rel, e.data);
     }
     idx.archiveBytes = counted;
     return idx;

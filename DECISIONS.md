@@ -19,9 +19,12 @@ TypeScript. `npm test` rebuilds `dist/`; `npm run check:dist` fails if the commi
   either byte-identical to the same path in that commit (monorepo: under `repository.directory`, or the directory whose
   `package.json` has the same name), identical after CRLF->LF, an identical copy of another file in the repository
   (LICENSE copied from the root), a `package.json` that differs only in npm-normalised fields, or build output.
-  Build output (not in the repo, package has a build script, lives in `dist/`-like directory or has a source
+  Build output (not in the repo, package has a build script, lives in an output directory or has a source
   counterpart, and is not run by an install script) is NOT verified by SOURCE-MATCH; it is counted and printed. Only
-  `--rebuild` verifies it. The coverage (`verified of total`) is part of every result.
+  `--rebuild` verifies it. The coverage (`verified of total`) is part of every result. An output directory is a
+  `dist/`-like name, a tsconfig `outDir`, a directory that a package script names and the repository does not track
+  (`mkdir -p sdk/core-dist`), or the tarball root when the package was published from `dist/` (main/types/bin lost the
+  prefix). A built file that an install script runs stays flagged (`build output of src/x.ts, run by an install script`).
 - ATTESTED-ONLY: npm provenance exists and its subject digest equals the tarball's SHA-512, but the source could not be
   compared (commit missing from the repository, unsupported host, attestation without commit).
 - UNLINKED: nothing ties this version to a commit (no repository, no provenance commit, no `gitHead`, no matching tag),
@@ -63,3 +66,13 @@ tests use only fixture files.
 README shows totals and positive examples only. `bench/results.json` has the full named list, restricted to byte-level
 facts (which path differs, which commit) plus the command that reproduces the row. No row says "unexplained"; files the tool cannot find in the source are classed `not-in-source` and anything
 the tool cannot explain is `needs-review`, and each such row was re-checked a second time before it was written down.
+
+## D10. Audit round (30 Nov 2026): five false-positive classes removed
+An independent review of the first bench found that 51 of 155 flagged files were the tool's own mistakes. Fixed, each with a
+regression test in `test/audit-fixes.test.mjs`: (1) when several `package.json` carry the package name, each directory is
+scored against the tarball (identical files, then unexplained manifest fields) instead of taking the repository root;
+(2) a file whose bytes exist elsewhere in the commit is `copied` even when its own path exists with other bytes (the
+second look in `confirm.ts` does the same); (3) output directories also come from tsconfig `outDir`/`rootDir` and from
+directories a script names that the repository does not track; (4) a package published from `dist/` is recognised by
+`main`/`types` having lost the prefix; (5) a version, a dependency specifier or a `{{VERSION}}` token that equals the
+published version is a stamp. A dismissed second look now continues into `--rebuild` instead of ending the check.
