@@ -128,11 +128,14 @@ jobs:
       - uses: KemalG-u/mcp-sourcecheck@main   # use a full commit SHA you have reviewed
         with:
           lock: mcp-sourcecheck.lock           # default
-          config: .mcp.json                    # optional: every npm server in it must be pinned and in the lock
+          config: .mcp.json                    # optional: npx servers must be pinned and in the lock; github:/URL/path ones fail
           deep: "false"                        # "true": re-run the full source comparison per entry
 ```
 
-The Action runs `mcp-sourcecheck verify` from its own checked-out ref (no npm install) and fails the job on drift. A full
+The Action runs `mcp-sourcecheck verify` from its own checked-out ref (no npm install) and fails the job on drift, or when the lock file has no entries. With `config`, the job also fails when a config file is
+unreadable, has an unknown shape or lists no servers, when an npx server is not pinned or not in the lock, and when an
+npx entry cannot be pinned at all (`github:`, git or tarball URL, local path); remote, PyPI and Docker servers are only
+reported as not covered. The step exposes the CLI exit code as the `exit-code` output (1 = drift, 2 = error). A full
 example with SHA-pinned actions is in [`examples/workflow.yml`](examples/workflow.yml), with a sample config and its
 lock file next to it.
 

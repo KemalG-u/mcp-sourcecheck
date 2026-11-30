@@ -25,10 +25,10 @@ jobs:
         with:
           persist-credentials: false
 
-      # Pin the action to a full commit SHA of a release you reviewed (replace <full-commit-sha>).
-      - uses: KemalG-u/mcp-sourcecheck@<full-commit-sha> # vX.Y.Z
+      # Pin the action to a full commit SHA you reviewed (replace <full-commit-sha>).
+      - uses: KemalG-u/mcp-sourcecheck@<full-commit-sha> # pin a commit SHA you reviewed
         with:
           lock: mcp-sourcecheck.lock
-          config: .mcp.json # optional: also require every npm server in it to be pinned and in the lock
+          config: .mcp.json # optional: npx servers in it must be pinned and in the lock; github:/URL/path ones fail
           deep: "false" # "true" re-runs the full source comparison per entry
           node-version: lts/*

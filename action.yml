@@ -12,8 +12,10 @@ inputs:
     default: mcp-sourcecheck.lock
   config:
     description: >-
-      Optional MCP config file(s), one per line (for example `.mcp.json`). When set, every npm server in them must also
-      be pinned to an exact version and be listed in the lock file.
+      Optional MCP config file(s), one per line (for example `.mcp.json`). When set, each file must be readable and list
+      at least one server (else the job fails), every npx-style npm server in it must be pinned to an exact version and
+      be listed in the lock file, and npx-style entries that cannot be pinned (github:, git or tarball URLs, local
+      paths) fail the job. Remote, PyPI, Docker and other launchers are reported as not covered, not as failures.
     required: false
     default: ""
   deep:
@@ -26,6 +28,11 @@ inputs:
     description: Node.js version used to run the tool (the tool needs 20 or newer). Passed to actions/setup-node.
     required: false
     default: lts/*
+
+outputs:
+  exit-code:
+    description: Exit code of `mcp-sourcecheck verify` (0 ok, 1 drift, 2 error). Empty when verify did not run.
+    value: ${{ steps.verify.outputs.exit-code }}
 
 runs:
   using: composite
@@ -51,7 +58,15 @@ runs:
         done <<< "$CONFIG"
         node "$ACTION_PATH/action/config-coverage.mjs" "$LOCK" "${configs[@]}"
 
+    - name: Require at least one locked entry
+      shell: bash
+      env:
+        ACTION_PATH: ${{ github.action_path }}
+        LOCK: ${{ inputs.lock }}
+      run: node "$ACTION_PATH/action/require-entries.mjs" "$LOCK"
+
     - name: Verify the lock file
+      id: verify
       shell: bash
       env:
         ACTION_PATH: ${{ github.action_path }}
@@ -61,4 +76,7 @@ runs:
         args=(verify --lock "$LOCK")
         if [ "$DEEP" = "true" ]; then args+=(--deep); fi
         # exit 1 on drift, 2 on an unreadable or missing lock file: both fail the job
-        node "$ACTION_PATH/dist/cli.js" "${args[@]}"
+        code=0
+        node "$ACTION_PATH/dist/cli.js" "${args[@]}" || code=$?
+        echo "exit-code=$code" >> "$GITHUB_OUTPUT"
+        exit "$code"

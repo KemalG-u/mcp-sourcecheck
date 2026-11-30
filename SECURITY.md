@@ -36,4 +36,4 @@ Not a vulnerability in this tool:
 
 ## Supported versions
 
-Only the latest release and the `main` branch get fixes.
+Only the `main` branch (no releases yet) gets fixes.

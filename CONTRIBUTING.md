@@ -44,6 +44,11 @@ verdicts in [DECISIONS.md](DECISIONS.md) D3 and D10.
    ([bench/REPRODUCE.md](bench/REPRODUCE.md)), and a change that moves them needs a rerun and an explanation.
 5. The tool reports byte-level facts and never says "malicious". Keep new messages in that tone.
 
+## Releases
+
+Publishing to npm will go through a future release workflow that uses `id-token: write` (npm provenance, see
+`publishConfig` in `package.json`). There is no such workflow yet and nothing is published by hand.
+
 ## Pull requests
 
 - One topic per pull request, with its tests. Say in a few sentences what changed and why.

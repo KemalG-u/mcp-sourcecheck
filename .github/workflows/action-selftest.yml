@@ -68,9 +68,66 @@ jobs:
         with:
           lock: ${{ runner.temp }}/tampered.lock
 
-      - name: The action failed on drift
+      # exit code 1 is drift; 2 would be an unreadable or missing lock, which must not count as a pass
+      - name: The action failed because of drift (exit code 1)
         env:
           OUTCOME: ${{ steps.tampered.outcome }}
+          CODE: ${{ steps.tampered.outputs.exit-code }}
         run: |
-          echo "outcome of the tampered run: $OUTCOME"
-          [ "$OUTCOME" = "failure" ]
+          echo "outcome=$OUTCOME exit-code=$CODE"
+          [ "$OUTCOME" = "failure" ] && [ "$CODE" = "1" ]
+
+      - name: A missing lock is exit code 2, not drift
+        id: missing
+        uses: ./
+        continue-on-error: true
+        with:
+          lock: ${{ runner.temp }}/does-not-exist.lock
+
+      - name: The missing lock failed the job with exit code 2
+        env:
+          OUTCOME: ${{ steps.missing.outcome }}
+          CODE: ${{ steps.missing.outputs.exit-code }}
+        run: |
+          echo "outcome=$OUTCOME exit-code=$CODE"
+          [ "$OUTCOME" = "failure" ] && [ "$CODE" = "2" ]
+
+  fails-on-bad-input:
+    name: empty lock and bad config fail the job
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Write an empty lock and a config with an unpinnable server
+        run: |
+          echo '{"lockfileVersion":1,"generatedBy":"selftest","entries":[]}' > "$RUNNER_TEMP/empty.lock"
+          echo '{"mcpServers":{"g":{"command":"npx","args":["-y","github:owner/repo"]}}}' > "$RUNNER_TEMP/bad.json"
+
+      - name: Verify an empty lock (must fail)
+        id: empty
+        uses: ./
+        continue-on-error: true
+        with:
+          lock: ${{ runner.temp }}/empty.lock
+
+      - name: Verify with an unpinnable config (must fail)
+        id: badconfig
+        uses: ./
+        continue-on-error: true
+        with:
+          lock: examples/mcp-sourcecheck.lock
+          config: ${{ runner.temp }}/bad.json
+
+      - name: Both failed, and verify itself never ran
+        env:
+          EMPTY: ${{ steps.empty.outcome }}
+          BAD: ${{ steps.badconfig.outcome }}
+          EMPTY_CODE: ${{ steps.empty.outputs.exit-code }}
+          BAD_CODE: ${{ steps.badconfig.outputs.exit-code }}
+        run: |
+          echo "empty=$EMPTY bad-config=$BAD (verify exit codes: '$EMPTY_CODE' '$BAD_CODE')"
+          [ "$EMPTY" = "failure" ] && [ "$BAD" = "failure" ] && [ -z "$EMPTY_CODE" ] && [ -z "$BAD_CODE" ]
