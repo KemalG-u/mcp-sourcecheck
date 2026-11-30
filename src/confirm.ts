@@ -8,7 +8,7 @@ import os from "node:os";
 import path from "node:path";
 import { promisify } from "node:util";
 import type { CheckResult } from "./check.js";
-import { acceptCopy, manifestDiff } from "./classify.js";
+import { acceptCopy, isTestPath, manifestDiff } from "./classify.js";
 import { lfNormalize, parseRepository, sha } from "./git.js";
 import { Fetcher } from "./net.js";
 import { downloadTarball, fetchVersion } from "./npm.js";
@@ -89,7 +89,17 @@ export async function confirmMismatch(r: CheckResult, opts: { fetch: Fetcher; gi
         } else if (sha(src) === pub.sha256) files.push({ path: f.path, class: f.class, reproduced: false, detail: "git blob is byte-identical to the tarball file" });
         else if (sha(lfNormalize(src)) === sha(lfNormalize(data))) files.push({ path: f.path, class: f.class, reproduced: false, detail: "identical after CRLF->LF" });
         else files.push({ path: f.path, class: f.class, reproduced: true, detail: `git blob ${sha(src).slice(0, 12)} != tarball ${pub.sha256.slice(0, 12)}${elsewhere && data.length > 0 ? `; bytes equal ${elsewhere}` : ""}` });
-      } else files.push({ path: f.path, class: f.class, reproduced: true, detail: elsewhere && data.length > 0 ? `no such path; bytes equal ${elsewhere} in git, which verifies only documentation files` : "no such path and no identical blob anywhere in the commit" });
+      } else {
+        // acceptCopy said no; say which reason applies
+        const detail = !elsewhere
+          ? "no such path and no identical blob anywhere in the commit"
+          : data.length === 0
+            ? "empty file with no such path; an empty file is never accepted as a copy of an empty blob"
+            : isTestPath(elsewhere)
+              ? `no such path; bytes equal ${elsewhere}, a test file, and bytes from test directories do not verify a published file`
+              : `no such path; bytes equal ${elsewhere} in git but they were not accepted as a copy`;
+        files.push({ path: f.path, class: f.class, reproduced: true, detail });
+      }
     }
     const any = files.some((x) => x.reproduced);
     return { method, tarballStable: stable, files, conclusion: any ? "bytes-confirmed-needs-review" : "not-reproduced" };

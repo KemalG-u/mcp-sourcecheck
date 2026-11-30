@@ -508,18 +508,19 @@ export function classifyTarball(files: TarballFile[], dir: string, idx: RepoInde
     const nonArtefact = !!od && !outDir;
     const hint = !counterpart && od ? sourceHint(f.path, prefix, idx) : null;
     if (buildScript && !referencedByInstallScript && (outDir || counterpart || /\.tsbuildinfo$/.test(f.path))) {
-      add("build-output", f.path, counterpart ? undefined : hint ? `source counterpart by file name: ${hint}` : "no source counterpart found", !!(counterpart || hint));
-      if (!counterpart && !hint) unmapped++;
+      // a by-name hint is only a hint: it is printed, but it never makes the file "mapped" or lowers the unmapped count
+      add("build-output", f.path, counterpart ? undefined : hint ? `no source counterpart found; possible source: ${hint}` : "no source counterpart found", !!counterpart);
+      if (!counterpart) unmapped++;
       continue;
     }
     add(
       "not-in-source",
       f.path,
       (referencedByInstallScript
-        ? buildScript && (counterpart || hint)
-          ? `build output of ${counterpart ?? hint}${counterpart ? "" : " (by file name)"}, run by an install script (only --rebuild can verify it)`
+        ? buildScript && counterpart
+          ? `build output of ${counterpart}, run by an install script (only --rebuild can verify it)`
           : buildScript && outDir
-            ? "in a build output directory with no source counterpart, run by an install script"
+            ? `in a build output directory with no source counterpart${hint ? ` (possible source: ${hint})` : ""}, run by an install script`
             : "not in repository and run by an install script"
         : buildScript
           ? nonArtefact
@@ -555,7 +556,7 @@ function badExportTarget(targets: string[], files: TarballFile[], info: Map<stri
     if (t.includes("*")) {
       const re = new RegExp("^" + t.split("*").map(escRe).join(".*") + "$");
       const hits = files.filter((f) => f.path !== "package.json" && re.test(f.path)).map((f) => info.get(f.path));
-      if (hits.length === 0 || hits.some((h) => !h || !(okClass(h.cls) || (h.cls === "build-output")))) return t;
+      if (hits.length === 0 || hits.some((h) => !h || !(okClass(h.cls) || (h.cls === "build-output" && h.mapped)))) return t;
       if (!hits.some((h) => h && h.cls === "build-output")) return t;
     } else {
       const h = info.get(t);

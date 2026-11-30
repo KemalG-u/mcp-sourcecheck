@@ -150,8 +150,57 @@ test("detail texts: the {{VERSION}} token is named; a build output found only by
   const c2 = classifyTarball([file("package.json", pk2), file("sdk/core-dist/config.js", "built")], "", i2, { scripts });
   const f = c2.findings.find((x) => x.path === "sdk/core-dist/config.js");
   assert.equal(f.class, "build-output");
-  assert.match(f.detail, /source counterpart by file name: core\/src\/config\.ts/);
-  assert.equal(c2.buildOutputUnmapped, 0);
+  assert.match(f.detail, /no source counterpart found; possible source: core\/src\/config\.ts/);
+  assert.equal(c2.buildOutputUnmapped, 1); // a by-name hint never counts as a counterpart
+});
+
+test("polish 1: a wildcard exports target needs mapped build output too", () => {
+  const repo = JSON.stringify({ name: "t", version: "1.0.0", main: "dist/index.js", exports: { ".": "./dist/index.js" }, scripts: { build: "tsc" } });
+  const pub = JSON.stringify({ name: "t", version: "1.0.0", main: "./index.js", exports: { "./*": "./*.js" }, scripts: { build: "tsc" } });
+  const i = idx({ "package.json": repo, "src/index.ts": "export {}" }, { "package.json": repo });
+  const scripts = { build: "tsc" };
+  // every match has a source counterpart: accepted
+  const ok = classifyTarball([file("package.json", pub), file("index.js", "a")], "", i, { scripts });
+  assert.equal(ok.counts["manifest-normalized"], 1);
+  // one match is build output without a counterpart: the note could not be true, so the manifest stays flagged
+  const bad = classifyTarball([file("package.json", pub), file("index.js", "a"), file("tslib.js", "b")], "", i, { scripts });
+  assert.equal(bad.counts["manifest-diff"], 1);
+  assert.match(bad.findings.find((f) => f.path === "package.json").detail, /is not build output with a source counterpart/);
+});
+
+test("polish 2: a by-name hint is only printed as a possible source and never maps a file (snyk / run402 mis-matches)", () => {
+  const scripts = { build: "tsc" };
+  const pk = pj({ scripts, main: "dist/cli/index.js" });
+  // a different package's src/index.ts shares the base name with dist/cli/index.js
+  const i = idx({ "package.json": pk, "other/src/index.ts": "export {}" }, { "package.json": pk });
+  const c = classifyTarball([file("package.json", pk), file("dist/cli/index.js", "bundle")], "", i, { scripts });
+  const f = c.findings.find((x) => x.path === "dist/cli/index.js");
+  assert.equal(f.class, "build-output");
+  assert.match(f.detail, /possible source: other\/src\/index\.ts/);
+  assert.equal(c.buildOutputUnmapped, 1);
+  // a hint cannot satisfy an exports target that must be mapped
+  const repo = JSON.stringify({ name: "a", version: "1.0.0", main: "dist/x.js", exports: { ".": "./dist/x.js" }, scripts });
+  const pub = JSON.stringify({ name: "a", version: "1.0.0", main: "./x.js", exports: { ".": { default: "./x.js", types: "./x.d.ts" } }, scripts });
+  const i2 = idx({ "package.json": repo, "other/src/x.ts": "export {}" }, { "package.json": repo });
+  const c2 = classifyTarball([file("package.json", pub), file("x.js", "b"), file("x.d.ts", "d")], "", i2, { scripts });
+  assert.equal(c2.counts["manifest-diff"], 1);
+});
+
+test("polish 3: the second look names the real reason a copy was not accepted", { skip: !gitOk && "needs git" }, async () => {
+  const { d, commit } = localRepo({ "package.json": pj({}), "test/malware.js": MALWARE, "assets/.gitkeep": "", "lone.js": "unique" });
+  try {
+    const sc = scenario({ name: "demo-mcp", commit, gitHead: commit, published: { "package.json": pj({}), "a.js": MALWARE, "empty.js": "", "z.js": "nowhere" }, repoFiles: {} });
+    const fake = { verdict: "MISMATCH", package: "demo-mcp", version: "1.0.0", integrity: sc.integrity, p1: { repo: "https://github.com/acme/demo", directory: null }, p3: { commit }, mismatch: { kind: "files-not-in-source", review: "needs-review", files: ["a.js", "empty.js", "z.js"].map((p) => ({ path: p, class: "not-in-source" })) } };
+    const c = await confirmMismatch(fake, { fetch: sc.fetch, gitRemote: d });
+    const by = Object.fromEntries(c.files.map((f) => [f.path, f.detail]));
+    assert.match(by["a.js"], /bytes equal test\/malware\.js, a test file/);
+    assert.match(by["empty.js"], /empty file with no such path/);
+    assert.match(by["z.js"], /no identical blob anywhere/);
+    assert.ok(c.files.every((f) => f.reproduced));
+    assert.doesNotMatch(JSON.stringify(by), /verifies only documentation/);
+  } finally {
+    fs.rmSync(d, { recursive: true, force: true });
+  }
 });
 
 test("copies: a file absent from the package directory but equal to a non-test repository file is a verified copy; the unscoped name owns its @name/ optional dependencies", () => {
