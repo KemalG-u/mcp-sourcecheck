@@ -7,7 +7,8 @@ export function knownLocations(opts = {}) {
     const home = opts.home ?? os.homedir();
     const cwd = opts.cwd ?? process.cwd();
     const platform = opts.platform ?? process.platform;
-    const appdata = opts.appdata ?? process.env.APPDATA ?? path.join(home, "AppData", "Roaming");
+    // with an explicit --home, never fall back to the real %APPDATA% of the running user
+    const appdata = opts.appdata ?? (opts.home ? undefined : process.env.APPDATA) ?? path.join(home, "AppData", "Roaming");
     const L = [
         { client: "claude-code", file: path.join(home, ".claude.json") },
         { client: "claude-code", file: path.join(cwd, ".mcp.json") },

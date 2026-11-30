@@ -1,0 +1,1 @@
+{ "mcpServers": { "latest-tag": { "command": "npx", "args": ["-y", "demo-mcp@latest"] }, "pnpm-dlx": { "command": "pnpm", "args": ["dlx", "@scope/tool@2.0.0"] }, "local": { "command": "node", "args": ["/home/me/server.js"] } } }

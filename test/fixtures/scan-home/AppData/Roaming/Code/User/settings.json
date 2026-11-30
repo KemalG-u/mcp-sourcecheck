@@ -1,0 +1,5 @@
+{
+  // VS Code settings are JSONC
+  "editor.fontSize": 14,
+  "mcp": { "servers": { "vs-npx": { "command": "npx", "args": ["--yes", "--package=demo-mcp@1.0.0", "demo-bin"], }, } },
+}

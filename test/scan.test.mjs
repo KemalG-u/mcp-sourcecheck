@@ -56,3 +56,21 @@ test("jsonc and interpret edge cases", () => {
   assert.equal(interpret("x", { command: ["C:", "Program Files", "nodejs", "npx.cmd"].join(bs), args: ["-y", "pkg@1.2.3"] }).package, "pkg");
   assert.equal(interpret("x", { command: "npx", args: ["-y", "github:user/repo"] }).kind, "other");
 });
+
+test("--home on win32 never reads the real %APPDATA%; an explicit appdata still wins", () => {
+  const prev = process.env.APPDATA;
+  process.env.APPDATA = path.join("/real", "user", "AppData", "Roaming");
+  try {
+    const under = (L, dir) => L.filter((l) => l.file.includes(dir));
+    const withHome = knownLocations({ home: "/h", cwd: "/p", platform: "win32" });
+    assert.equal(under(withHome, "real").length, 0, "real APPDATA must not be used when --home is given");
+    assert.ok(withHome.some((l) => l.client === "claude-desktop" && l.file === path.join("/h", "AppData", "Roaming", "Claude", "claude_desktop_config.json")));
+    assert.ok(knownLocations({ home: "/h", cwd: "/p", platform: "win32", appdata: "/x/ad" }).some((l) => l.file === path.join("/x/ad", "Claude", "claude_desktop_config.json")));
+    // without --home the real APPDATA is still the default
+    const noHome = knownLocations({ cwd: "/p", platform: "win32" });
+    assert.ok(under(noHome, "real").length > 0);
+  } finally {
+    if (prev === undefined) delete process.env.APPDATA;
+    else process.env.APPDATA = prev;
+  }
+});
