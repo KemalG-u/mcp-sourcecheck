@@ -18,7 +18,7 @@ export function renderCheck(r: CheckResult, confirm?: ConfirmResult): string {
   const L: string[] = [];
   L.push(`${verdictText(r.verdict).padEnd(tty ? 22 : 14)} ${r.package}@${r.version}${r.floating ? "  (floating input)" : ""}`);
   for (const x of r.reasons) L.push(`  ${x}`);
-  L.push(`  repository : ${r.p1.repo ?? "(none)"}${r.p1.directory ? ` /${r.p1.directory}${r.p1.directorySource === "detected" ? " (detected)" : ""}` : ""}`);
+  L.push(`  repository : ${r.p1.repo ?? "(none)"}${r.p1.directory ? `/${r.p1.directory}${r.p1.directorySource === "detected" ? " (directory detected)" : ""}` : ""}`);
   L.push(`  provenance : ${r.p2.attestation === "provenance" ? `present, subject digest ${r.p2.subjectDigestMatches ? "matches" : "DOES NOT match"} the tarball; signature not verified here` : "none"}`);
   L.push(`  commit     : ${r.p3.commit ? `${r.p3.commit.slice(0, 12)} via ${r.p3.basis}${r.p3.tag ? ` (${r.p3.tag})` : ""}` : "(none)"}`);
   if (r.p4?.status === "compared" && r.p4.counts) {

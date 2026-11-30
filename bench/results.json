@@ -16,20 +16,20 @@
     "errors": 1,
     "attested": 71,
     "sourceMatch": 63,
-    "rebuiltCandidatesMatch": 0,
+    "rebuiltCandidatesMatch": 12,
     "attestedOnly": 2,
     "unlinked": 13,
     "mismatchNeedsReview": 21,
     "flaggedFiles": 155,
     "rebuild": {
       "tried": 30,
-      "identical": 11,
-      "differs": 3,
+      "identical": 12,
+      "differs": 2,
       "other": 16
     },
     "remoteServers": 47307
   },
-  "tableLine": "99 checked | 71 attested | 63 source-match | 13 unlinked | 155 flagged files in 21 packages (needs review) | rebuilt 11/30",
+  "tableLine": "99 checked | 71 attested | 63 source-match | 13 unlinked | 155 flagged files in 21 packages (needs review) | rebuilt 12/30",
   "rows": [
     {
       "rank": 1,
@@ -50,6 +50,7 @@
       "reasons": [
         "commit a8aaa0527be7dc6c43c7287cd805110bf0e339ad not found in https://github.com/firebase/firebase-tools"
       ],
+      "verdictAfterRebuild": "UNLINKED",
       "reproduce": "npx github:KemalG-u/mcp-sourcecheck check firebase-tools@14.27.0 --json"
     },
     {
@@ -83,6 +84,7 @@
         "differingFiles": null,
         "durationMs": 1576
       },
+      "verdictAfterRebuild": "SOURCE-MATCH",
       "reproduce": "npx github:KemalG-u/mcp-sourcecheck check @storybook/addon-mcp@0.6.0 --json"
     },
     {
@@ -116,6 +118,7 @@
         "differingFiles": null,
         "durationMs": 73136
       },
+      "verdictAfterRebuild": "SOURCE-MATCH",
       "reproduce": "npx github:KemalG-u/mcp-sourcecheck check chrome-devtools-mcp@1.13.0 --json"
     },
     {
@@ -149,6 +152,7 @@
         "differingFiles": null,
         "durationMs": 11212
       },
+      "verdictAfterRebuild": "SOURCE-MATCH",
       "reproduce": "npx github:KemalG-u/mcp-sourcecheck check fallow@3.51.0 --json"
     },
     {
@@ -198,6 +202,7 @@
           }
         ]
       },
+      "verdictAfterRebuild": "MISMATCH",
       "reproduce": "npx github:KemalG-u/mcp-sourcecheck check e2e@0.25.0 --json"
     },
     {
@@ -231,6 +236,7 @@
         "differingFiles": null,
         "durationMs": 5532
       },
+      "verdictAfterRebuild": "SOURCE-MATCH",
       "reproduce": "npx github:KemalG-u/mcp-sourcecheck check @upstash/context7-mcp@4.9.1 --json"
     },
     {
@@ -264,6 +270,7 @@
         "differingFiles": null,
         "durationMs": 169793
       },
+      "verdictAfterRebuild": "REBUILT",
       "reproduce": "npx github:KemalG-u/mcp-sourcecheck check @modelcontextprotocol/server-filesystem@2.4.1 --json"
     },
     {
@@ -323,6 +330,7 @@
           }
         ]
       },
+      "verdictAfterRebuild": "MISMATCH",
       "reproduce": "npx github:KemalG-u/mcp-sourcecheck check color-space@3.5.0 --json"
     },
     {
@@ -357,6 +365,7 @@
         "differingFiles": null,
         "durationMs": 5547
       },
+      "verdictAfterRebuild": "SOURCE-MATCH",
       "reproduce": "npx github:KemalG-u/mcp-sourcecheck check agent-device@0.21.44 --json"
     },
     {
@@ -405,6 +414,7 @@
           }
         ]
       },
+      "verdictAfterRebuild": "MISMATCH",
       "reproduce": "npx github:KemalG-u/mcp-sourcecheck check @wonderwhy-er/desktop-commander@0.3.4 --json"
     },
     {
@@ -607,6 +617,7 @@
           }
         ]
       },
+      "verdictAfterRebuild": "MISMATCH",
       "reproduce": "npx github:KemalG-u/mcp-sourcecheck check snyk@1.1304.2 --json"
     },
     {
@@ -677,6 +688,7 @@
           }
         ]
       },
+      "verdictAfterRebuild": "MISMATCH",
       "reproduce": "npx github:KemalG-u/mcp-sourcecheck check telnyx@6.29.3 --json"
     },
     {
@@ -710,6 +722,7 @@
         "differingFiles": null,
         "durationMs": 195281
       },
+      "verdictAfterRebuild": "REBUILT",
       "reproduce": "npx github:KemalG-u/mcp-sourcecheck check @modelcontextprotocol/server-everything@2.4.0 --json"
     },
     {
@@ -780,6 +793,7 @@
           }
         ]
       },
+      "verdictAfterRebuild": "MISMATCH",
       "reproduce": "npx github:KemalG-u/mcp-sourcecheck check rea-agents@6.10.1 --json"
     },
     {
@@ -813,6 +827,7 @@
         "differingFiles": null,
         "durationMs": 75864
       },
+      "verdictAfterRebuild": "REBUILT",
       "reproduce": "npx github:KemalG-u/mcp-sourcecheck check @hostinger/mcp@6.3.0 --json"
     },
     {
@@ -846,6 +861,7 @@
         "differingFiles": null,
         "durationMs": 3996
       },
+      "verdictAfterRebuild": "SOURCE-MATCH",
       "reproduce": "npx github:KemalG-u/mcp-sourcecheck check @supabase/mcp-server-supabase@0.21.0 --json"
     },
     {
@@ -868,6 +884,7 @@
         "no tag matches v0.51.0, 0.51.0, @sentry/mcp-server@0.51.0, mcp-server@0.51.0, ...",
         "no provenance attestation, no gitHead, no matching tag: the version cannot be tied to a commit"
       ],
+      "verdictAfterRebuild": "UNLINKED",
       "reproduce": "npx github:KemalG-u/mcp-sourcecheck check @sentry/mcp-server@0.51.0 --json"
     },
     {
@@ -901,6 +918,7 @@
         "differingFiles": null,
         "durationMs": 387897
       },
+      "verdictAfterRebuild": "REBUILT",
       "reproduce": "npx github:KemalG-u/mcp-sourcecheck check @zereight/mcp-gitlab@3.1.0 --json"
     },
     {
@@ -934,6 +952,7 @@
         "differingFiles": null,
         "durationMs": 205086
       },
+      "verdictAfterRebuild": "REBUILT",
       "reproduce": "npx github:KemalG-u/mcp-sourcecheck check @modelcontextprotocol/server-memory@2.2.2 --json"
     },
     {
@@ -967,6 +986,7 @@
         "differingFiles": null,
         "durationMs": 195657
       },
+      "verdictAfterRebuild": "REBUILT",
       "reproduce": "npx github:KemalG-u/mcp-sourcecheck check @modelcontextprotocol/server-sequential-thinking@2.2.0 --json"
     },
     {
@@ -1400,6 +1420,7 @@
           }
         ]
       },
+      "verdictAfterRebuild": "MISMATCH",
       "reproduce": "npx github:KemalG-u/mcp-sourcecheck check @swmansion/argent@0.35.0 --json"
     },
     {
@@ -1433,6 +1454,7 @@
         "differingFiles": null,
         "durationMs": 589
       },
+      "verdictAfterRebuild": "SOURCE-MATCH",
       "reproduce": "npx github:KemalG-u/mcp-sourcecheck check next-devtools-mcp@0.3.6 --json"
     },
     {
@@ -1466,6 +1488,7 @@
         "differingFiles": null,
         "durationMs": 113460
       },
+      "verdictAfterRebuild": "REBUILT",
       "reproduce": "npx github:KemalG-u/mcp-sourcecheck check repomix@1.19.0 --json"
     },
     {
@@ -1487,6 +1510,7 @@
       "reasons": [
         "no package.json named @bytebase/dbhub found in https://github.com/bytebase/dbhub at dffb55f618"
       ],
+      "verdictAfterRebuild": "ATTESTED-ONLY",
       "reproduce": "npx github:KemalG-u/mcp-sourcecheck check @bytebase/dbhub@2.1.0 --json"
     },
     {
@@ -1521,6 +1545,7 @@
         "differingFiles": null,
         "durationMs": 147155
       },
+      "verdictAfterRebuild": "REBUILT",
       "reproduce": "npx github:KemalG-u/mcp-sourcecheck check @perplexity-ai/mcp-server@1.5.0 --json"
     },
     {
@@ -1554,6 +1579,7 @@
         "differingFiles": null,
         "durationMs": 3032
       },
+      "verdictAfterRebuild": "SOURCE-MATCH",
       "reproduce": "npx github:KemalG-u/mcp-sourcecheck check mongodb-mcp-server@3.4.0 --json"
     },
     {
@@ -1576,6 +1602,7 @@
         "no tag matches v3.0.0-beta.48, 3.0.0-beta.48, @azure/mcp@3.0.0-beta.48, mcp@3.0.0-beta.48, ...",
         "no provenance attestation, no gitHead, no matching tag: the version cannot be tied to a commit"
       ],
+      "verdictAfterRebuild": "UNLINKED",
       "reproduce": "npx github:KemalG-u/mcp-sourcecheck check @azure/mcp@3.0.0-beta.48 --json"
     },
     {
@@ -1609,6 +1636,7 @@
         "differingFiles": null,
         "durationMs": 462
       },
+      "verdictAfterRebuild": "SOURCE-MATCH",
       "reproduce": "npx github:KemalG-u/mcp-sourcecheck check figma-developer-mcp@0.13.2 --json"
     },
     {
@@ -1630,6 +1658,7 @@
       "reasons": [
         "commit 14b01fd5068344f8c01fd9922f05fdc447a6296e not found in https://github.com/getcargohq/cargo"
       ],
+      "verdictAfterRebuild": "UNLINKED",
       "reproduce": "npx github:KemalG-u/mcp-sourcecheck check @cargo-ai/cli@1.0.160 --json"
     },
     {
@@ -1651,6 +1680,7 @@
       "reasons": [
         "commit 69814970a5a3d1030dccc67fe0f5b46e17f1db0c not found in https://github.com/gitkraken/gk-cli"
       ],
+      "verdictAfterRebuild": "UNLINKED",
       "reproduce": "npx github:KemalG-u/mcp-sourcecheck check @gitkraken/gk@3.1.77 --json"
     },
     {
@@ -1684,6 +1714,7 @@
         "differingFiles": null,
         "durationMs": 6078
       },
+      "verdictAfterRebuild": "SOURCE-MATCH",
       "reproduce": "npx github:KemalG-u/mcp-sourcecheck check firecrawl-mcp@3.42.0 --json"
     },
     {
@@ -1766,8 +1797,9 @@
           "dist/rewrite-fallback-YXATZ6LW.js (missing in rebuild)",
           "dist/seal-UBKB6FVK.js (missing in rebuild)"
         ],
-        "durationMs": 210363
+        "durationMs": 43893
       },
+      "verdictAfterRebuild": "SOURCE-MATCH",
       "reproduce": "npx github:KemalG-u/mcp-sourcecheck check kordoc@4.25.33 --json"
     },
     {
@@ -1816,6 +1848,7 @@
           }
         ]
       },
+      "verdictAfterRebuild": "MISMATCH",
       "reproduce": "npx github:KemalG-u/mcp-sourcecheck check @sap-ux/fiori-mcp-server@1.17.4 --json"
     },
     {
@@ -1845,14 +1878,14 @@
       "rebuild": {
         "verdict": "SOURCE-MATCH",
         "status": "differs",
-        "detail": "3 file(s) differ",
+        "detail": "2 file(s) differ",
         "differingFiles": [
           "dist/generated/client-beta.js (missing in rebuild)",
-          "dist/generated/client.js (missing in rebuild)",
-          "package.json"
+          "dist/generated/client.js (missing in rebuild)"
         ],
-        "durationMs": 133579
+        "durationMs": 38240
       },
+      "verdictAfterRebuild": "SOURCE-MATCH",
       "reproduce": "npx github:KemalG-u/mcp-sourcecheck check @softeria/ms-365-mcp-server@0.193.3 --json"
     },
     {
@@ -1905,6 +1938,7 @@
         "differingFiles": null,
         "durationMs": null
       },
+      "verdictAfterRebuild": "SOURCE-MATCH",
       "reproduce": "npx github:KemalG-u/mcp-sourcecheck check nx-mcp@0.6.12 --json"
     },
     {
@@ -1926,6 +1960,7 @@
       "reasons": [
         "no usable repository field in package.json"
       ],
+      "verdictAfterRebuild": "UNLINKED",
       "reproduce": "npx github:KemalG-u/mcp-sourcecheck check @imgly/codesign-mcp@0.8.0 --json"
     },
     {
@@ -1959,6 +1994,7 @@
         "differingFiles": null,
         "durationMs": 218970
       },
+      "verdictAfterRebuild": "REBUILT",
       "reproduce": "npx github:KemalG-u/mcp-sourcecheck check @ui5/mcp-server@0.3.3 --json"
     },
     {
@@ -2007,6 +2043,7 @@
           }
         ]
       },
+      "verdictAfterRebuild": "MISMATCH",
       "reproduce": "npx github:KemalG-u/mcp-sourcecheck check ruflo@3.80.12 --json"
     },
     {
@@ -2041,6 +2078,7 @@
         "differingFiles": null,
         "durationMs": 9591
       },
+      "verdictAfterRebuild": "SOURCE-MATCH",
       "reproduce": "npx github:KemalG-u/mcp-sourcecheck check xcodebuildmcp@2.7.0 --json"
     },
     {
@@ -2062,6 +2100,7 @@
       "reasons": [
         "no package.json named kubernetes-mcp-server found in https://github.com/containers/kubernetes-mcp-server at 26dfd9034d"
       ],
+      "verdictAfterRebuild": "ATTESTED-ONLY",
       "reproduce": "npx github:KemalG-u/mcp-sourcecheck check kubernetes-mcp-server@0.1.0 --json"
     },
     {
@@ -2095,6 +2134,7 @@
         "differingFiles": null,
         "durationMs": 376
       },
+      "verdictAfterRebuild": "SOURCE-MATCH",
       "reproduce": "npx github:KemalG-u/mcp-sourcecheck check @antv/mcp-server-chart@0.9.0-beta.1 --json"
     },
     {
@@ -2128,6 +2168,7 @@
         "differingFiles": null,
         "durationMs": 48649
       },
+      "verdictAfterRebuild": "REBUILT",
       "reproduce": "npx github:KemalG-u/mcp-sourcecheck check @cap-js/mcp-server@0.1.0 --json"
     },
     {
@@ -2176,6 +2217,7 @@
           }
         ]
       },
+      "verdictAfterRebuild": "MISMATCH",
       "reproduce": "npx github:KemalG-u/mcp-sourcecheck check @letoribo/mcp-graphql-enhanced@5.0.2 --json"
     },
     {
@@ -2209,6 +2251,7 @@
         "differingFiles": null,
         "durationMs": 2932
       },
+      "verdictAfterRebuild": "SOURCE-MATCH",
       "reproduce": "npx github:KemalG-u/mcp-sourcecheck check @drawio/mcp@1.13.1 --json"
     },
     {
@@ -2242,6 +2285,7 @@
         "differingFiles": null,
         "durationMs": 478
       },
+      "verdictAfterRebuild": "SOURCE-MATCH",
       "reproduce": "npx github:KemalG-u/mcp-sourcecheck check @serdnaley/metabase-mcp@0.5.0 --json"
     },
     {
@@ -2275,6 +2319,7 @@
         "differingFiles": null,
         "durationMs": 114790
       },
+      "verdictAfterRebuild": "REBUILT",
       "reproduce": "npx github:KemalG-u/mcp-sourcecheck check dembrandt@0.43.0 --json"
     },
     {
@@ -2302,14 +2347,13 @@
         "4 of 74 files are byte-identical to https://github.com/brave/brave-search-mcp-server at ba2c637a12 (attestation); 70 are build output or bundled dependencies that only --rebuild can verify"
       ],
       "rebuild": {
-        "verdict": "SOURCE-MATCH",
-        "status": "differs",
-        "detail": "1 file(s) differ",
-        "differingFiles": [
-          "package.json"
-        ],
-        "durationMs": 100319
+        "verdict": "REBUILT",
+        "status": "identical",
+        "detail": "package.json: version stamped at release (commit 2.1.5, published 2.2.0)",
+        "differingFiles": null,
+        "durationMs": 76082
       },
+      "verdictAfterRebuild": "REBUILT",
       "reproduce": "npx github:KemalG-u/mcp-sourcecheck check @brave/brave-search-mcp-server@2.2.0 --json"
     },
     {
@@ -2343,6 +2387,7 @@
         "differingFiles": null,
         "durationMs": 561
       },
+      "verdictAfterRebuild": "SOURCE-MATCH",
       "reproduce": "npx github:KemalG-u/mcp-sourcecheck check @yawlabs/ctxlint@0.29.0 --json"
     },
     {
@@ -2369,6 +2414,7 @@
       "reasons": [
         "15 of 444 files are byte-identical to https://github.com/browserstack/mcp-server at 0875842266 (attestation); 429 are build output or bundled dependencies that only --rebuild can verify"
       ],
+      "verdictAfterRebuild": "SOURCE-MATCH",
       "reproduce": "npx github:KemalG-u/mcp-sourcecheck check @browserstack/mcp-server@2.8.1 --json"
     },
     {
@@ -2417,6 +2463,7 @@
           }
         ]
       },
+      "verdictAfterRebuild": "MISMATCH",
       "reproduce": "npx github:KemalG-u/mcp-sourcecheck check dynoxide@1.8.1 --json"
     },
     {
@@ -2443,6 +2490,7 @@
       "reasons": [
         "14 of 60 files are byte-identical to https://github.com/hypothesi/mcp-server-tauri/packages/mcp-server at 0e57f24482 (attestation); 46 are build output or bundled dependencies that only --rebuild can verify"
       ],
+      "verdictAfterRebuild": "SOURCE-MATCH",
       "reproduce": "npx github:KemalG-u/mcp-sourcecheck check @hypothesi/tauri-mcp-server@0.13.2 --json"
     },
     {
@@ -2469,6 +2517,7 @@
       "reasons": [
         "3 of 4 files are byte-identical to https://github.com/tavily-ai/tavily-mcp at dfb5e637f1 (gitHead); 1 are build output or bundled dependencies that only --rebuild can verify"
       ],
+      "verdictAfterRebuild": "SOURCE-MATCH",
       "reproduce": "npx github:KemalG-u/mcp-sourcecheck check tavily-mcp@0.2.15 --json"
     },
     {
@@ -2495,6 +2544,7 @@
       "reasons": [
         "95 of 95 files are byte-identical to https://github.com/kajisho5/ffmpeg-skill at 1772c4495a (attestation)"
       ],
+      "verdictAfterRebuild": "SOURCE-MATCH",
       "reproduce": "npx github:KemalG-u/mcp-sourcecheck check ffmpeg-skill@4.36.0 --json"
     },
     {
@@ -2521,6 +2571,7 @@
       "reasons": [
         "5 of 121 files are byte-identical to https://github.com/withruntime/runtime/packages/cloud-sdk at 9a22b509a1 (attestation); 116 are build output or bundled dependencies that only --rebuild can verify"
       ],
+      "verdictAfterRebuild": "SOURCE-MATCH",
       "reproduce": "npx github:KemalG-u/mcp-sourcecheck check withruntime@1.1.2 --json"
     },
     {
@@ -2569,6 +2620,7 @@
           }
         ]
       },
+      "verdictAfterRebuild": "MISMATCH",
       "reproduce": "npx github:KemalG-u/mcp-sourcecheck check emailmd@0.13.3 --json"
     },
     {
@@ -2595,6 +2647,7 @@
       "reasons": [
         "21 of 21 files are byte-identical to https://github.com/brightdata/brightdata-mcp at 88325d1685 (attestation)"
       ],
+      "verdictAfterRebuild": "SOURCE-MATCH",
       "reproduce": "npx github:KemalG-u/mcp-sourcecheck check @brightdata/mcp@4.10.0 --json"
     },
     {
@@ -2616,6 +2669,7 @@
       "reasons": [
         "commit 70c82969a339a10233e6afc5556a5db6edc68685 not found in https://github.com/ruvnet/claude-code-flow"
       ],
+      "verdictAfterRebuild": "UNLINKED",
       "reproduce": "npx github:KemalG-u/mcp-sourcecheck check claude-flow@2.0.0-alpha.107 --json"
     },
     {
@@ -3051,6 +3105,7 @@
           }
         ]
       },
+      "verdictAfterRebuild": "SOURCE-MATCH",
       "reproduce": "npx github:KemalG-u/mcp-sourcecheck check @cyanheads/mcp-ts-core@0.13.24 --json"
     },
     {
@@ -3077,6 +3132,7 @@
       "reasons": [
         "6 of 279 files are byte-identical to https://github.com/SmartBear/smartbear-mcp at f23d883d55 (attestation); 273 are build output or bundled dependencies that only --rebuild can verify"
       ],
+      "verdictAfterRebuild": "SOURCE-MATCH",
       "reproduce": "npx github:KemalG-u/mcp-sourcecheck check @smartbear/mcp@0.45.0 --json"
     },
     {
@@ -3125,6 +3181,7 @@
           }
         ]
       },
+      "verdictAfterRebuild": "MISMATCH",
       "reproduce": "npx github:KemalG-u/mcp-sourcecheck check appium-mcp@2.1.1 --json"
     },
     {
@@ -3151,6 +3208,7 @@
       "reasons": [
         "4 of 4 files are byte-identical to https://github.com/SylphxAI/anymd/packages/anymd at 52992d63a2 (attestation)"
       ],
+      "verdictAfterRebuild": "SOURCE-MATCH",
       "reproduce": "npx github:KemalG-u/mcp-sourcecheck check @sylphx/anymd@8.5.19 --json"
     },
     {
@@ -3199,6 +3257,7 @@
           }
         ]
       },
+      "verdictAfterRebuild": "MISMATCH",
       "reproduce": "npx github:KemalG-u/mcp-sourcecheck check loki-mode@10.9.1 --json"
     },
     {
@@ -3225,6 +3284,7 @@
       "reasons": [
         "4 of 16 files are byte-identical to https://github.com/ai-guard-dev/eslint-plugin-ai-guard at dd6c2c352d (gitHead); 12 are build output or bundled dependencies that only --rebuild can verify"
       ],
+      "verdictAfterRebuild": "SOURCE-MATCH",
       "reproduce": "npx github:KemalG-u/mcp-sourcecheck check eslint-plugin-ai-guard@1.4.7 --json"
     },
     {
@@ -3251,6 +3311,7 @@
       "reasons": [
         "3 of 570 files are byte-identical to https://github.com/discourse/discourse-mcp at bacb67c70a (attestation); 567 are build output or bundled dependencies that only --rebuild can verify"
       ],
+      "verdictAfterRebuild": "SOURCE-MATCH",
       "reproduce": "npx github:KemalG-u/mcp-sourcecheck check @discourse/mcp@0.3.1 --json"
     },
     {
@@ -3277,6 +3338,7 @@
       "reasons": [
         "3 of 59 files are byte-identical to https://github.com/tufantunc/ssh-mcp at 94e88a48ec (attestation); 56 are build output or bundled dependencies that only --rebuild can verify"
       ],
+      "verdictAfterRebuild": "SOURCE-MATCH",
       "reproduce": "npx github:KemalG-u/mcp-sourcecheck check ssh-mcp@2.29.0 --json"
     },
     {
@@ -3325,6 +3387,7 @@
           }
         ]
       },
+      "verdictAfterRebuild": "MISMATCH",
       "reproduce": "npx github:KemalG-u/mcp-sourcecheck check fettle-mcp@2.0.0 --json"
     },
     {
@@ -3346,6 +3409,7 @@
       "reasons": [
         "no usable repository field in package.json"
       ],
+      "verdictAfterRebuild": "UNLINKED",
       "reproduce": "npx github:KemalG-u/mcp-sourcecheck check @togglhq/mcp@1.14.1 --json"
     },
     {
@@ -3367,6 +3431,7 @@
       "reasons": [
         "no usable repository field in package.json"
       ],
+      "verdictAfterRebuild": "UNLINKED",
       "reproduce": "npx github:KemalG-u/mcp-sourcecheck check screenpipe-mcp@0.22.0 --json"
     },
     {
@@ -3393,6 +3458,7 @@
       "reasons": [
         "4 of 67 files are byte-identical to https://github.com/ihor-sokoliuk/mcp-searxng at 4b3f5c48e1 (attestation); 63 are build output or bundled dependencies that only --rebuild can verify"
       ],
+      "verdictAfterRebuild": "SOURCE-MATCH",
       "reproduce": "npx github:KemalG-u/mcp-sourcecheck check mcp-searxng@2.12.0 --json"
     },
     {
@@ -3419,6 +3485,7 @@
       "reasons": [
         "373 of 530 files are byte-identical to https://github.com/IgniteUI/igniteui-theming/packages/theming at 93c97a1ef7 (attestation); 157 are build output or bundled dependencies that only --rebuild can verify"
       ],
+      "verdictAfterRebuild": "SOURCE-MATCH",
       "reproduce": "npx github:KemalG-u/mcp-sourcecheck check igniteui-theming@30.3.0 --json"
     },
     {
@@ -3440,6 +3507,7 @@
       "reasons": [
         "commit ea5e33987e6b559e70033a9b58cbb70661c8b424 not found in https://github.com/endformdev/docs"
       ],
+      "verdictAfterRebuild": "UNLINKED",
       "reproduce": "npx github:KemalG-u/mcp-sourcecheck check endform@0.85.2 --json"
     },
     {
@@ -3466,6 +3534,7 @@
       "reasons": [
         "52 of 52 files are byte-identical to https://github.com/aventurevc/aventure-mcp at 00deedffc8 (attestation)"
       ],
+      "verdictAfterRebuild": "SOURCE-MATCH",
       "reproduce": "npx github:KemalG-u/mcp-sourcecheck check @aventurevc/mcp-server@0.8.526 --json"
     },
     {
@@ -3492,6 +3561,7 @@
       "reasons": [
         "450 of 1168 files are byte-identical to https://github.com/artokun/comfyui-mcp at c64a8ec76f (attestation); 718 are build output or bundled dependencies that only --rebuild can verify"
       ],
+      "verdictAfterRebuild": "SOURCE-MATCH",
       "reproduce": "npx github:KemalG-u/mcp-sourcecheck check comfyui-mcp@0.52.206 --json"
     },
     {
@@ -3991,6 +4061,7 @@
           }
         ]
       },
+      "verdictAfterRebuild": "MISMATCH",
       "reproduce": "npx github:KemalG-u/mcp-sourcecheck check @growthbook/mcp@2.2.0 --json"
     },
     {
@@ -4017,6 +4088,7 @@
       "reasons": [
         "10 of 98 files are byte-identical to https://github.com/subodhkc/mcp-tenant-isolation at 69ced535d2 (attestation); 88 are build output or bundled dependencies that only --rebuild can verify"
       ],
+      "verdictAfterRebuild": "SOURCE-MATCH",
       "reproduce": "npx github:KemalG-u/mcp-sourcecheck check mcp-tenant-isolation@2.0.0 --json"
     },
     {
@@ -4043,6 +4115,7 @@
       "reasons": [
         "3 of 120 files are byte-identical to https://github.com/auth0/auth0-mcp-server at 81b894d9e5 (attestation); 117 are build output or bundled dependencies that only --rebuild can verify"
       ],
+      "verdictAfterRebuild": "SOURCE-MATCH",
       "reproduce": "npx github:KemalG-u/mcp-sourcecheck check @auth0/auth0-mcp-server@0.1.0-beta.10 --json"
     },
     {
@@ -4091,6 +4164,7 @@
           }
         ]
       },
+      "verdictAfterRebuild": "MISMATCH",
       "reproduce": "npx github:KemalG-u/mcp-sourcecheck check @cloudbase/cloudbase-mcp@2.37.9 --json"
     },
     {
@@ -4112,6 +4186,7 @@
       "reasons": [
         "commit 159cde5e1b3bfdc0918e42c4dc6b2046c5a4a2fa not found in https://github.com/jongall45/frontrun-mcp-server"
       ],
+      "verdictAfterRebuild": "UNLINKED",
       "reproduce": "npx github:KemalG-u/mcp-sourcecheck check frontrun-mcp-server@2.6.0 --json"
     },
     {
@@ -4138,6 +4213,7 @@
       "reasons": [
         "131 of 131 files are byte-identical to https://github.com/tokensafe-dev/tokensafe at 596c0c1527 (gitHead)"
       ],
+      "verdictAfterRebuild": "SOURCE-MATCH",
       "reproduce": "npx github:KemalG-u/mcp-sourcecheck check tokensafe@4.12.1 --json"
     },
     {
@@ -4164,6 +4240,7 @@
       "reasons": [
         "7 of 147 files are byte-identical to https://github.com/subodhkc/ai-appsec at 83ea5f6490 (attestation); 140 are build output or bundled dependencies that only --rebuild can verify"
       ],
+      "verdictAfterRebuild": "SOURCE-MATCH",
       "reproduce": "npx github:KemalG-u/mcp-sourcecheck check ai-appsec@0.1.0 --json"
     },
     {
@@ -4190,6 +4267,7 @@
       "reasons": [
         "4 of 4 files are byte-identical to https://github.com/DeusData/codebase-memory-mcp/pkg/npm at a7158ac2f4 (attestation)"
       ],
+      "verdictAfterRebuild": "SOURCE-MATCH",
       "reproduce": "npx github:KemalG-u/mcp-sourcecheck check codebase-memory-mcp@0.12.1 --json"
     },
     {
@@ -4216,6 +4294,7 @@
       "reasons": [
         "54 of 260 files are byte-identical to https://github.com/subodhkc/llmverify-npm at f796fdeba5 (attestation); 206 are build output or bundled dependencies that only --rebuild can verify"
       ],
+      "verdictAfterRebuild": "SOURCE-MATCH",
       "reproduce": "npx github:KemalG-u/mcp-sourcecheck check llmverify@1.8.0 --json"
     },
     {
@@ -4242,6 +4321,7 @@
       "reasons": [
         "3 of 666 files are byte-identical to https://github.com/scavio-ai/scavio-mcp at e5bab9dc22 (gitHead); 663 are build output or bundled dependencies that only --rebuild can verify"
       ],
+      "verdictAfterRebuild": "SOURCE-MATCH",
       "reproduce": "npx github:KemalG-u/mcp-sourcecheck check @scavio/mcp-server@0.117.1 --json"
     },
     {
@@ -4268,6 +4348,7 @@
       "reasons": [
         "59 of 59 files are byte-identical to https://github.com/hermoso-ai/hermoso at 8b0d2de3ec (tag v0.1.697)"
       ],
+      "verdictAfterRebuild": "SOURCE-MATCH",
       "reproduce": "npx github:KemalG-u/mcp-sourcecheck check hermoso@0.1.697 --json"
     },
     {
@@ -4294,6 +4375,7 @@
       "reasons": [
         "46 of 1983 files are byte-identical to https://github.com/nteract/semiotic at 71fe198956 (attestation); 1937 are build output or bundled dependencies that only --rebuild can verify"
       ],
+      "verdictAfterRebuild": "SOURCE-MATCH",
       "reproduce": "npx github:KemalG-u/mcp-sourcecheck check semiotic@3.15.0 --json"
     },
     {
@@ -4320,6 +4402,7 @@
       "reasons": [
         "3 of 623 files are byte-identical to https://github.com/weather-mcp/weather-mcp at f3c4d2180e (attestation); 620 are build output or bundled dependencies that only --rebuild can verify"
       ],
+      "verdictAfterRebuild": "SOURCE-MATCH",
       "reproduce": "npx github:KemalG-u/mcp-sourcecheck check @dangahagan/weather-mcp@1.40.0 --json"
     },
     {
@@ -4347,6 +4430,7 @@
       "reasons": [
         "4 of 13 files are byte-identical to https://github.com/kitepon-rgb/aiterm-mcp at 6ccb1a3add (attestation); 9 are build output or bundled dependencies that only --rebuild can verify"
       ],
+      "verdictAfterRebuild": "SOURCE-MATCH",
       "reproduce": "npx github:KemalG-u/mcp-sourcecheck check aiterm-mcp@0.24.3 --json"
     },
     {
@@ -4387,6 +4471,7 @@
       "reasons": [
         "6 of 12 files are byte-identical to https://github.com/getagentseal/codeburn at 92d8d08149 (tag v0.9.28); 6 are build output or bundled dependencies that only --rebuild can verify"
       ],
+      "verdictAfterRebuild": "SOURCE-MATCH",
       "reproduce": "npx github:KemalG-u/mcp-sourcecheck check codeburn@0.9.28 --json"
     },
     {
@@ -4413,6 +4498,7 @@
       "reasons": [
         "36 of 2435 files are byte-identical to https://github.com/DayuanJiang/next-ai-draw-io/packages/mcp-server at 9534a668e3 (attestation); 2399 are build output or bundled dependencies that only --rebuild can verify"
       ],
+      "verdictAfterRebuild": "SOURCE-MATCH",
       "reproduce": "npx github:KemalG-u/mcp-sourcecheck check @next-ai-drawio/mcp-server@0.4.15 --json"
     },
     {
@@ -4670,6 +4756,7 @@
           }
         ]
       },
+      "verdictAfterRebuild": "MISMATCH",
       "reproduce": "npx github:KemalG-u/mcp-sourcecheck check run402-mcp@4.104.2 --json"
     },
     {
@@ -4718,6 +4805,7 @@
           }
         ]
       },
+      "verdictAfterRebuild": "MISMATCH",
       "reproduce": "npx github:KemalG-u/mcp-sourcecheck check @qase/mcp-server@3.2.1 --json"
     },
     {
@@ -4739,6 +4827,7 @@
       "reasons": [
         "commit 4d0f481a79ca7097b0a0a549eecadaf5cc7bb6c5 not found in https://github.com/cachly-dev/cachly-mcp"
       ],
+      "verdictAfterRebuild": "UNLINKED",
       "reproduce": "npx github:KemalG-u/mcp-sourcecheck check @cachly-dev/mcp-server@0.10.292 --json"
     },
     {
@@ -4765,6 +4854,7 @@
       "reasons": [
         "930 of 930 files are byte-identical to https://github.com/atrislabs/atris at 7be0a3b91c (attestation)"
       ],
+      "verdictAfterRebuild": "SOURCE-MATCH",
       "reproduce": "npx github:KemalG-u/mcp-sourcecheck check atris@3.95.0 --json"
     },
     {
@@ -4787,6 +4877,7 @@
         "repository host dev.azure.com is not supported in v0.1 (GitHub only)",
         "no provenance attestation, no gitHead, no matching tag: the version cannot be tied to a commit"
       ],
+      "verdictAfterRebuild": "UNLINKED",
       "reproduce": "npx github:KemalG-u/mcp-sourcecheck check @microsoft/dataverse@1.0.95 --json"
     },
     {
@@ -4835,6 +4926,7 @@
           }
         ]
       },
+      "verdictAfterRebuild": "MISMATCH",
       "reproduce": "npx github:KemalG-u/mcp-sourcecheck check @sap/mdk-mcp-server@0.3.7 --json"
     },
     {
@@ -4861,6 +4953,7 @@
       "reasons": [
         "2 of 299 files are byte-identical to https://github.com/Ryan-Carloso/post-engineer/apps/mcp at a177cb4ac5 (attestation); 297 are build output or bundled dependencies that only --rebuild can verify"
       ],
+      "verdictAfterRebuild": "SOURCE-MATCH",
       "reproduce": "npx github:KemalG-u/mcp-sourcecheck check post-engineer-mcp@1.54.271 --json"
     },
     {
@@ -4887,6 +4980,7 @@
       "reasons": [
         "3 of 15 files are byte-identical to https://github.com/webdriverio/mcp at a96db20bc2 (attestation); 12 are build output or bundled dependencies that only --rebuild can verify"
       ],
+      "verdictAfterRebuild": "SOURCE-MATCH",
       "reproduce": "npx github:KemalG-u/mcp-sourcecheck check @wdio/mcp@4.2.0 --json"
     },
     {
@@ -5155,6 +5249,7 @@
           }
         ]
       },
+      "verdictAfterRebuild": "MISMATCH",
       "reproduce": "npx github:KemalG-u/mcp-sourcecheck check shinjuku-shield@0.3.281 --json"
     },
     {
@@ -5181,6 +5276,7 @@
       "reasons": [
         "11 of 13 files are byte-identical to https://github.com/mozilla/firefox-devtools-mcp at a1b4ef0606 (attestation); 2 are build output or bundled dependencies that only --rebuild can verify"
       ],
+      "verdictAfterRebuild": "SOURCE-MATCH",
       "reproduce": "npx github:KemalG-u/mcp-sourcecheck check @mozilla/firefox-devtools-mcp@0.10.7 --json"
     }
   ]

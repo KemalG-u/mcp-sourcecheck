@@ -17,13 +17,44 @@ npx github:KemalG-u/mcp-sourcecheck check @modelcontextprotocol/server-filesyste
 
 ## What we measured
 
-{{MEASURED}}
+Snapshot of 2026-11-30 (tool v0.1.0). Every number below is produced by `bench/run.mjs`; full data in [`bench/results.json`](bench/results.json) and [`bench/snapshot-2026-11-30.json`](bench/snapshot-2026-11-30.json); how to reproduce it: [`bench/REPRODUCE.md`](bench/REPRODUCE.md).
+
+**The official MCP registry** (all 3,033 pages read): 303,278 entries (all versions), **76,643** distinct active servers.
+
+| | servers |
+|---|---|
+| remote endpoint only (no package) | **47,307**: remote, cannot be verified by anyone but their operators |
+| list an npm package | 20,035 (19,751 distinct npm packages) |
+| list a PyPI package | 5,671 (not supported in v0.1) |
+| list an OCI image | 2,147 (not supported in v0.1) |
+
+**The 100 most-downloaded npm packages** (weekly downloads, 7 days; the 100th has 8,381):
+
+```
+99 checked | 71 attested | 63 source-match | 13 unlinked | 21 need review | rebuilt 12/30
+```
+
+- **71 of 99** have npm build provenance whose subject digest equals the tarball (the signature itself is not verified here).
+- **63 of 99** match their linked commit file for file, apart from build output. For **12** of these, every file in the tarball is byte-identical to the source; for the rest the share of verified files is in `results.json` (`files.verified` / `files.total`), because `SOURCE-MATCH` does not claim the build output.
+- **2** have provenance but the source could not be compared (`ATTESTED-ONLY`), **13** cannot be tied to any commit (`UNLINKED`), **1** could not be checked at all (no matching source directory).
+- **21** have files the tool cannot explain from the source (`needs-review`, 155 files in total). Each one was checked a second time with a fresh download and a `git fetch` of the commit; two findings disappeared that way (archive artefacts) and are not counted. The remaining differences reproduce byte for byte; they are things like a placeholder replaced by a key at build time, a hashed asset file name, a README written by the release job, or generated data files. Needs review means "a human should look", not "something is wrong". Named results are in `bench/results.json`, as byte-level facts with the command that reproduces them; this README names only good news.
+- **Rebuilt, 12 of 30** (the 30 highest-ranked `SOURCE-MATCH` packages): the sandboxed rebuild reproduced the published files byte for byte for 12, differs for 2 (files missing from the rebuild output), could not run for 13 (pnpm or no lockfile: unsupported), failed to build for 2 (1 not run). The ones that did: `@modelcontextprotocol/server-filesystem`, `server-everything`, `server-memory`, `server-sequential-thinking`, `@hostinger/mcp`, `@perplexity-ai/mcp-server`, `@ui5/mcp-server`, `@cap-js/mcp-server`, `@zereight/mcp-gitlab`, `@brave/brave-search-mcp-server`, `repomix`, `dembrandt`.
+
+Limits of this table: download counts exist for 9,574 of the 19,751 npm packages (all unscoped ones, and the scoped ones the npm search endpoint or a time-boxed direct lookup returned). The other 10,177 are mostly scoped long-tail packages; a random sample of 106 of them had at most 427 downloads a week (the 100th ranked package has 8,381), so we do not expect them to change the top 100, but they were not exhaustively counted. Versions checked are the ones the registry entries declare.
 
 ## 30 seconds
 
 ```console
 $ npx github:KemalG-u/mcp-sourcecheck check @modelcontextprotocol/server-filesystem@2.4.1 --rebuild
-{{OUTPUT}}
+REBUILT        @modelcontextprotocol/server-filesystem@2.4.1
+  2 of 14 files are byte-identical to https://github.com/modelcontextprotocol/servers/src/filesystem at b502fd9fc7 (attestation); 12 are build output or bundled dependencies that only --rebuild can verify
+  rebuilt from the commit in a sandbox: every published file is byte-identical to the rebuilt package
+  repository : https://github.com/modelcontextprotocol/servers/src/filesystem (directory detected)
+  provenance : present, subject digest matches the tarball; signature not verified here
+  commit     : b502fd9fc711 via attestation
+  files      : 14 in tarball: 2 identical, 0 explained copies/normalised, 12 build output or bundled (unverified), 0 flagged
+  rebuild    : identical
+  note: attestation subject digest matches the tarball; the Sigstore signature is NOT verified here (run `npm audit signatures`)
 ```
 
 Verdicts, strongest first:

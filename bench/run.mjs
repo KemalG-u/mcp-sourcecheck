@@ -185,7 +185,7 @@ if (REBUILD_SAMPLE > 0) {
   await pool(eligible, 2, async ({ t }, i) => {
     const o = await checkOne(t, { rebuild: true });
     const r = o.ok ? o.result : null;
-    rebuildRows[t.package] = r ? { verdict: r.verdict, status: r.p5?.status ?? null, detail: r.p5?.detail ?? null, differingFiles: r.p5?.differingFiles ?? null, durationMs: r.p5?.durationMs ?? null } : { verdict: null, status: "check-error", detail: o.error.message };
+    rebuildRows[t.package] = r ? { verdict: r.verdict, status: r.p5?.status ?? `not-run (verdict ${r.verdict} on re-check)`, detail: r.p5?.detail ?? null, differingFiles: r.p5?.differingFiles ?? null, durationMs: r.p5?.durationMs ?? null } : { verdict: null, status: "check-error", detail: o.error.message };
     log(`  rebuild [${i + 1}/${eligible.length}] ${t.package}: ${rebuildRows[t.package].status}`);
   });
 }
