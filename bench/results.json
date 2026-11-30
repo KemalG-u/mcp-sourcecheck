@@ -15,12 +15,12 @@
     "checked": 99,
     "errors": 1,
     "attested": 71,
-    "sourceMatch": 68,
+    "sourceMatch": 67,
     "rebuiltCandidatesMatch": 12,
     "attestedOnly": 2,
     "unlinked": 13,
-    "mismatchNeedsReview": 16,
-    "flaggedFiles": 104,
+    "mismatchNeedsReview": 17,
+    "flaggedFiles": 105,
     "rebuild": {
       "tried": 30,
       "identical": 12,
@@ -29,7 +29,7 @@
     },
     "remoteServers": 47307
   },
-  "tableLine": "99 checked | 71 attested | 68 source-match | 13 unlinked | 104 flagged files in 16 packages (needs review) | rebuilt 12/30",
+  "tableLine": "99 checked | 71 attested | 67 source-match | 13 unlinked | 105 flagged files in 17 packages (needs review) | rebuilt 12/30",
   "rows": [
     {
       "rank": 1,
@@ -434,8 +434,8 @@
       "directory": "ts-binary-wrapper",
       "files": {
         "total": 501,
-        "verified": 57,
-        "buildOutput": 443,
+        "verified": 56,
+        "buildOutput": 444,
         "flagged": 1
       },
       "reasons": [
@@ -551,8 +551,8 @@
       "directory": null,
       "files": {
         "total": 10490,
-        "verified": 113,
-        "buildOutput": 10374,
+        "verified": 112,
+        "buildOutput": 10375,
         "flagged": 3
       },
       "reasons": [
@@ -568,14 +568,14 @@
             "detail": "not in repository and not in a build output directory"
           },
           {
-            "path": "package.json",
-            "class": "manifest-diff",
-            "detail": "differs in: bundleDependencies (explained: overrides removed (developer tooling field))"
-          },
-          {
             "path": "skills/reverse-engineer-anything/SKILL.md",
             "class": "not-in-source",
             "detail": "in a generated directory, but not a compiler artefact and not in the repository"
+          },
+          {
+            "path": "package.json",
+            "class": "manifest-diff",
+            "detail": "differs in: bundleDependencies (explained: overrides removed (developer tooling field))"
           }
         ]
       },
@@ -589,16 +589,16 @@
             "detail": "no such path and no identical blob anywhere in the commit"
           },
           {
-            "path": "package.json",
-            "class": "manifest-diff",
-            "reproduced": true,
-            "detail": "differs in bundleDependencies"
-          },
-          {
             "path": "skills/reverse-engineer-anything/SKILL.md",
             "class": "not-in-source",
             "reproduced": true,
             "detail": "no such path and no identical blob anywhere in the commit"
+          },
+          {
+            "path": "package.json",
+            "class": "manifest-diff",
+            "reproduced": true,
+            "detail": "differs in bundleDependencies"
           }
         ]
       },
@@ -1027,7 +1027,7 @@
             "path": "assets/trace-processor/trace_processor.wasm",
             "class": "not-in-source",
             "reproduced": true,
-            "detail": "no such path and no identical blob anywhere in the commit"
+            "detail": "14108871 B file: larger than the 2 MiB the tool keeps, so git cannot be compared byte for byte; it stays flagged"
           },
           {
             "path": "bin/argent-android-devtools-0.4.0.apk",
@@ -1051,7 +1051,7 @@
             "path": "bin/darwin/simulator-server",
             "class": "not-in-source",
             "reproduced": true,
-            "detail": "no such path and no identical blob anywhere in the commit"
+            "detail": "18547440 B file: larger than the 2 MiB the tool keeps, so git cannot be compared byte for byte; it stays flagged"
           },
           {
             "path": "bin/darwin/tvos-ax-service",
@@ -1069,13 +1069,13 @@
             "path": "bin/linux-arm64/simulator-server",
             "class": "not-in-source",
             "reproduced": true,
-            "detail": "no such path and no identical blob anywhere in the commit"
+            "detail": "5585152 B file: larger than the 2 MiB the tool keeps, so git cannot be compared byte for byte; it stays flagged"
           },
           {
             "path": "bin/linux/simulator-server",
             "class": "not-in-source",
             "reproduced": true,
-            "detail": "no such path and no identical blob anywhere in the commit"
+            "detail": "6639104 B file: larger than the 2 MiB the tool keeps, so git cannot be compared byte for byte; it stays flagged"
           },
           {
             "path": "bin/network-inspector/arm64-v8a/libjvmti_network_inspector.so",
@@ -1111,7 +1111,7 @@
             "path": "bin/resources/android/arm64-v8a/libscreen-sharing-agent.so",
             "class": "not-in-source",
             "reproduced": true,
-            "detail": "no such path and no identical blob anywhere in the commit"
+            "detail": "2105264 B file: larger than the 2 MiB the tool keeps, so git cannot be compared byte for byte; it stays flagged"
           },
           {
             "path": "bin/resources/android/armeabi-v7a/libscreen-sharing-agent.so",
@@ -1123,7 +1123,7 @@
             "path": "bin/resources/android/screen-sharing-agent.jar",
             "class": "not-in-source",
             "reproduced": true,
-            "detail": "no such path and no identical blob anywhere in the commit"
+            "detail": "7589042 B file: larger than the 2 MiB the tool keeps, so git cannot be compared byte for byte; it stays flagged"
           },
           {
             "path": "bin/resources/android/x86_64/libscreen-sharing-agent.so",
@@ -1141,7 +1141,7 @@
             "path": "bin/win32/simulator-server.exe",
             "class": "not-in-source",
             "reproduced": true,
-            "detail": "no such path and no identical blob anywhere in the commit"
+            "detail": "8443904 B file: larger than the 2 MiB the tool keeps, so git cannot be compared byte for byte; it stays flagged"
           },
           {
             "path": "dylibs/libArgentAudio.dylib",
@@ -1707,7 +1707,7 @@
         "io.github.nrwl/nx-mcp"
       ],
       "resolvedVersion": "0.6.12",
-      "verdict": "SOURCE-MATCH",
+      "verdict": "MISMATCH",
       "attested": true,
       "commit": "3c62d693835479efe389bfbcfb2c913a7c153fb4",
       "commitBasis": "attestation",
@@ -1717,38 +1717,34 @@
         "total": 4,
         "verified": 3,
         "buildOutput": 0,
-        "flagged": 0
+        "flagged": 1
       },
       "reasons": [
-        "1 of 4 tarball files do not correspond to commit 3c62d69383 (not-in-source); needs review",
-        "the 1 flagged file(s) did not reproduce when compared with a git fetch of the commit (archive artefact such as export-ignore); first finding dismissed",
-        "3 of 4 files are byte-identical to https://github.com/nrwl/nx-console/apps/nx-mcp at 3c62d69383 (attestation)"
+        "1 of 4 tarball files do not correspond to commit 3c62d69383 (not-in-source); needs review"
       ],
-      "dismissedAfterSecondVerification": [
-        {
-          "path": "main.js",
-          "class": "not-in-source"
-        }
-      ],
-      "secondVerification": {
-        "conclusion": "not-reproduced",
+      "mismatch": {
+        "kind": "files-not-in-source",
+        "review": "needs-review",
         "files": [
           {
             "path": "main.js",
             "class": "not-in-source",
-            "reproduced": false,
-            "detail": "identical to apps/nxls/src/assets/.gitkeep in git"
+            "detail": "not in repository and package has no build script"
           }
         ]
       },
-      "rebuild": {
-        "verdict": "SOURCE-MATCH",
-        "status": "unsupported",
-        "detail": "yarn.lock: yarn repositories are not supported in v0.1",
-        "differingFiles": null,
-        "durationMs": 2582
+      "secondVerification": {
+        "conclusion": "bytes-confirmed-needs-review",
+        "files": [
+          {
+            "path": "main.js",
+            "class": "not-in-source",
+            "reproduced": true,
+            "detail": "2384978 B file: larger than the 2 MiB the tool keeps, so git cannot be compared byte for byte; it stays flagged"
+          }
+        ]
       },
-      "verdictAfterRebuild": "SOURCE-MATCH",
+      "verdictAfterRebuild": "MISMATCH",
       "reproduce": "npx github:KemalG-u/mcp-sourcecheck check nx-mcp@0.6.12 --json"
     },
     {
@@ -2190,6 +2186,13 @@
       "reasons": [
         "15 of 16 files are byte-identical to https://github.com/YawLabs/ctxlint at 59bca943ec (gitHead); 1 are build output or bundled dependencies that only --rebuild can verify"
       ],
+      "rebuild": {
+        "verdict": "SOURCE-MATCH",
+        "status": "unsupported",
+        "detail": "pnpm-lock.yaml: pnpm repositories are not supported in v0.1",
+        "differingFiles": null,
+        "durationMs": 561
+      },
       "verdictAfterRebuild": "SOURCE-MATCH",
       "reproduce": "npx github:KemalG-u/mcp-sourcecheck check @yawlabs/ctxlint@0.29.0 --json"
     },
@@ -2627,127 +2630,127 @@
             "path": "AGENTS.md",
             "class": "not-in-source",
             "reproduced": false,
-            "detail": "identical to CLAUDE.md in git"
+            "detail": "git blob is byte-identical to the tarball file"
           },
           {
             "path": "CLAUDE.md",
             "class": "not-in-source",
             "reproduced": false,
-            "detail": "identical to CLAUDE.md in git"
+            "detail": "git blob is byte-identical to the tarball file"
           },
           {
             "path": "biome.json",
             "class": "not-in-source",
             "reproduced": false,
-            "detail": "identical to biome.json in git"
+            "detail": "git blob is byte-identical to the tarball file"
           },
           {
             "path": "scripts/build-changelog.ts",
             "class": "not-in-source",
             "reproduced": false,
-            "detail": "identical to scripts/build-changelog.ts in git"
+            "detail": "git blob is byte-identical to the tarball file"
           },
           {
             "path": "scripts/build.ts",
             "class": "not-in-source",
             "reproduced": false,
-            "detail": "identical to scripts/build.ts in git"
+            "detail": "git blob is byte-identical to the tarball file"
           },
           {
             "path": "scripts/check-dependency-specifiers.ts",
             "class": "not-in-source",
             "reproduced": false,
-            "detail": "identical to scripts/check-dependency-specifiers.ts in git"
+            "detail": "git blob is byte-identical to the tarball file"
           },
           {
             "path": "scripts/check-docs-sync.ts",
             "class": "not-in-source",
             "reproduced": false,
-            "detail": "identical to scripts/check-docs-sync.ts in git"
+            "detail": "git blob is byte-identical to the tarball file"
           },
           {
             "path": "scripts/check-framework-antipatterns.ts",
             "class": "not-in-source",
             "reproduced": false,
-            "detail": "identical to scripts/check-framework-antipatterns.ts in git"
+            "detail": "git blob is byte-identical to the tarball file"
           },
           {
             "path": "scripts/check-skill-versions.ts",
             "class": "not-in-source",
             "reproduced": false,
-            "detail": "identical to scripts/check-skill-versions.ts in git"
+            "detail": "git blob is byte-identical to the tarball file"
           },
           {
             "path": "scripts/check-skills-sync.ts",
             "class": "not-in-source",
             "reproduced": false,
-            "detail": "identical to scripts/check-skills-sync.ts in git"
+            "detail": "git blob is byte-identical to the tarball file"
           },
           {
             "path": "scripts/clean-mcpb.ts",
             "class": "not-in-source",
             "reproduced": false,
-            "detail": "identical to scripts/clean-mcpb.ts in git"
+            "detail": "git blob is byte-identical to the tarball file"
           },
           {
             "path": "scripts/clean.ts",
             "class": "not-in-source",
             "reproduced": false,
-            "detail": "identical to scripts/clean.ts in git"
+            "detail": "git blob is byte-identical to the tarball file"
           },
           {
             "path": "scripts/devcheck.ts",
             "class": "not-in-source",
             "reproduced": false,
-            "detail": "identical to scripts/devcheck.ts in git"
+            "detail": "git blob is byte-identical to the tarball file"
           },
           {
             "path": "scripts/install-otel.ts",
             "class": "not-in-source",
             "reproduced": false,
-            "detail": "identical to scripts/install-otel.ts in git"
+            "detail": "git blob is byte-identical to the tarball file"
           },
           {
             "path": "scripts/lint-mcp.ts",
             "class": "not-in-source",
             "reproduced": false,
-            "detail": "identical to scripts/lint-mcp.ts in git"
+            "detail": "git blob is byte-identical to the tarball file"
           },
           {
             "path": "scripts/lint-packaging.ts",
             "class": "not-in-source",
             "reproduced": false,
-            "detail": "identical to scripts/lint-packaging.ts in git"
+            "detail": "git blob is byte-identical to the tarball file"
           },
           {
             "path": "scripts/list-skills.ts",
             "class": "not-in-source",
             "reproduced": false,
-            "detail": "identical to scripts/list-skills.ts in git"
+            "detail": "git blob is byte-identical to the tarball file"
           },
           {
             "path": "scripts/prune-musl-packages.ts",
             "class": "not-in-source",
             "reproduced": false,
-            "detail": "identical to scripts/prune-musl-packages.ts in git"
+            "detail": "git blob is byte-identical to the tarball file"
           },
           {
             "path": "scripts/release-github.ts",
             "class": "not-in-source",
             "reproduced": false,
-            "detail": "identical to scripts/release-github.ts in git"
+            "detail": "git blob is byte-identical to the tarball file"
           },
           {
             "path": "scripts/tree.ts",
             "class": "not-in-source",
             "reproduced": false,
-            "detail": "identical to scripts/tree.ts in git"
+            "detail": "git blob is byte-identical to the tarball file"
           },
           {
             "path": "templates/.env.example",
             "class": "not-in-source",
             "reproduced": false,
-            "detail": "identical to templates/.env.example in git"
+            "detail": "git blob is byte-identical to the tarball file"
           },
           {
             "path": "templates/.github/CODE_OF_CONDUCT.md",
@@ -2759,25 +2762,25 @@
             "path": "templates/.github/CONTRIBUTING.md",
             "class": "not-in-source",
             "reproduced": false,
-            "detail": "identical to templates/.github/CONTRIBUTING.md in git"
+            "detail": "git blob is byte-identical to the tarball file"
           },
           {
             "path": "templates/.github/ISSUE_TEMPLATE/bug_report.yml",
             "class": "not-in-source",
             "reproduced": false,
-            "detail": "identical to templates/.github/ISSUE_TEMPLATE/bug_report.yml in git"
+            "detail": "git blob is byte-identical to the tarball file"
           },
           {
             "path": "templates/.github/ISSUE_TEMPLATE/config.yml",
             "class": "not-in-source",
             "reproduced": false,
-            "detail": "identical to templates/.github/ISSUE_TEMPLATE/config.yml in git"
+            "detail": "git blob is byte-identical to the tarball file"
           },
           {
             "path": "templates/.github/ISSUE_TEMPLATE/feature_request.yml",
             "class": "not-in-source",
             "reproduced": false,
-            "detail": "identical to templates/.github/ISSUE_TEMPLATE/feature_request.yml in git"
+            "detail": "git blob is byte-identical to the tarball file"
           },
           {
             "path": "templates/.github/SECURITY.md",
@@ -2789,79 +2792,79 @@
             "path": "templates/.github/workflows/codeql.yml",
             "class": "not-in-source",
             "reproduced": false,
-            "detail": "identical to templates/.github/workflows/codeql.yml in git"
+            "detail": "git blob is byte-identical to the tarball file"
           },
           {
             "path": "templates/.vscode/extensions.json",
             "class": "not-in-source",
             "reproduced": false,
-            "detail": "identical to templates/.vscode/extensions.json in git"
+            "detail": "git blob is byte-identical to the tarball file"
           },
           {
             "path": "templates/.vscode/settings.json",
             "class": "not-in-source",
             "reproduced": false,
-            "detail": "identical to templates/.vscode/settings.json in git"
+            "detail": "git blob is byte-identical to the tarball file"
           },
           {
             "path": "templates/AGENTS.md",
             "class": "not-in-source",
             "reproduced": false,
-            "detail": "identical to templates/CLAUDE.md in git"
+            "detail": "git blob is byte-identical to the tarball file"
           },
           {
             "path": "templates/CLAUDE.md",
             "class": "not-in-source",
             "reproduced": false,
-            "detail": "identical to templates/CLAUDE.md in git"
+            "detail": "git blob is byte-identical to the tarball file"
           },
           {
             "path": "templates/Dockerfile",
             "class": "not-in-source",
             "reproduced": false,
-            "detail": "identical to templates/Dockerfile in git"
+            "detail": "git blob is byte-identical to the tarball file"
           },
           {
             "path": "templates/tests/fuzz/echo-tool.fuzz.test.ts",
             "class": "not-in-source",
             "reproduced": false,
-            "detail": "identical to templates/tests/fuzz/echo-tool.fuzz.test.ts in git"
+            "detail": "git blob is byte-identical to the tarball file"
           },
           {
             "path": "templates/tests/integration/echo-contract.int.test.ts",
             "class": "not-in-source",
             "reproduced": false,
-            "detail": "identical to templates/tests/integration/echo-contract.int.test.ts in git"
+            "detail": "git blob is byte-identical to the tarball file"
           },
           {
             "path": "templates/tests/prompts/echo.prompt.test.ts",
             "class": "not-in-source",
             "reproduced": false,
-            "detail": "identical to templates/tests/prompts/echo.prompt.test.ts in git"
+            "detail": "git blob is byte-identical to the tarball file"
           },
           {
             "path": "templates/tests/resources/echo.resource.test.ts",
             "class": "not-in-source",
             "reproduced": false,
-            "detail": "identical to templates/tests/resources/echo.resource.test.ts in git"
+            "detail": "git blob is byte-identical to the tarball file"
           },
           {
             "path": "templates/tests/smoke/definitions.smoke.test.ts",
             "class": "not-in-source",
             "reproduced": false,
-            "detail": "identical to templates/tests/smoke/definitions.smoke.test.ts in git"
+            "detail": "git blob is byte-identical to the tarball file"
           },
           {
             "path": "templates/tests/tools/echo.tool.test.ts",
             "class": "not-in-source",
             "reproduced": false,
-            "detail": "identical to templates/tests/tools/echo.tool.test.ts in git"
+            "detail": "git blob is byte-identical to the tarball file"
           },
           {
             "path": "templates/vitest.config.ts",
             "class": "not-in-source",
             "reproduced": false,
-            "detail": "identical to templates/vitest.config.ts in git"
+            "detail": "git blob is byte-identical to the tarball file"
           }
         ]
       },
@@ -4459,11 +4462,6 @@
             "detail": "not in repository and package has no build script"
           },
           {
-            "path": "package.json",
-            "class": "manifest-diff",
-            "detail": "differs in: shinjukuRelease, shinjukuSha256 (explained: version stamped at release (commit 0.0.0, published 0.3.281))"
-          },
-          {
             "path": "shinjuku-seller.mjs",
             "class": "not-in-source",
             "detail": "not in repository and package has no build script"
@@ -4507,6 +4505,11 @@
             "path": "tor/docs/zlib.txt",
             "class": "not-in-source",
             "detail": "not in repository and package has no build script"
+          },
+          {
+            "path": "package.json",
+            "class": "manifest-diff",
+            "detail": "differs in: shinjukuRelease, shinjukuSha256 (explained: version stamped at release (commit 0.0.0, published 0.3.281))"
           }
         ]
       },
@@ -4517,25 +4520,25 @@
             "path": "tor/darwin-arm64/tor/tor",
             "class": "not-in-source",
             "reproduced": true,
-            "detail": "no such path and no identical blob anywhere in the commit"
+            "detail": "8680880 B file: larger than the 2 MiB the tool keeps, so git cannot be compared byte for byte; it stays flagged"
           },
           {
             "path": "tor/darwin-x64/tor/tor",
             "class": "not-in-source",
             "reproduced": true,
-            "detail": "no such path and no identical blob anywhere in the commit"
+            "detail": "8879048 B file: larger than the 2 MiB the tool keeps, so git cannot be compared byte for byte; it stays flagged"
           },
           {
             "path": "tor/linux-x64/tor/tor",
             "class": "not-in-source",
             "reproduced": true,
-            "detail": "no such path and no identical blob anywhere in the commit"
+            "detail": "3618712 B file: larger than the 2 MiB the tool keeps, so git cannot be compared byte for byte; it stays flagged"
           },
           {
             "path": "tor/linux-x64/tor/libcrypto.so.3",
             "class": "not-in-source",
             "reproduced": true,
-            "detail": "no such path and no identical blob anywhere in the commit"
+            "detail": "5493040 B file: larger than the 2 MiB the tool keeps, so git cannot be compared byte for byte; it stays flagged"
           },
           {
             "path": "tor/linux-x64/tor/libssl.so.3",
@@ -4565,7 +4568,7 @@
             "path": "tor/win32-x64/tor/tor.exe",
             "class": "not-in-source",
             "reproduced": true,
-            "detail": "no such path and no identical blob anywhere in the commit"
+            "detail": "10248704 B file: larger than the 2 MiB the tool keeps, so git cannot be compared byte for byte; it stays flagged"
           },
           {
             "path": "manifest.json",
@@ -4574,22 +4577,16 @@
             "detail": "no such path and no identical blob anywhere in the commit"
           },
           {
-            "path": "package.json",
-            "class": "manifest-diff",
-            "reproduced": true,
-            "detail": "differs in shinjukuRelease, shinjukuSha256"
-          },
-          {
             "path": "shinjuku-seller.mjs",
             "class": "not-in-source",
             "reproduced": true,
-            "detail": "no such path and no identical blob anywhere in the commit"
+            "detail": "4370775 B file: larger than the 2 MiB the tool keeps, so git cannot be compared byte for byte; it stays flagged"
           },
           {
             "path": "shinjuku-wallet.mjs",
             "class": "not-in-source",
             "reproduced": true,
-            "detail": "no such path and no identical blob anywhere in the commit"
+            "detail": "11807783 B file: larger than the 2 MiB the tool keeps, so git cannot be compared byte for byte; it stays flagged"
           },
           {
             "path": "tor/docs/libevent.txt",
@@ -4632,6 +4629,12 @@
             "class": "not-in-source",
             "reproduced": true,
             "detail": "no such path and no identical blob anywhere in the commit"
+          },
+          {
+            "path": "package.json",
+            "class": "manifest-diff",
+            "reproduced": true,
+            "detail": "differs in shinjukuRelease, shinjukuSha256"
           }
         ]
       },

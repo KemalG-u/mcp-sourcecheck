@@ -32,15 +32,15 @@ test("1. resolveDir: several package.json carry the name, the one that matches t
     "package.json": rootPj,
     "jest.config.js": "module.exports = { root: true };\n",
     "tsconfig.json": "{}\n",
-    "docs/a.md": "a\n",
-    "docs/b.md": "b\n",
-    "docs/c.md": "c\n",
+    "README.md": "a\n",
+    "LICENSE": "b\n",
+    "CHANGELOG.md": "c\n",
     "ts-binary-wrapper/package.json": wrapperPj,
     "ts-binary-wrapper/jest.config.js": "module.exports = { wrapper: true };\n",
     "ts-binary-wrapper/tsconfig.json": '{"compilerOptions":{}}\n',
     "ts-binary-wrapper/src/i.ts": "export {}\n",
   };
-  const published = { "package.json": wrapperPj, "jest.config.js": repoFiles["ts-binary-wrapper/jest.config.js"], "tsconfig.json": repoFiles["ts-binary-wrapper/tsconfig.json"], "dist/i.js": "x\n", "docs/a.md": "a\n", "docs/b.md": "b\n", "docs/c.md": "c\n" };
+  const published = { "package.json": wrapperPj, "jest.config.js": repoFiles["ts-binary-wrapper/jest.config.js"], "tsconfig.json": repoFiles["ts-binary-wrapper/tsconfig.json"], "dist/i.js": "x\n", "README.md": "a\n", "LICENSE": "b\n", "CHANGELOG.md": "c\n" };
   const sc = scenario({ name: "demo-mcp", scripts: { build: "tsc" }, published, repoFiles, gitHead: "b".repeat(40), commit: "b".repeat(40) });
   const r = await check("demo-mcp@1.0.0", { fetch: sc.fetch });
   assert.equal(r.p1.directory, "ts-binary-wrapper");
@@ -126,26 +126,51 @@ test("3. a directory the build script writes and the repository does not track i
 });
 
 // ---------------------------------------------------------------- 4. published from dist/ (telnyx)
-test("4. package.json published from dist/: main/types/exports lose the prefix; the tarball root is an output directory", () => {
+test("4. package.json published from dist/: main/types lose the prefix, regenerated exports must point at build output; the tarball root is an output directory", () => {
   const repo = JSON.stringify({ name: "t", version: "6.29.3", main: "dist/index.js", types: "dist/index.d.ts", exports: { ".": { import: "./dist/index.mjs" } }, scripts: { build: "./scripts/build", prepublishOnly: "exit 1" }, packageManager: "pnpm@9" });
   const pub = JSON.stringify({ name: "t", version: "6.29.3", main: "./index.js", types: "./index.d.ts", exports: { ".": { require: { types: "./index.d.ts", default: "./index.js" }, default: "./index.mjs" } }, scripts: { build: "./scripts/build" } });
   const r = manifestCompare(Buffer.from(pub), Buffer.from(repo));
-  assert.deepEqual(r.keys, []);
   assert.equal(r.publishRoot, "dist");
-  assert.ok(r.notes.some((n) => /exports rewritten for publishing from dist\//.test(n)));
+  assert.deepEqual(r.keys, ["exports"]); // not accepted by itself: the targets are checked against the tarball
+  assert.deepEqual([...r.pendingExports].sort(), ["index.d.ts", "index.js", "index.mjs"]);
+  assert.ok(r.notes.some((n) => /main: dist\/ prefix removed/.test(n)));
   // an unrelated main is not explained
   const other = JSON.stringify({ name: "t", version: "6.29.3", main: "./evil.js", scripts: { build: "./scripts/build" } });
   assert.deepEqual(manifestCompare(Buffer.from(other), Buffer.from(repo)).keys, ["exports", "main", "types"]);
 
   const i = idx({ "package.json": repo, "src/index.ts": "export {}\n", "LICENSE": "MIT" }, { "package.json": repo });
-  const files = [file("package.json", pub), file("LICENSE", "MIT"), file("index.js", "built"), file("internal/tslib.js", "tslib"), file("resources/a.js", "r")];
-  const c = classifyTarball(files, "", i, { scripts: { build: "./scripts/build" } });
+  const scripts = { build: "./scripts/build" };
+  const built = [file("index.js", "built"), file("index.d.ts", "decl"), file("index.mjs", "esm")];
+  const files = [file("package.json", pub), file("LICENSE", "MIT"), ...built, file("internal/tslib.js", "tslib"), file("resources/a.js", "r")];
+  const c = classifyTarball(files, "", i, { scripts });
   assert.equal(c.counts["manifest-normalized"], 1);
-  assert.equal(c.counts["build-output"], 3);
+  assert.equal(c.counts["build-output"], 5);
   assert.equal(c.counts["not-in-source"], 0);
+  assert.match(c.findings.find((f) => f.path === "package.json").detail, /every target is build output/);
   // without the dist/ signature a root-level file is not a build output
-  const plain = classifyTarball([file("package.json", repo), file("internal/tslib.js", "tslib")], "", i, { scripts: { build: "./scripts/build" } });
+  const plain = classifyTarball([file("package.json", repo), file("internal/tslib.js", "tslib")], "", i, { scripts });
   assert.equal(plain.counts["not-in-source"], 1);
+});
+
+test("4. NEGATIVE: bin and exports that only look like a dist/ rewrite are not accepted (auditor probe)", () => {
+  const repo = JSON.stringify({ name: "a", version: "1.0.0", main: "dist/index.js", bin: { a: "dist/cli.js" }, exports: { ".": "./dist/index.js" }, scripts: { build: "tsc" } });
+  const pub = JSON.stringify({ name: "a", version: "1.0.0", main: "index.js", bin: { a: "payload.js", b: "other.js" }, exports: { ".": "./payload.js", "./x": "./other.js" }, scripts: { build: "tsc" } });
+  const r = manifestCompare(Buffer.from(pub), Buffer.from(repo));
+  assert.ok(r.keys.includes("bin"), "bin pointing at other files is a difference");
+  assert.ok(r.keys.includes("exports"));
+  // the exports targets do not exist in the tarball: the manifest stays flagged
+  const i = idx({ "package.json": repo, "src/index.ts": "export {}\n" }, { "package.json": repo });
+  const c = classifyTarball([file("package.json", pub), file("index.js", "built")], "", i, { scripts: { build: "tsc" } });
+  assert.equal(c.counts["manifest-diff"], 1);
+  // regenerated exports whose target exists in the tarball but has no source counterpart: still flagged
+  const rogue = JSON.stringify({ name: "a", version: "1.0.0", main: "index.js", bin: { a: "cli.js" }, exports: { ".": "./payload.js" }, scripts: { build: "tsc" } });
+  const i2 = idx({ "package.json": repo, "src/index.ts": "export {}\n", "src/cli.ts": "export {}\n" }, { "package.json": repo });
+  const c2 = classifyTarball([file("package.json", rogue), file("index.js", "built"), file("cli.js", "x"), file("payload.js", "evil")], "", i2, { scripts: { build: "tsc" } });
+  assert.equal(c2.counts["manifest-diff"], 1);
+  assert.match(c2.findings.find((f) => f.path === "package.json").detail, /payload\.js is not build output with a source counterpart/);
+  // the same manifest with the prefix simply removed everywhere is fine
+  const ok = JSON.stringify({ name: "a", version: "1.0.0", main: "index.js", bin: { a: "cli.js" }, exports: { ".": "./index.js" }, scripts: { build: "tsc" } });
+  assert.deepEqual(manifestCompare(Buffer.from(ok), Buffer.from(repo)).keys, []);
 });
 
 // ---------------------------------------------------------------- 5. version stamps (dynoxide, cloudbase, shinjuku)

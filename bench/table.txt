@@ -1,2 +1,2 @@
-99 checked | 71 attested | 68 source-match | 13 unlinked | 104 flagged files in 16 packages (needs review) | rebuilt 12/30
+99 checked | 71 attested | 67 source-match | 13 unlinked | 105 flagged files in 17 packages (needs review) | rebuilt 12/30
 47307 remote-only servers, cannot be verified by anyone but their operators (52382 servers offer a remote endpoint)

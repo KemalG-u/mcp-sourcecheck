@@ -71,8 +71,23 @@ the tool cannot explain is `needs-review`, and each such row was re-checked a se
 An independent review of the first bench found that 51 of 155 flagged files were the tool's own mistakes. Fixed, each with a
 regression test in `test/audit-fixes.test.mjs`: (1) when several `package.json` carry the package name, each directory is
 scored against the tarball (identical files, then unexplained manifest fields) instead of taking the repository root;
-(2) a file whose bytes exist elsewhere in the commit is `copied` even when its own path exists with other bytes (the
-second look in `confirm.ts` does the same); (3) output directories also come from tsconfig `outDir`/`rootDir` and from
+(2) a file whose bytes exist elsewhere in the commit is `copied` (the second look in `confirm.ts` applies the same
+rule), see round 2 for its limits; (3) output directories also come from tsconfig `outDir`/`rootDir` and from
 directories a script names that the repository does not track; (4) a package published from `dist/` is recognised by
 `main`/`types` having lost the prefix; (5) a version, a dependency specifier or a `{{VERSION}}` token that equals the
 published version is a stamp. A dismissed second look now continues into `--rebuild` instead of ending the check.
+
+Round 2 (second review: the first fixes over-cleared), each with a negative test in `test/audit-round2.test.mjs` and
+`test/audit-fixes.test.mjs`:
+- Files over 2 MiB are not held in memory. The second look no longer hashes a missing buffer as an empty file (that made
+  a 2.3 MB `main.js` "equal" an empty `.gitkeep`); such a file stays flagged because git cannot be compared byte for byte.
+- A copy is never accepted for an empty file or for bytes that come from a test directory (`test/`, `fixtures/`, ...).
+  When the file's own path exists in the commit with other bytes, only documentation files (README, LICENSE, CHANGELOG,
+  NOTICE, ...) may be copies; code swapped for the bytes of another file is `modified`, with "bytes equal <path>".
+- Publishing from `dist/`: `bin`, `main`, `types`, `module` and `exports` are accepted only as the commit's value with
+  that prefix removed. A regenerated `exports` map (as the Stainless-style build writes) is accepted only when every
+  target is a file of the tarball that is build output with a source counterpart (patterns: no match may be flagged).
+- Only build-type scripts (build, compile, prepare, prepack, bundle, generate, ...) can name an output directory; `start`
+  or `test` cannot. A derived output directory explains compiler artefacts and files with a source counterpart only.
+- A dependency specifier may be rewritten to the published version only for the package's own family (same name, `name-`,
+  same scope, or `@name/`). A JSON file is a version stamp only in version-named fields.

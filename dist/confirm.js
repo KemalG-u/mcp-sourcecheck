@@ -7,7 +7,7 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { promisify } from "node:util";
-import { manifestDiff } from "./classify.js";
+import { acceptCopy, manifestDiff } from "./classify.js";
 import { lfNormalize, parseRepository, sha } from "./git.js";
 import { downloadTarball, fetchVersion } from "./npm.js";
 import { readPackedFiles } from "./tar.js";
@@ -55,10 +55,16 @@ export async function confirmMismatch(r, opts) {
                 continue;
             }
             const full = dir + f.path;
-            const data = pub.data ?? Buffer.alloc(0);
+            if (!pub.data) {
+                // bytes of files over 2 MiB are not held; never hash a missing buffer as an empty file
+                files.push({ path: f.path, class: f.class, reproduced: true, detail: `${pub.size} B file: larger than the 2 MiB the tool keeps, so git cannot be compared byte for byte; it stays flagged` });
+                continue;
+            }
+            const data = pub.data;
             const blob = gitBlobSha1(data);
-            if (f.path !== "package.json" && blobs.has(blob)) {
-                files.push({ path: f.path, class: f.class, reproduced: false, detail: `identical to ${blobs.get(blob)} in git` });
+            const elsewhere = blobs.get(blob);
+            if (f.path !== "package.json" && acceptCopy(f.path, data.length, elsewhere, paths.has(full))) {
+                files.push({ path: f.path, class: f.class, reproduced: false, detail: `identical to ${elsewhere} in git` });
             }
             else if (paths.has(full)) {
                 const src = (await g("show", `FETCH_HEAD:${full}`)).stdout;
@@ -71,12 +77,10 @@ export async function confirmMismatch(r, opts) {
                 else if (sha(lfNormalize(src)) === sha(lfNormalize(data)))
                     files.push({ path: f.path, class: f.class, reproduced: false, detail: "identical after CRLF->LF" });
                 else
-                    files.push({ path: f.path, class: f.class, reproduced: true, detail: `git blob ${sha(src).slice(0, 12)} != tarball ${pub.sha256.slice(0, 12)}` });
+                    files.push({ path: f.path, class: f.class, reproduced: true, detail: `git blob ${sha(src).slice(0, 12)} != tarball ${pub.sha256.slice(0, 12)}${elsewhere && data.length > 0 ? `; bytes equal ${elsewhere}` : ""}` });
             }
-            else if (blobs.has(blob))
-                files.push({ path: f.path, class: f.class, reproduced: false, detail: `identical to ${blobs.get(blob)} in git` });
             else
-                files.push({ path: f.path, class: f.class, reproduced: true, detail: "no such path and no identical blob anywhere in the commit" });
+                files.push({ path: f.path, class: f.class, reproduced: true, detail: elsewhere && data.length > 0 ? `no such path; bytes equal ${elsewhere} in git, which verifies only documentation files` : "no such path and no identical blob anywhere in the commit" });
         }
         const any = files.some((x) => x.reproduced);
         return { method, tarballStable: stable, files, conclusion: any ? "bytes-confirmed-needs-review" : "not-reproduced" };
