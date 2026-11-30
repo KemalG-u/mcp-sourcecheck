@@ -31,7 +31,9 @@ inputs:
 
 outputs:
   exit-code:
-    description: Exit code of `mcp-sourcecheck verify` (0 ok, 1 drift, 2 error). Empty when verify did not run.
+    description: >-
+      Exit code of the first check that failed, or of `verify` itself: 0 ok, 1 findings (drift, or an unpinned or
+      unpinnable server in `config`), 2 error (missing, unreadable or empty lock file; unreadable config).
     value: ${{ steps.verify.outputs.exit-code }}
 
 runs:
@@ -43,40 +45,37 @@ runs:
         node-version: ${{ inputs.node-version }}
 
     # The tool is the committed dist/ of this action's own ref: no npm install, no registry, no dependencies.
-    - name: Check that the config is pinned and covered by the lock file
-      if: inputs.config != ''
-      shell: bash
-      env:
-        ACTION_PATH: ${{ github.action_path }}
-        LOCK: ${{ inputs.lock }}
-        CONFIG: ${{ inputs.config }}
-      run: |
-        configs=()
-        while IFS= read -r line; do
-          line="${line%$'\r'}"
-          [ -n "${line//[[:space:]]/}" ] && configs+=("$line")
-        done <<< "$CONFIG"
-        node "$ACTION_PATH/action/config-coverage.mjs" "$LOCK" "${configs[@]}"
-
-    - name: Require at least one locked entry
-      shell: bash
-      env:
-        ACTION_PATH: ${{ github.action_path }}
-        LOCK: ${{ inputs.lock }}
-      run: node "$ACTION_PATH/action/require-entries.mjs" "$LOCK"
-
+    # One step runs the checks in order and stops at the first failure, so `exit-code` is always set:
+    # config gate (when `config` is set), then a non-empty lock, then `verify`.
     - name: Verify the lock file
       id: verify
       shell: bash
       env:
         ACTION_PATH: ${{ github.action_path }}
         LOCK: ${{ inputs.lock }}
+        CONFIG: ${{ inputs.config }}
         DEEP: ${{ inputs.deep }}
       run: |
+        finish() {
+          echo "exit-code=$1" >> "$GITHUB_OUTPUT"
+          exit "$1"
+        }
+        if [ -n "${CONFIG//[[:space:]]/}" ]; then
+          configs=()
+          while IFS= read -r line; do
+            line="${line%$'\r'}"
+            [ -n "${line//[[:space:]]/}" ] && configs+=("$line")
+          done <<< "$CONFIG"
+          code=0
+          node "$ACTION_PATH/action/config-coverage.mjs" "$LOCK" "${configs[@]}" || code=$?
+          [ "$code" -eq 0 ] || finish "$code"
+        fi
+        code=0
+        node "$ACTION_PATH/action/require-entries.mjs" "$LOCK" || code=$?
+        [ "$code" -eq 0 ] || finish "$code"
         args=(verify --lock "$LOCK")
         if [ "$DEEP" = "true" ]; then args+=(--deep); fi
-        # exit 1 on drift, 2 on an unreadable or missing lock file: both fail the job
+        # 1 = drift, 2 = unreadable or missing lock file: both fail the job
         code=0
         node "$ACTION_PATH/dist/cli.js" "${args[@]}" || code=$?
-        echo "exit-code=$code" >> "$GITHUB_OUTPUT"
-        exit "$code"
+        finish "$code"

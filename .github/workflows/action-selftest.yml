@@ -122,12 +122,12 @@ jobs:
           lock: examples/mcp-sourcecheck.lock
           config: ${{ runner.temp }}/bad.json
 
-      - name: Both failed, and verify itself never ran
+      - name: Both failed with the expected exit code (empty lock 2, unpinnable config 1)
         env:
           EMPTY: ${{ steps.empty.outcome }}
           BAD: ${{ steps.badconfig.outcome }}
           EMPTY_CODE: ${{ steps.empty.outputs.exit-code }}
           BAD_CODE: ${{ steps.badconfig.outputs.exit-code }}
         run: |
-          echo "empty=$EMPTY bad-config=$BAD (verify exit codes: '$EMPTY_CODE' '$BAD_CODE')"
-          [ "$EMPTY" = "failure" ] && [ "$BAD" = "failure" ] && [ -z "$EMPTY_CODE" ] && [ -z "$BAD_CODE" ]
+          echo "empty=$EMPTY ($EMPTY_CODE) bad-config=$BAD ($BAD_CODE)"
+          [ "$EMPTY" = "failure" ] && [ "$EMPTY_CODE" = "2" ] && [ "$BAD" = "failure" ] && [ "$BAD_CODE" = "1" ]
