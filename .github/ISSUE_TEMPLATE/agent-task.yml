@@ -1,0 +1,45 @@
+name: Agent task
+description: A small, verifiable task that an AI agent or a person can pick up (maintainers label it agent-ready).
+title: "[task] "
+labels: ["needs-triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        One task, one pull request, at most 150 changed lines. Claim it with a `/claim` comment once a maintainer
+        has labelled it `agent-ready`. Read AGENTS.md and AGENTS-CONTRIBUTING.md first.
+  - type: textarea
+    id: goal
+    attributes:
+      label: Goal (Amaç)
+      description: What should be true after this task, in one or two sentences.
+    validations:
+      required: true
+  - type: textarea
+    id: files
+    attributes:
+      label: Files (Dosyalar)
+      description: The files to read and the files that may change. One path per line.
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance (Kabul)
+      description: A checklist of observable results. Each line must be checkable.
+    validations:
+      required: true
+  - type: input
+    id: verify
+    attributes:
+      label: Verification command (Doğrulama komutu)
+      description: One command that fails or is incomplete today and passes when the task is done.
+    validations:
+      required: true
+  - type: textarea
+    id: out-of-scope
+    attributes:
+      label: Out of scope (Kapsam dışı)
+      description: What must not change in this task.
+    validations:
+      required: true

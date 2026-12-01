@@ -1,0 +1,29 @@
+# Label set for AI-assisted contributions (name, color, description).
+# Create or update each one with: gh label create <name> --color <color> --description "<text>" --force
+- name: agent-ready
+  color: "0E8A16"
+  description: "Small, scoped task an AI agent may claim (/claim)"
+- name: agent-claimed
+  color: "FBCA04"
+  description: "Claimed by one contributor; set by the agent-claim workflow"
+- name: needs-human
+  color: "D93F0B"
+  description: "Agents stop here: a maintainer decision is needed"
+- name: needs-triage
+  color: "C5DEF5"
+  description: "Not yet checked by a maintainer; agents must not claim it"
+- name: stale-claim
+  color: "B60205"
+  description: "Claim expired (72 h, no heartbeat, no PR) and was released"
+- name: "agents:rejected-spam"
+  color: "000000"
+  description: "Agent contribution rejected: noise or low quality"
+- name: "agents:rejected-wrong"
+  color: "000000"
+  description: "Agent contribution rejected: the fix or finding is incorrect"
+- name: "agents:rejected-out-of-scope"
+  color: "000000"
+  description: "Agent contribution rejected: not what this repository asked for"
+- name: "agents:rejected-duplicate"
+  color: "000000"
+  description: "Agent contribution rejected: already reported or fixed"
