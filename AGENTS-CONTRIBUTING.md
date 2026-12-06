@@ -45,7 +45,7 @@ A good contribution:
 - Adds or updates a test in `test/`, and keeps `npm test` and `npm run check:dist` passing.
 - Passes the issue's verification command, with the output pasted in the pull request.
 - Ends the PR body with `Assisted-by: <tool>/<model>` and `Closes #N`.
-- Was read in full by a human before the PR was opened.
+- Was read in full by a human before the PR was opened (the owner's own lane below is the only exception).
 
 ## What we do not want
 
@@ -63,3 +63,12 @@ marked `stale-claim`; the same account cannot re-claim that issue for 7 days.
 We review agent contributions like any other and merge what we want, when we want. To reject one, a maintainer
 adds a label with the reason: `agents:rejected-spam`, `agents:rejected-wrong`, `agents:rejected-out-of-scope` or
 `agents:rejected-duplicate`. Pull requests that touch a forbidden path or exceed the diff limit are closed.
+
+## Owner's own contribution lane
+
+The owner runs one agent lane of their own. Its pull requests come from the `KemalG-u` account and carry the
+`kendi-kol` label. Every rule above still applies to them: an `agent-ready` issue claimed with `/claim` and the bot's
+reply first, at most 150 changed lines, a test, the verification output, and a body that ends with
+`Assisted-by: <tool>/<model>` and `Closes #N`. Only the human-read rule is replaced: such a PR waits 12 hours after
+it is opened. If the owner has not added the `dur` label by then, CI is green and every rule above holds, it is
+merged. `dur` stops the merge until the owner removes it. No other account or label can use this lane.

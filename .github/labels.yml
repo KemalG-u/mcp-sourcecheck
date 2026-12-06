@@ -27,3 +27,9 @@
 - name: "agents:rejected-duplicate"
   color: "000000"
   description: "Agent contribution rejected: already reported or fixed"
+- name: kendi-kol
+  color: "5319E7"
+  description: "Owner's own agent lane: merges 12 h after opening unless labelled dur"
+- name: dur
+  color: "B60205"
+  description: "Owner's stop: do not merge this kendi-kol PR"
