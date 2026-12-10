@@ -43,7 +43,13 @@ export function makeLock(results: CheckResult[]): LockFile {
 export const serializeLock = (l: LockFile) => JSON.stringify(l, null, 2) + "\n";
 
 export function readLock(file: string): LockFile {
-  const j = JSON.parse(fs.readFileSync(file, "utf8"));
+  let j: any;
+  try {
+    j = JSON.parse(fs.readFileSync(file, "utf8"));
+  } catch (err) {
+    if (err instanceof SyntaxError) throw new Error(`${file} is not valid JSON: ${err.message}`);
+    throw err;
+  }
   if (j?.lockfileVersion !== 1 || !Array.isArray(j.entries)) throw new Error(`${file} is not a mcp-sourcecheck lockfile (lockfileVersion 1)`);
   return j as LockFile;
 }
